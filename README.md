@@ -4,9 +4,9 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 
 **[Download the newest version](../../releases/latest)** · [What's new](CHANGELOG.md)
 
-| Home | Mode |
-|---|---|
-| ![Home screen, laid out like the front panel](docs/home.png) | ![Choosing a mode](docs/mode.png) |
+| Home | Standby | Mode | Schedules |
+|---|---|---|---|
+| ![Home screen, laid out like the front panel](docs/home.png) | ![Only the power button stays lit](docs/standby.png) | ![Choosing a mode](docs/mode.png) | ![Two schedules](docs/schedules.png) |
 
 *Screenshots show sample data.*
 
@@ -16,7 +16,9 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 - Shows the humidity, temperature and air quality in the room
 - Power, target humidity (30 to 80%), modes (Dehumidify, Dry clothes, Purify) and fan speed
 - Display light, swing, UV and ion, mute and child lock
-- Warns about a full or missing water tank, a filter that needs cleaning, and faults
+- Warns about a full or missing water tank, a filter that needs cleaning, and faults, with notifications
+- Home screen widget with the humidity and a power button
+- Timer and schedules, run by a [small service](server/README.md) on a home server such as TrueNAS
 - Light and dark theme, and updates from here on GitHub
 
 ## What you need
@@ -35,7 +37,7 @@ It supports the Gree module that reports model **13805**. Other dehumidifiers th
 
 ## Privacy
 
-The app talks to two places only: your dehumidifier, and GitHub to look for new versions. It sends no usage data. Your Wi-Fi password goes only to the dehumidifier during setup, and is not saved.
+The app talks to your dehumidifier, to GitHub to look for new versions, and to your own schedule service if you set one up. It sends no usage data. Your Wi-Fi password goes only to the dehumidifier during setup, and is not saved.
 
 ## Credits
 
