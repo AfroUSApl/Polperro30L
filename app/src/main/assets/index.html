@@ -199,7 +199,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <dl><dt>App</dt><dd>Polperro 30L <span id="ver"></span></dd><dt>Address</dt><dd id="abIp"></dd><dt>Model number</dt><dd id="abMid"></dd><dt>Wi-Fi module</dt><dd id="abVer"></dd></dl>
   <button id="cSw" class="wide tog" role="switch" style="margin-top:10px"><span>Count me in usage stats<small>App version, Android version and phone model, once per version</small></span><i></i></button>
   <p style="margin:14px 0 0">Talks to the dehumidifier directly on your home network. No cloud and no account. Not affiliated with Polperro, Gree or EWPE.</p></div>
-  <h2 style="margin:24px 0 4px">More apps</h2><p style="margin:0 0 12px;color:var(--dim)">My other free apps. No ads and no account.</p><div id="apps"></div></section>
+  <h2 style="margin:24px 0 4px">More apps</h2><p style="margin:0 0 12px;color:var(--dim)">My free apps. No ads and no account.</p><div id="apps"></div></section>
 </main>
 <nav aria-label="Main">
  <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
@@ -359,8 +359,8 @@ function drawApps(){
   $('apps').replaceChildren(...JSON.parse(Native.apps()).map(p=>{const a=A[p.pkg]=A[p.pkg]||{},c=el('div','','card app'),t=el('div'),two=el('div','','two'),go=el('button','',''),gh=el('button','GitHub');
     const n=a.latest,have=p.code>0,newer=n&&n.code>p.code;
     t.append(el('b',p.name),el('small',[have?'Installed: '+p.version:'Not installed',n?have&&!newer?'up to date':'newest: '+n.version+(n.size?' ('+(n.size<1e6?Math.round(n.size/1e3)+' KB':(n.size/1e6).toFixed(1)+' MB')+')':''):a.failed?'newest version unknown':'checking…'].join('  ·  ')));
-    go.textContent=a.busy?'Please wait…':!p.fits?'Needs Android 10':have&&!newer?'Open':(have?'Update':'Install')+(n?' '+n.version:'');go.disabled=!!a.busy||!p.fits||!n&&!have;if(!have||newer)go.className='main';
-    go.onclick=()=>have&&!newer?Native.appOpen(p.pkg):getApp(p.pkg);gh.onclick=()=>Native.appPage(p.pkg);two.append(go,gh);
+    go.textContent=a.busy?'Please wait…':!p.fits?'Needs Android 10':have&&!newer?p.self?'App update':'Open':(have?'Update':'Install')+(n?' '+n.version:'');go.disabled=!!a.busy||!p.fits||!n&&!have;if(!have||newer)go.className='main';
+    go.onclick=()=>p.self?(open('update'),newer&&Native.checkUpdate()):have&&!newer?Native.appOpen(p.pkg):getApp(p.pkg);gh.onclick=()=>Native.appPage(p.pkg);two.append(go,gh);
     c.append(el('i',p.icon),t,el('p',p.about),two);if(a.say){const s=el('p',a.say,'say');s.setAttribute('role','status');c.append(s)}return c}))}
 async function loadApps(){drawApps();await Promise.all(Object.keys(A).map(async k=>{const r=await ask('appLatest',k);A[k].failed=!r;if(r)A[k].latest=JSON.parse(r);if(sub==='about')drawApps()}))}
 async function getApp(k){const a=A[k];a.busy=true;a.say='Downloading…';drawApps();const r=await ask('appInstall',k);

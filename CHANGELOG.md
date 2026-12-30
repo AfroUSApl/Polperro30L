@@ -1,5 +1,9 @@
 # Changes
 
+## 0.9 (code 9)
+
+- More apps: Polperro 30L is in the list too. Its button opens App update
+
 ## 0.8 (code 8)
 
 - Tablets: the panel now fills the screen, with bigger numbers and buttons

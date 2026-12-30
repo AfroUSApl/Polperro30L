@@ -19,7 +19,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * The developer's other apps, on Settings > About. Each publishes the same small update.json with its GitHub releases,
+ * The developer's apps, this one included, on Settings > About. Each publishes the same small update.json with its GitHub releases,
  * so its newest version can be shown, downloaded, checked and handed to Android's installer.
  */
 final class OtherApps {
@@ -32,6 +32,7 @@ final class OtherApps {
             new App1("ChargeLog", "⚡", "com.afrousapl.chargelab", "ChargeLog", 29, "Charging and battery monitor: live watts, real battery health, every charge saved, AirPods battery."),
             new App1("Watch9", "⌚", "com.afrousapl.watch9", "Watch9", 29, "Companion app for the \"Watch 9\" smartwatch: health data, reminders and watch faces. No account, no cloud."),
             new App1("S5 Vacuum", "🧹", "com.afrousapl.s5vacuum", "S5Vacuum", 26, "Remote for the Roborock S5 Max running Valetudo: clean rooms or zones, manual control, maintenance. No cloud."),
+            new App1("Polperro 30L", "💧", "com.afrousapl.polperro30l", "Polperro30L", 26, "This app. Remote for the Polperro L30 dehumidifier, laid out like its front panel: modes, humidity, schedules. No cloud."),
     };
     interface Told { void result(String pkg, boolean ok, String text); }
     static volatile Told told;
@@ -44,7 +45,7 @@ final class OtherApps {
         JSONArray l = new JSONArray();
         try {
             for (App1 a : ALL) {
-                JSONObject o = new JSONObject().put("name", a.name).put("icon", a.icon).put("pkg", a.pkg).put("about", a.about).put("fits", Build.VERSION.SDK_INT >= a.sdk);
+                JSONObject o = new JSONObject().put("name", a.name).put("icon", a.icon).put("pkg", a.pkg).put("about", a.about).put("fits", Build.VERSION.SDK_INT >= a.sdk).put("self", a.pkg.equals(c.getPackageName()));
                 try { PackageInfo i = c.getPackageManager().getPackageInfo(a.pkg, 0); o.put("code", i.getLongVersionCode()).put("version", i.versionName); } catch (Exception e) { o.put("code", 0); }
                 l.put(o);
             }
