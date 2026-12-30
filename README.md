@@ -29,7 +29,7 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
   <img src="docs/widgets.png" width="380" alt="The seven widgets">
 
 - Timer and schedules, run by a [small service](server/README.md) on a home server such as TrueNAS
-- **More apps** on the About page: install or update my other apps, ChargeLog, Watch9 and S5 Vacuum
+- **More apps** on the About page: install or update my other apps, ChargeLog, Watch9 and Vacuum
 - Light and dark theme, and updates from here on GitHub
 
 ## What you need

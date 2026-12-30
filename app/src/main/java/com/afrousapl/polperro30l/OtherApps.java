@@ -31,7 +31,7 @@ final class OtherApps {
     private static final App1[] ALL = {
             new App1("ChargeLog", "⚡", "com.afrousapl.chargelab", "ChargeLog", 29, "Charging and battery monitor: live watts, real battery health, every charge saved, AirPods battery."),
             new App1("Watch9", "⌚", "com.afrousapl.watch9", "Watch9", 29, "Companion app for the \"Watch 9\" smartwatch: health data, reminders and watch faces. No account, no cloud."),
-            new App1("S5 Vacuum", "🧹", "com.afrousapl.s5vacuum", "S5Vacuum", 26, "Remote for the Roborock S5 Max running Valetudo: clean rooms or zones, manual control, maintenance. No cloud."),
+            new App1("Vacuum", "🧹", "com.afrousapl.s5vacuum", "Vacuum", 26, "Remote for robot vacuums running Valetudo, made for the Roborock S5 Max: clean rooms or zones, manual control, maintenance. No cloud."),
             new App1("Polperro 30L", "💧", "com.afrousapl.polperro30l", "Polperro30L", 26, "This app. Remote for the Polperro L30 dehumidifier, laid out like its front panel: modes, humidity, schedules. No cloud."),
     };
     interface Told { void result(String pkg, boolean ok, String text); }
