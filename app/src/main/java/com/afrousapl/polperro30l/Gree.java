@@ -190,7 +190,7 @@ final class Gree {
         try {
             for (int v : new int[]{1, 2, 1, 2}) {
                 JSONObject r = ask(v, START[v], new JSONObject().put("mac", mac).put("t", "bind").put("uid", 0), "bindok", 1);
-                if (r != null && r.optString("key").length() == 16) { version = v; key = bytes(r.getString("key")); return; }
+                if (r != null && r.optString("key").length() == 16) { version = v; key = bytes(r.getString("key")); App.log("Connected, encryption V" + v); return; }
             }
         } catch (JSONException e) { throw new IOException(e); }
         throw new IOException("no answer");

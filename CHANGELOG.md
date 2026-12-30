@@ -1,5 +1,10 @@
 # Changes
 
+## 0.4 (code 4)
+
+- Settings > Log and report: see the app's log, share it, or send a report to the developer. Nothing is sent until you press Send, and you can read it first
+- Optional usage stats, asked once and off unless you say yes: app version, Android version and phone model
+
 ## 0.3 (code 3)
 
 - Notifications when the water tank is full, the filter needs cleaning or there is a fault

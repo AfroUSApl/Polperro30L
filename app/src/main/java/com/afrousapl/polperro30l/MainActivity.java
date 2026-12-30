@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
         web.loadUrl("file:///android_asset/index.html");
         Updater.whatsNew(this);
     }
-    @Override protected void onResume() { super.onResume(); web.onResume(); js("window.appVisible&&appVisible(true)"); Watch.plan(this); PowerWidget.draw(this, false); Updater.check(this, true); }
+    @Override protected void onResume() { super.onResume(); web.onResume(); js("window.appVisible&&appVisible(true)"); Watch.plan(this); PowerWidget.draw(this, false); Updater.check(this, true); Stats.send(this); }
     @Override protected void onPause() { js("window.appVisible&&appVisible(false)"); web.onPause(); super.onPause(); }
     @Override protected void onDestroy() { pool.shutdownNow(); web.destroy(); web = null; super.onDestroy(); }
     @Override public void onBackPressed() {
@@ -94,7 +94,49 @@ public class MainActivity extends Activity {
     }
     @Override public void onRequestPermissionsResult(int code, String[] p, int[] r) { super.onRequestPermissionsResult(code, p, r); js("window.rows&&rows()"); }
 
+    /** What phone and dehumidifier it is, for a report. */
+    private String about() {
+        JSONObject v = Unit.last(this);
+        return "Polperro 30L v" + Updater.versionName(this) + "\n" + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL + ", Android " + android.os.Build.VERSION.RELEASE
+                + "\nDehumidifier: " + (Unit.known(this) ? "model " + prefs.getString("mid", "?") + ", Wi-Fi module " + prefs.getString("ver", "?") : "not set up")
+                + "\nLast values: " + (v == null ? "none" : v) + "\nSchedule service: " + (prefs.getString("helper", "").isEmpty() ? "not set up" : "set up")
+                + "\nNotifications: " + (Unit.allowed(this) ? "allowed" : "blocked") + ", tank " + Unit.wants(this, "tank") + ", filter and faults " + Unit.wants(this, "care") + "\nWidget: " + (PowerWidget.used(this) ? "yes" : "no");
+    }
+    private String head(String number, String message) { String w = message.trim(); return "Report " + number + (w.isEmpty() ? "" : "\nMessage: " + w) + "\n\n" + about(); }
+    private String cleanLog() {
+        String h = prefs.getString("helper", "").replace("http://", "").replaceFirst(":\\d+$", ""), phone = android.provider.Settings.Global.getString(getContentResolver(), "device_name");
+        return Report.clean(AppLog.all(), Arrays.asList(h, android.os.Build.MODEL.equals(phone) ? null : phone));
+    }
+    private static long reported;
+
     private final class Bridge {
+        @JavascriptInterface public String log(boolean problems) {
+            StringBuilder s = new StringBuilder();
+            java.util.List<String> all = AppLog.all();
+            if (problems) all.removeIf(l -> l.length() < 17 || l.charAt(16) != '!');
+            for (String l : all.subList(Math.max(0, all.size() - 400), all.size())) s.append(l).append('\n');
+            return s.toString();
+        }
+        @JavascriptInterface public void clearLog() { AppLog.clear(); }
+        @JavascriptInterface public void shareLog() {
+            String t = about() + "\n\n" + cleanLog();
+            String text = t.length() > 100_000 ? t.substring(0, 2_000) + "\n…\n" + t.substring(t.length() - 98_000) : t;
+            runOnUiThread(() -> startActivity(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_SUBJECT, "Polperro 30L log").putExtra(Intent.EXTRA_TEXT, text), "Share log")));
+        }
+        @JavascriptInterface public String reportNumber() { return Integer.toHexString(new java.security.SecureRandom().nextInt() | 0x10000000).toUpperCase(java.util.Locale.ROOT); }
+        /** Exactly what would be sent. */
+        @JavascriptInterface public String reportText(String number, String message) { return Report.fit(head(number, message), cleanLog(), Report.SIZES[0]); }
+        @JavascriptInterface public void sendReport(int id, String number, String message) {
+            String h = head(number, message), l = cleanLog();
+            new Thread(() -> {
+                boolean soon = System.currentTimeMillis() - reported < 30_000;
+                int code = soon ? -1 : Report.send(h, l);
+                if (code == 200) reported = System.currentTimeMillis();
+                runOnUiThread(() -> js("onReply(" + id + ",'" + code + "')"));
+            }).start();
+        }
+        @JavascriptInterface public String stats() { return !Stats.asked(MainActivity.this) ? "ask" : Stats.on(MainActivity.this) ? "on" : "off"; }
+        @JavascriptInterface public void setStats(boolean on) { Stats.choose(MainActivity.this, on); }
         @JavascriptInterface public String notes() {
             Activity a = MainActivity.this;
             return "{\"tank\":" + Unit.wants(a, "tank") + ",\"care\":" + Unit.wants(a, "care") + ",\"allowed\":" + Unit.allowed(a) + ",\"asked\":" + (android.os.Build.VERSION.SDK_INT < 33 || App.prefs(a).getBoolean("note_asked", false)) + "}";
@@ -112,7 +154,7 @@ public class MainActivity extends Activity {
             String base = prefs.getString("helper", "");
             new Thread(() -> {
                 String r = "";
-                try { if (!base.isEmpty()) r = Helper.call(base, method, path, body); } catch (Exception e) { App.log("! Helper: " + e); }
+                try { if (!base.isEmpty()) r = Helper.call(base, method, path, body); if (!method.equals("GET") || !r.startsWith("200")) App.log((r.startsWith("200") ? "" : "! ") + "Schedule service: " + method + " " + path + " " + r.split("\n")[0]); } catch (Exception e) { App.log("! Helper: " + e); }
                 String out = r;
                 runOnUiThread(() -> js("onReply(" + id + "," + JSONObject.quote(out) + ")"));
             }).start();
@@ -129,11 +171,12 @@ public class MainActivity extends Activity {
             work(id, () -> {
                 JSONObject o = new JSONObject(json);
                 for (Iterator<String> i = o.keys(); i.hasNext(); ) if (!WRITE.contains(i.next())) throw new IllegalArgumentException("not allowed");
+                App.log("Send " + json);
                 gree.command(o);
                 return "ok";
             });
         }
-        @JavascriptInterface public void find(int id, String address) { work(id, () -> Gree.find(address.trim(), 2500).toString()); }
+        @JavascriptInterface public void find(int id, String address) { work(id, () -> { org.json.JSONArray f = Gree.find(address.trim(), 2500); StringBuilder s = new StringBuilder("Search" + (address.trim().isEmpty() ? "" : " at one address") + ": " + f.length() + " found"); for (int i = 0; i < f.length(); i++) s.append(", model ").append(f.getJSONObject(i).optString("mid")).append(" ").append(f.getJSONObject(i).optString("ver")); App.log(s.toString()); return f.toString(); }); }
 
         /** Sends the home Wi-Fi details to the dehumidifier's own hotspot. They are not saved or logged. */
         @JavascriptInterface public void join(int id, String ssid, String password, boolean force) {
@@ -145,7 +188,9 @@ public class MainActivity extends Activity {
                     String host = "192.168.1.1";
                     android.net.LinkProperties l = cm.getLinkProperties(n);
                     if (l != null) for (android.net.RouteInfo r : l.getRoutes()) if (r.isDefaultRoute() && r.getGateway() instanceof java.net.Inet4Address && !r.getGateway().isAnyLocalAddress()) host = r.getGateway().getHostAddress();
-                    return Gree.join(host, ssid, password, force, n::bindSocket);
+                    String r = Gree.join(host, ssid, password, force, n::bindSocket);
+                    App.log("Wi-Fi setup: " + r + (force ? " (sent without a check)" : ""));
+                    return r;
                 }
                 return "nowifi";
             });

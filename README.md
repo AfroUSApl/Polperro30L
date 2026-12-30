@@ -37,7 +37,15 @@ It supports the Gree module that reports model **13805**. Other dehumidifiers th
 
 ## Privacy
 
-The app talks to your dehumidifier, to GitHub to look for new versions, and to your own schedule service if you set one up. It sends no usage data. Your Wi-Fi password goes only to the dehumidifier during setup, and is not saved.
+The app talks to your dehumidifier, to GitHub to look for new versions, and to your own schedule service if you set one up. It has no ads, accounts or tracking. Your Wi-Fi password goes only to the dehumidifier during setup, and is not saved.
+
+| What | When | What is sent |
+|---|---|---|
+| Update check | Automatically, to GitHub. You can turn it off | Nothing about you |
+| Usage stats | Only if you tap **Yes, count me**, asked once | App version, Android version and phone model, once after installing and once after each update, through Google Forms. For example `update, 0.4, Android 13, samsung SM-N9860` |
+| Report | Only when you press **Send** in **Settings → Log and report** | The app's log, phone model, Android version, the dehumidifier's model and values, and what you write, through Google Forms. Network addresses and device numbers are taken out. You can read it first |
+
+Change your answer about usage stats any time in **Settings → About**.
 
 ## Credits
 

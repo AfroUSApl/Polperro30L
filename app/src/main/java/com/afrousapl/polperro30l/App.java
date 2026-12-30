@@ -10,7 +10,7 @@ import android.util.Log;
 final class App {
     static final Handler ui = new Handler(Looper.getMainLooper());
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("updates", Context.MODE_PRIVATE); }
-    static void log(String s) { Log.i("Polperro30L", s); }
+    static void log(String s) { Log.i("Polperro30L", s); AppLog.add(s); }
     private App() {}
 }
 

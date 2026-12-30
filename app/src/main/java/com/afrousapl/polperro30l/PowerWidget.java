@@ -64,7 +64,7 @@ public class PowerWidget extends AppWidgetProvider {
         new Thread(() -> {
             try {
                 Gree g = Unit.connect(c);
-                if (on != null) { g.command(new JSONObject().put("Pow", on ? 1 : 0)); Thread.sleep(1500); }
+                if (on != null) { App.log("Widget: turn " + (on ? "on" : "off")); g.command(new JSONObject().put("Pow", on ? 1 : 0)); Thread.sleep(1500); }
                 Unit.read(c, g, on != null);
             } catch (Exception e) {
                 App.log("! Widget: " + e);

@@ -22,7 +22,7 @@ public class Watch extends JobService {
     @Override public boolean onStartJob(JobParameters p) {
         new Thread(() -> {
             // Without an answer the phone is probably not at home. The next check tries again.
-            try { if (Unit.known(this)) Unit.read(this, Unit.connect(this), false); } catch (Exception e) { App.log("Check: " + e.getMessage()); PowerWidget.draw(this, false); }
+            try { if (Unit.known(this)) Unit.read(this, Unit.connect(this), false); } catch (Exception e) { App.log("Check in the background: " + e.getMessage()); PowerWidget.draw(this, false); }
             jobFinished(p, false);
         }).start();
         return true;

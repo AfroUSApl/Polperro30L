@@ -28,10 +28,19 @@ final class Unit {
     /** Reads the values. With quiet, the user has them on screen, so no new notification is shown. */
     static JSONObject read(Context c, Gree g, boolean quiet) throws IOException {
         JSONObject v = g.status(READ);
+        note(v);
         prefs(c).edit().putString("last", v.toString()).putLong("at", System.currentTimeMillis()).apply();
         PowerWidget.draw(c, false);
         look(c, v, quiet);
         return v;
+    }
+    private static final String[] TOLD = {"Pow", "Dmod", "Dwet", "WdSpd", "DwatFul", "Dfltr", "AllErr", "Lig", "SwUpDn", "Health", "Quiet", "ChildLock"};
+    private static String told = "";
+    /** Writes the settings to the log when they have changed. */
+    private static synchronized void note(JSONObject v) {
+        StringBuilder s = new StringBuilder("State:");
+        for (String k : TOLD) s.append(' ').append(k).append('=').append(v.opt(k));
+        if (!s.toString().equals(told)) { told = s.toString(); App.log(told); }
     }
     static JSONObject last(Context c) {
         try { return new JSONObject(prefs(c).getString("last", "")); } catch (Exception e) { return null; }
