@@ -32,6 +32,7 @@ final class Unit {
         prefs(c).edit().putString("last", v.toString()).putLong("at", System.currentTimeMillis()).apply();
         PowerWidget.draw(c, false);
         look(c, v, quiet);
+        PhoneTimer.seen(c, v);
         return v;
     }
     private static final String[] TOLD = {"Pow", "Dmod", "Dwet", "WdSpd", "DwatFul", "Dfltr", "AllErr", "Lig", "SwUpDn", "Health", "Quiet", "ChildLock"};

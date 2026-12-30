@@ -1,5 +1,10 @@
 # Changes
 
+## 0.13 (code 13)
+
+- The Timer button works without a home server. Set 00 to 24 hours, like on the panel, and the phone turns the dehumidifier off or on
+- If the phone is not on home Wi-Fi at that time, the app keeps trying for an hour and tells you
+
 ## 0.12 (code 12)
 
 - More apps: S5 Vacuum has a new name, Vacuum

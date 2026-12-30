@@ -47,7 +47,7 @@ ol{margin:0 0 14px;padding-left:22px}ol li{margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
 .card p{margin:0 0 14px;color:var(--dim)}.card p.err{color:var(--bad)}
 .main{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:650}.wide,.card .main{width:100%}
-.step{display:flex;align-items:center;justify-content:space-between;text-align:center}.step b{font-size:40px;font-weight:650;line-height:1.2}.step button{width:68px;height:60px;font-size:30px;line-height:1;padding:0;border-radius:16px}
+.step{display:flex;align-items:center;justify-content:space-between;text-align:center}.step b{font-size:40px;font-weight:650;line-height:1.2}#tmNum{width:auto;height:auto;min-width:120px;background:none;border-color:transparent;padding:4px 12px}#tmNum b{display:block;font-size:56px;font-variant-numeric:tabular-nums}#tmNum small{display:block;font-size:14px;line-height:1.3;color:var(--dim)}.step>button:not(#tmNum){width:68px;height:60px;font-size:30px;line-height:1;padding:0;border-radius:16px}
 .note{color:var(--dim);font-size:14px;margin:10px 0 0!important}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:var(--card);border-radius:14px;padding:3px}
 .seg button{border:0;background:none;color:var(--dim);border-radius:11px;min-height:50px;padding:4px;line-height:1.2}
@@ -119,7 +119,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
 <div id="shade" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><h2 id="shT"></h2>
  <div id="shHum" class="step"><button id="minus" aria-label="Lower target">−</button><b id="target" aria-live="polite">–</b><button id="plus" aria-label="Higher target">+</button></div>
- <div id="shTimer" hidden><p id="tmMsg" style="margin:0 0 14px"></p><div class="four" id="tmGo"></div><button id="tmStop" class="wide" style="margin-top:8px" hidden>Cancel the timer</button><button id="tmPlans" class="wide" style="margin-top:8px"></button></div>
+ <div id="shTimer" hidden><p id="tmMsg" style="margin:0 0 14px"></p><div class="step" id="tmGo"><button id="tmMinus" aria-label="One hour less">−</button><button id="tmNum" aria-label="One hour more"><b id="tmH" aria-live="polite">00</b><small>hours</small></button><button id="tmPlus" aria-label="One hour more">+</button></div><p id="tmNote" style="margin:14px 0 0;color:var(--dim);font-size:14px"></p><button id="tmStop" class="wide" style="margin-top:14px" disabled>Cancel the timer</button><button id="tmPlans" class="wide" style="margin-top:8px">Schedules</button></div>
  <div id="shList"></div><p class="note" id="shN" hidden></p><button id="shX" class="wide">Close</button></div>
 <main id="set" hidden>
  <header><button id="setBack" class="back" aria-label="Back to Settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="setTitle">Settings</h1></header>
@@ -169,7 +169,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <p class="err" id="edErr" role="alert" hidden></p>
   <button id="edSave" class="main wide">Save schedule</button><button id="edDel" class="wide" style="margin-top:12px;color:var(--bad)">Delete schedule</button></section>
  <section class="card" id="sub-server" hidden>
-  <p>Timers and schedules run on a small service on a computer that is always on, such as TrueNAS. They work when your phone is away or off.</p>
+  <p>Schedules run on a small service on a computer that is always on, such as TrueNAS. They work when your phone is away or off. The Timer button then uses it too.</p>
   <button id="svGuide" class="wide" style="margin-bottom:20px">How to install it</button>
   <label>Its address<input id="svAddr" autocapitalize="off" autocomplete="off" spellcheck="false" inputmode="url" placeholder="For example 192.168.1.10"></label>
   <button id="svSave" class="main">Save and test</button><p id="svMsg" role="status" style="margin:14px 0 0;color:var(--tx)" hidden></p></section>
@@ -203,7 +203,8 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
    <details><summary><span>I don't get a notification when the tank is full</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><ul><li>Check <b>Settings &gt; Notifications</b> and send a test.</li><li>The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.</li><li>Set the app's battery use to <b>Unrestricted</b> in Android's settings.</li><li><b>Mute</b> also silences the dehumidifier's own alarm.</li></ul></details>
    <details><summary><span>How do I add a widget?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Hold a finger on an empty place on your Home screen, tap <b>Widgets</b> and find <b>Polperro 30L</b>. There are seven, from 1x1 to 4x2, and you can resize them.</p><p>The values are refreshed about every 15 minutes. They turn grey when they are older than 45 minutes. Tap the power button then to get a new reading.</p><p>The mode and target buttons work while the dehumidifier is on and the tank is in place.</p></details>
    <details><summary><span>Target and fan can't be changed</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p><b>Dry clothes</b> always aims for 50% with the high fan. <b>Purify</b> has no target. Choose <b>Dehumidify</b> to set them yourself.</p></details>
-   <details><summary><span>Why does the timer need a home server?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>The app has no way to store a schedule in the dehumidifier, so something has to be awake to send the command. A phone may be asleep or away. You don't need this for normal use: set a target humidity and leave it on. The Timer button on the dehumidifier itself also works.</p></details></div>
+   <details><summary><span>How does the timer work?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Each tap adds an hour, from 01 to 24, and then it is 00 again, like on the panel. It turns the dehumidifier off when it is on, and on when it is off.</p><p>Your <b>phone</b> sends the command, because the dehumidifier doesn't run timers sent over Wi-Fi. The phone must be on and on your home Wi-Fi at that time. If it isn't, the app keeps trying for an hour and tells you. The app can be closed, but not with <b>Force stop</b>.</p><p>Android may show an alarm clock icon while a timer is set. The timer on the dehumidifier's own panel is separate, and the app can't see it.</p></details>
+   <details><summary><span>Do I need a home server?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>No. It is only for <b>schedules</b> on set days and times, so they work when your phone is away.</p></details></div>
   <div class="card" style="margin-top:20px"><h2>Still not working?</h2><p>Send a report from the app, or write on GitHub.</p><button id="hpLog" class="main" style="margin-bottom:10px">Log and report</button><button id="hpGit" class="wide">Open GitHub</button></div></section>
  <section id="sub-log" hidden>
   <div class="card" id="rpBox"><h2>Send a report</h2>
@@ -278,10 +279,10 @@ function draw(){
   lit('lUV',V.Health>0);lit('lIon',V.Health>0);lit('lFan',on,FANS[V.WdSpd]||'');lit('lMode',on,{2:'Dehu',5:'Dry',9:'Purify'}[mode]||'');lit('lMute',V.Quiet>0);lit('lSwing',V.SwUpDn>0);lit('lTemp',1,V.TemSen>0?V.TemSen-40+'°C':'');
   const goal=fixed?mode===5?'50%':'Off':15+5*V.Dwet+'%';
   $('aim').textContent=!online||full?'':mode===9?'No target':'Target '+goal;
-  $('state').textContent=!has?'Not set up yet':!online?misses>1?'Not connected':'Connecting…':full?'Stopped, the water tank is full':on?MODES[mode]||'On':'Standby';if(H&&H.timer&&online)$('state').textContent+=' · turns '+(H.timer.on?'on':'off')+' at '+clock(H.timer.at);
+  $('state').textContent=!has?'Not set up yet':!online?misses>1?'Not connected':'Connecting…':full?'Stopped, the water tank is full':on?MODES[mode]||'On':'Standby';const tm=timerNow();if(tm&&has)$('state').textContent+=' · turns '+(tm.on?'on':'off')+' at '+clock(tm.at);
   $('err').hidden=!has||online||misses<2;$('err').textContent="Can't reach the dehumidifier. Check that you're on home Wi-Fi and that it is plugged in. If its address changed, find it again in Settings.";
   $('tank').hidden=!online||!full;$('fault').hidden=!online||full||!(V.AllErr>0);$('filter').hidden=!online||!(V.Dfltr>0);
-  const rest=online&&!on&&!full;$('panel').classList.toggle('standby',rest);$('kWifi').classList.toggle('set',online);$('kWifi').disabled=rest;$('kTimer').classList.toggle('set',!!(H&&H.timer));$('kTimer').disabled=!has;
+  const rest=online&&!on&&!full;$('panel').classList.toggle('standby',rest);$('kWifi').classList.toggle('set',online);$('kWifi').disabled=rest;$('kTimer').classList.toggle('set',!!tm);$('kTimer').disabled=!has;
   const p=$('pow');p.disabled=off;p.setAttribute('aria-label',on?'Turn off':'Turn on');p.classList.toggle('on',online&&on);$('setup').hidden=has;$('count').hidden=!online||Native.stats()!=='ask';
   all('[data-key]').forEach(b=>{const k=b.dataset.key;b.setAttribute('aria-checked',online&&V[k]>0);b.disabled=lock&&!(k==='ChildLock'&&online&&on)||rest||k==='Health'&&mode===9});
   all('[data-sheet]').forEach(b=>b.disabled=lock||rest);if((lock||rest)&&sheet&&sheet!=='timer')closeSheet();
@@ -298,7 +299,7 @@ function list(l,sub,now,off,pick){
     b.setAttribute('aria-pressed',c===now);b.onclick=()=>{closeSheet();if(c!==now)pick(c)};return b}));
 }
 function openSheet(k){sheet=k;$('sheet').hidden=$('shade').hidden=false;draw();$('shX').focus()}
-function closeSheet(){sheet='';$('sheet').hidden=$('shade').hidden=true}
+function closeSheet(){if(sheet==='timer')keepTimer();sheet='';$('sheet').hidden=$('shade').hidden=true}
 all('[data-sheet]').forEach(b=>b.onclick=()=>openSheet(b.dataset.sheet));$('shX').onclick=$('shade').onclick=closeSheet;
 $('setup').onclick=()=>open('conn');$('pow').onclick=()=>send({Pow:V.Pow===1?0:1});
 $('minus').onclick=()=>target(-1);$('plus').onclick=()=>target(1);
@@ -322,11 +323,25 @@ async function change(m,path,o,done){try{await api(m,path,o);if(done)toast(done)
 const actText=a=>!a.on?'Turn off':['Turn on',a.mode?MODES[a.mode]:'',a.target?a.target+'%':'',a.fan!=null?FANS[a.fan]+' fan':''].filter(Boolean).join(' · ');
 const dayText=d=>d.length===7?'Every day':d.length===5&&!d.includes(0)&&!d.includes(6)?'Monday to Friday':d.length===2&&d.includes(0)&&d.includes(6)?'Weekend':WEEK.filter(x=>d.includes(x)).map(x=>DAYS[x]).join(', ');
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+/* The Timer button counts hours like the panel: 00 to 24, then 00 again. This phone keeps the timer, or the service when there is one. */
+let draft=null,dt;
+const useH=()=>!!Native.helperAddress();
+function timerNow(){if(useH())return H&&H.timer;const t=Native.timer();return t?JSON.parse(t):null}
+const hoursLeft=t=>t?Math.max(1,Math.min(24,Math.ceil((t.at-Date.now()/1000)/3600-.01))):0;
+const leftText=s=>{const m=Math.max(1,Math.ceil(s/60)),h=Math.floor(m/60);return [h?h+' h':'',m%60||!h?m%60+' min':''].filter(Boolean).join(' ')};
 function drawTimer(on){
-  const set=Native.helperAddress(),t=H&&H.timer;
-  $('tmMsg').textContent=!set?'The timer needs the schedule service on your home server.':!H?"Can't reach the schedule service right now.":t?'It turns '+(t.on?'on':'off')+' at '+clock(t.at)+'.':'Turn '+(on?'off':'on')+' after:';
-  $('tmGo').hidden=!H||!!t;$('tmGo').replaceChildren(...[1,2,4,8].map(h=>{const b=el('button',h+' h');b.onclick=()=>{closeSheet();change('PUT','/api/timer',{minutes:h*60,on:!on},'It turns '+(on?'off':'on')+' in '+h+(h>1?' hours':' hour'))};return b}));
-  $('tmStop').hidden=!t;$('tmPlans').textContent=set?'Schedules':'Set it up'}
+  const wait=useH()&&!H,t=timerNow(),h=draft??hoursLeft(t),act=t&&draft==null?t.on:!on,late=t&&t.at*1000<Date.now();
+  $('tmH').textContent=String(h).padStart(2,'0');$('tmGo').hidden=wait;
+  $('tmMsg').textContent=wait?"Can't reach the schedule service right now.":!h?'Turn '+(act?'on':'off')+' after how many hours?':draft==null&&late?'Trying to turn it '+(act?'on':'off')+'…':'Turns '+(act?'on':'off')+' at '+clock(draft==null?t.at:Date.now()/1000+h*3600)+(draft==null?', in '+leftText(t.at-Date.now()/1000):'')+'.';
+  $('tmNote').textContent=useH()?'':'This phone sends the command, so it must be on and on your home Wi-Fi at that time. The app can be closed.';$('tmNote').hidden=useH();
+  $('tmStop').disabled=!t&&!draft;$('tmPlans').hidden=!useH()}
+function hour(d){const h=draft??hoursLeft(timerNow());draft=d>0?(h+1)%25:h?h-1:24;clearTimeout(dt);dt=setTimeout(keepTimer,1500);draw()}
+/* Sets what the user tapped to. Also called when the sheet or the app closes, so nothing is lost. */
+function keepTimer(){
+  clearTimeout(dt);if(draft==null)return;const h=draft,on=V.Pow!==1,had=timerNow();draft=null;
+  if(useH()){if(h||had)change(h?'PUT':'DELETE','/api/timer',h?{minutes:h*60,on}:null,h?'It turns '+(on?'on':'off')+' in '+h+(h>1?' hours':' hour'):'Timer cancelled')}
+  else if(h||had){Native.setTimer(h*60,on);toast(h?'It turns '+(on?'on':'off')+' at '+clock(timerNow().at):'Timer cancelled')}
+  draw()}
 function drawPlans(err){
   const set=!!Native.helperAddress();
   $('plMsg').textContent=err||(!set?'Turn the dehumidifier on and off on days and times you choose. This needs a small service on your home server.':!H?'Loading…':!H.plans.length?'No schedules yet.':'The times are on the clock of the service: it is '+H.now+' there.');
@@ -355,8 +370,8 @@ $('plAdd').onclick=()=>edit(null);$('plServer').onclick=()=>open('server');$('sv
 $('svSave').onclick=async()=>{const say=t=>{$('svMsg').textContent=t;$('svMsg').hidden=false};$('svAddr').blur();
   if(!Native.setHelper($('svAddr').value))return say('Type an address such as 192.168.1.10.');if(!Native.helperAddress()){H=null;drawPlans();rows();return say('Removed.')}
   say('Testing…');await loadH();say(H?'Connected. Its clock says '+H.now+' '+H.zone+'.':$('plMsg').textContent)};
-$('kTimer').onclick=()=>{openSheet('timer');loadH()};$('kWifi').onclick=()=>open('conn');
-$('tmStop').onclick=()=>{closeSheet();change('DELETE','/api/timer',null,'Timer cancelled')};$('tmPlans').onclick=()=>open(Native.helperAddress()?'plan':'server');
+$('kTimer').onclick=()=>{openSheet('timer');loadH()};$('tmPlus').onclick=$('tmNum').onclick=()=>hour(1);$('tmMinus').onclick=()=>hour(-1);$('kWifi').onclick=()=>open('conn');
+$('tmStop').onclick=()=>{draft=0;closeSheet()};$('tmPlans').onclick=()=>open('plan');
 /* ---- Log, report and usage stats ---- */
 let lgBad=false,rpNo='';
 function drawLines(){const l=Native.log(lgBad).split('\n').filter(Boolean),box=$('lgText');all('[data-log]').forEach(b=>b.setAttribute('aria-pressed',!!b.dataset.log===lgBad));
@@ -440,7 +455,7 @@ all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-sub]'
 all('[data-theme]').forEach(b=>b.onclick=()=>{Native.setTheme(b.dataset.theme);applyTheme()});
 const up=()=>sub==='wifi'?open('conn'):sub==='edit'||sub==='server'?open('plan'):show(sub?'set':'home');$('setBack').onclick=up;$('chk').onclick=()=>Native.checkUpdate();$('upd').onclick=()=>Native.openReleases();$('auto').onclick=()=>{Native.setAutoUpdate(!Native.autoUpdate());rows()};
 window.goBack=()=>{if(sheet){closeSheet();return true}if(tab==='home')return false;up();return true};
-window.appVisible=v=>{visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH();if(sub==='about')drawApps()}};
+window.appVisible=v=>{if(!v)keepTimer();visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH();if(sub==='about')drawApps()}};
 applyTheme();drawLog();show('home');poll();loadH();
 {const n=JSON.parse(Native.notes());if(unit().mac&&!n.allowed&&!n.asked)Native.allowNotes()}
 </script></body></html>

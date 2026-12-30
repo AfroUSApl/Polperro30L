@@ -101,7 +101,7 @@ public class MainActivity extends Activity {
         return "Polperro 30L v" + Updater.versionName(this) + "\n" + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL + ", Android " + android.os.Build.VERSION.RELEASE
                 + "\nDehumidifier: " + (Unit.known(this) ? "model " + prefs.getString("mid", "?") + ", Wi-Fi module " + prefs.getString("ver", "?") : "not set up")
                 + "\nLast values: " + (v == null ? "none" : v) + "\nSchedule service: " + (prefs.getString("helper", "").isEmpty() ? "not set up" : "set up")
-                + "\nNotifications: " + (Unit.allowed(this) ? "allowed" : "blocked") + ", tank " + Unit.wants(this, "tank") + ", filter and faults " + Unit.wants(this, "care") + "\nWidgets: " + PowerWidget.list(this);
+                + "\nNotifications: " + (Unit.allowed(this) ? "allowed" : "blocked") + ", tank " + Unit.wants(this, "tank") + ", filter and faults " + Unit.wants(this, "care") + "\nTimer: " + (PhoneTimer.at(this) == 0 ? "no" : PhoneTimer.on(this) ? "turn on" : "turn off") + "\nWidgets: " + PowerWidget.list(this);
     }
     private String head(String number, String message) { String w = message.trim(); return "Report " + number + (w.isEmpty() ? "" : "\nMessage: " + w) + "\n\n" + about(); }
     private String cleanLog() {
@@ -193,6 +193,11 @@ public class MainActivity extends Activity {
             prefs.edit().putString("helper", a).apply();
             return true;
         }
+        @JavascriptInterface public String timer() { return PhoneTimer.state(MainActivity.this); }
+        /** 0 minutes cancels it. */
+        @JavascriptInterface public void setTimer(int minutes, boolean on) {
+            if (minutes <= 0) PhoneTimer.clear(MainActivity.this, "cancelled"); else PhoneTimer.set(MainActivity.this, minutes, on);
+        }
         @JavascriptInterface public void status(int id) { work(id, () -> Unit.read(MainActivity.this, gree, true).toString()); }
         @JavascriptInterface public void command(int id, String json) {
             work(id, () -> {
@@ -231,6 +236,7 @@ public class MainActivity extends Activity {
             catch (Exception e) { return "{}"; }
         }
         @JavascriptInterface public void setUnit(String ip, String mac, String mid, String ver) {
+            if (!mac.equals(prefs.getString("mac", ""))) PhoneTimer.clear(MainActivity.this, "cancelled, another dehumidifier");
             prefs.edit().putString("ip", ip).putString("mac", mac).putString("mid", mid).putString("ver", ver).remove("last").remove("at").apply();
             pool.execute(() -> gree.use(ip, mac));
             runOnUiThread(() -> { Watch.plan(MainActivity.this); PowerWidget.draw(MainActivity.this, false); });

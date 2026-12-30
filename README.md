@@ -28,7 +28,8 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 
   <img src="docs/widgets.png" width="380" alt="The seven widgets">
 
-- Timer and schedules, run by a [small service](server/README.md) on a home server such as TrueNAS
+- Timer: turns off or on after 1 to 24 hours. The phone does it, no server needed
+- Optional schedules by day and time, run by a [small service](server/README.md) on a home server such as TrueNAS
 - **More apps** on the About page: install or update my other apps, ChargeLog, Watch9 and Vacuum
 - Light and dark theme, and updates from here on GitHub
 
@@ -134,9 +135,19 @@ The mode and target buttons work while the dehumidifier is on and the tank is in
 
 </details>
 
-<details><summary>Why does the timer need a home server?</summary>
+<details><summary>How does the timer work?</summary>
 
-The app has no way to store a schedule in the dehumidifier, so something has to be awake to send the command. A phone may be asleep or away. You don't need this for normal use: set a target humidity and leave it on. The Timer button on the dehumidifier itself also works.
+Each tap adds an hour, from 01 to 24, and then it is 00 again, like on the panel. It turns the dehumidifier off when it is on, and on when it is off.
+
+Your **phone** sends the command, because the dehumidifier doesn't run timers sent over Wi-Fi. The phone must be on and on your home Wi-Fi at that time. If it isn't, the app keeps trying for an hour and tells you. The app can be closed, but not with **Force stop**.
+
+Android may show an alarm clock icon while a timer is set. The timer on the dehumidifier's own panel is separate, and the app can't see it.
+
+</details>
+
+<details><summary>Do I need a home server?</summary>
+
+No. It is only for **schedules** on set days and times, so they work when your phone is away.
 
 </details>
 
