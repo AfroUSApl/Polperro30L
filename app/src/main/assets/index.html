@@ -30,7 +30,7 @@ button:active{filter:brightness(var(--press))}button:disabled{opacity:.4}
 .keys button:active{filter:brightness(1.4)}
 #pow{grid-column:2/4;justify-self:center;width:92px;height:92px;border-radius:50%;margin:8px 0;padding:0;background:#151b1f;border:3px solid #7d8a92;color:#c9d3d9;display:flex;align-items:center;justify-content:center}#pow svg{width:42px;height:42px;stroke-width:2.200}#pow.on{border-color:#fff;color:#fff;box-shadow:0 0 16px -2px rgba(255,255,255,.55)}
  .keys>.key{transition:opacity .35s}.top,#aim,#state{transition:opacity .35s}
-.key.mid2{align-self:center}.standby .top{opacity:.13}.standby .keys>.key{opacity:.13;background:none;border-color:transparent}.standby #kTimer{opacity:.3}.standby #kTimer.set,.standby #kTimer.setting{opacity:1}#kTime{font-size:20px;font-weight:650;line-height:28px;font-variant-numeric:tabular-nums;color:#fff}.setting #kTime{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:.25}}.standby #state{opacity:.55}
+.key.mid2{align-self:center}.standby .top{opacity:.13}.standby .keys>.key{opacity:.13;background:none;border-color:transparent}.standby #kTimer{opacity:.3}.standby #kTimer.set,.standby #kTimer.setting{opacity:1}.face{font-size:20px;font-weight:650;line-height:28px;font-variant-numeric:tabular-nums;color:#fff}.setting .face{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:.25}}.standby #state{opacity:.55}
 .standby #pow{border-color:#fff;color:#fff;box-shadow:0 0 20px -1px rgba(190,195,255,.7)}
 .key.set{background:#17433f;border-color:#2bb3a3;color:#fff}
 .card.plan{display:flex;align-items:center;gap:8px;padding:0 16px 0 0}.plan .open{flex:1;min-width:0;text-align:left;border:0;background:none;padding:14px 0 14px 16px;border-radius:18px}.plan b{font-size:28px;font-weight:650;line-height:1.2;display:block}.plan small{display:block;color:var(--dim);font-size:14px}.plan.off b{color:var(--dim)}
@@ -73,7 +73,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
  .panel{flex:1;display:flex;flex-direction:column;padding:26px 28px 24px;border-radius:34px;margin-bottom:12px}
  .top{flex:1 1 auto;grid-template-columns:130px 1fr 130px;min-height:190px}.side{font-size:21px;gap:12px}.air i{width:34px;height:13px;border-radius:7px}#lFull{font-size:30px;top:30px}
  #digits svg{height:min(19vh,33vw)}#aim{font-size:21px;margin-top:8px}#state{font-size:20px;margin:8px 0 18px}
- .keys{flex:1.4 1 auto;gap:12px;grid-auto-rows:1fr}.key{font-size:19px;gap:10px;border-radius:22px;min-height:96px}.key svg{width:42px;height:42px}#kTime{font-size:30px;line-height:42px}.key.mid2{align-self:stretch}
+ .keys{flex:1.4 1 auto;gap:12px;grid-auto-rows:1fr}.key{font-size:19px;gap:10px;border-radius:22px;min-height:96px}.key svg{width:42px;height:42px}.face{font-size:30px;line-height:42px}.key.mid2{align-self:stretch}
  #pow{width:128px;height:128px;align-self:center;margin:0;border-width:4px}#pow svg{width:58px;height:58px}
  #apps{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
  nav button{font-size:15px}#sheet{border-bottom:1px solid var(--line);border-radius:22px;bottom:24px;padding:24px}
@@ -81,7 +81,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
 /* Lying down: one row of buttons, in the order of the real front panel. */
 @media (min-width:860px) and (orientation:landscape){
  #home{padding-top:4px;padding-bottom:80px}#home header{min-height:34px}#tank{display:none}.panel{padding:16px 24px 16px;margin-bottom:8px}.top{min-height:150px;grid-template-columns:190px 1fr 190px}#digits svg{height:min(33vh,26vw)}.side{gap:9px}#aim{font-size:19px;margin-top:4px;min-height:26px}#state{font-size:18px;margin:4px 0 12px}
- .keys{flex:0 0 auto;grid-template-columns:repeat(5,1fr) 116px repeat(5,1fr);gap:9px;align-items:center}.key,.key.mid2{min-height:max(88px,13vh);padding:4px 0;font-size:clamp(13.5px,1.45vw,18px);gap:8px;white-space:nowrap;align-self:center}.key svg{width:34px;height:34px}#kTime{font-size:clamp(17px,2vw,26px);line-height:34px}
+ .keys{flex:0 0 auto;grid-template-columns:repeat(5,1fr) 116px repeat(5,1fr);gap:9px;align-items:center}.key,.key.mid2{min-height:max(88px,13vh);padding:4px 0;font-size:clamp(13.5px,1.45vw,18px);gap:8px;white-space:nowrap;align-self:center}.key svg{width:34px;height:34px}.face{font-size:clamp(17px,2vw,26px);line-height:34px}
  #pow{grid-column:auto;width:104px;height:104px;justify-self:center}#pow svg{width:48px;height:48px}
 }
 </style></head><body>
@@ -102,11 +102,11 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
    <button class="key" role="switch" data-key="Health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-3l4 5h-3l3 4H6l3-4H6l4-5H7zM12 18v3"/></svg>Health</button>
    <button class="key" id="kWifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a12 12 0 0 1 16 0M7 13.500a7.500 7.500 0 0 1 10 0M10 17a3.200 3.200 0 0 1 4 0"/></svg>WiFi</button>
    <button class="key" data-sheet="fan" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.800"/><path d="M12 10c-3-2-3-6 0-7 3 1 2 5 0 7zM13.700 13c3.300-1.600 6.600.600 6 3.700-2.500 1.900-5-1-6-3.700zM10.300 13c-.300 3.700-3.900 5.300-6.200 3.200.300-3.100 4-3.900 6.200-3.200z"/></svg>Fan</button>
-   <button class="key" id="kTimer"><b id="kTime" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Timer</button>
+   <button class="key" id="kTimer"><b class="face" id="kTime" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Timer</button>
    <button class="key mid2" role="switch" data-key="Quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4zM17 9.500l5 5M22 9.500l-5 5"/></svg>Mute</button>
    <button id="pow" aria-label="Turn on" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7.500 7a7 7 0 1 0 9 0"/></svg></button>
    <button class="key mid2" role="switch" data-key="ChildLock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Child lock</button>
-   <button class="key" data-sheet="hum" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c0 0-6 6.500-6 11a6 6 0 0 0 12 0c0-4.500-6-11-6-11z"/></svg>Humidity</button>
+   <button class="key" id="kHum"><b class="face" id="kAim" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c0 0-6 6.500-6 11a6 6 0 0 0 12 0c0-4.500-6-11-6-11z"/></svg>Humidity</button>
    <button class="key" data-sheet="mode" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>Mode</button>
    <button class="key" role="switch" data-key="Lig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.500.500-.500 1-.500 1.500H9c0-.500 0-1-.500-1.500z"/></svg>Light</button>
    <button class="key" role="switch" data-key="SwUpDn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14M7 5c0 6 3 11 9 13M16 18l-4 .800M16 18l-1.500-3.700"/></svg>Swing</button>
@@ -118,7 +118,6 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
 </main>
 <div id="shade" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><h2 id="shT"></h2>
- <div id="shHum" class="step"><button id="minus" aria-label="Lower target">−</button><b id="target" aria-live="polite">–</b><button id="plus" aria-label="Higher target">+</button></div>
  <div id="shList"></div><p class="note" id="shN" hidden></p><button id="shX" class="wide">Close</button></div>
 <main id="set" hidden>
  <header><button id="setBack" class="back" aria-label="Back to Settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="setTitle">Settings</h1></header>
@@ -201,6 +200,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
    <details><summary><span>The buttons are faded and don't work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>The dehumidifier is in standby. Turn it on with the power button. With a full tank, only the power button, child lock, WiFi and Timer work.</p></details>
    <details><summary><span>I don't get a notification when the tank is full</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><ul><li>Check <b>Settings &gt; Notifications</b> and send a test.</li><li>The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.</li><li>Set the app's battery use to <b>Unrestricted</b> in Android's settings.</li><li><b>Mute</b> also silences the dehumidifier's own alarm.</li></ul></details>
    <details><summary><span>How do I add a widget?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Hold a finger on an empty place on your Home screen, tap <b>Widgets</b> and find <b>Polperro 30L</b>. There are seven, from 1x1 to 4x2, and you can resize them.</p><p>The values are refreshed about every 15 minutes. They turn grey when they are older than 45 minutes. Tap the power button then to get a new reading.</p><p>The mode and target buttons work while the dehumidifier is on and the tank is in place.</p></details>
+   <details><summary><span>How do I set the humidity?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Tap <b>Humidity</b> once to see the target, and again to add 5%. After 80% comes 30%, like on the panel. It is sent when you stop tapping.</p></details>
    <details><summary><span>Target and fan can't be changed</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p><b>Dry clothes</b> always aims for 50% with the high fan. <b>Purify</b> has no target. Choose <b>Dehumidify</b> to set them yourself.</p></details>
    <details><summary><span>How does the timer work?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Tap <b>Timer</b> once to see the hours, and again to add one: 01 to 24, and then 00, which means off. It is set 3 seconds after your last tap. Then the button counts down.</p><p>It turns the dehumidifier off when it is on, and on when it is off.</p><p>Your <b>phone</b> sends the command, because the dehumidifier doesn't run timers sent over Wi-Fi. The phone must be on and on your home Wi-Fi at that time. If it isn't, the app keeps trying for an hour and tells you. The app can be closed, but not with <b>Force stop</b>.</p><p>Android may show an alarm clock icon while a timer is set. The dehumidifier's own panel <b>keeps showing 00</b>. Its timer is a separate one, and the app can't see it.</p></details>
    <details><summary><span>Do I need a home server?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>No. It is only for <b>schedules</b> on set days and times, so they work when your phone is away.</p></details></div>
@@ -255,9 +255,15 @@ async function send(o,also){
   clearTimeout(timer);timer=setTimeout(poll,r?2000:100);
 }
 let tt;
-function target(d){const c=Math.max(3,Math.min(13,V.Dwet+d));if(c===V.Dwet)return;
-  V.Dwet=held.Dwet=c;draw();clearTimeout(tt);tt=setTimeout(()=>{delete held.Dwet;send({Dwet:c})},800)}    // one command, and one beep, for several taps
-function dropTarget(){clearTimeout(tt);delete held.Dwet}
+/* The Humidity button works like the one on the panel: the first tap shows the target, each next tap adds 5%, after 80% comes 30%.
+   One command, and one beep, for several taps. */
+let aim=false,from,ta;
+function tapHum(){
+  if(V.Dmod===5||V.Dmod===9)return toast(V.Dmod===5?'Dry clothes always aims for 50%.':'Purify has no target.');
+  if(!aim){aim=true;from=V.Dwet}else{V.Dwet=held.Dwet=V.Dwet>=3&&V.Dwet<13?V.Dwet+1:3;clearTimeout(tt);tt=setTimeout(sendAim,1500)}
+  clearTimeout(ta);ta=setTimeout(()=>{aim=false;draw()},5000);draw()}
+function sendAim(){clearTimeout(tt);const c=held.Dwet;if(c==null)return;delete held.Dwet;if(c!==from){from=c;send({Dwet:c})}}
+function dropTarget(){clearTimeout(tt);clearTimeout(ta);aim=false;delete held.Dwet}
 
 /* The number, drawn like the one on the panel. */
 const SEG=['1110111','0010010','1011101','1011011','0111010','1101011','1101111','1010010','1111111','1111011'];
@@ -285,10 +291,11 @@ function draw(){
   const p=$('pow');p.disabled=off;p.setAttribute('aria-label',on?'Turn off':'Turn on');p.classList.toggle('on',online&&on);$('setup').hidden=has;$('count').hidden=!online||Native.stats()!=='ask';
   all('[data-key]').forEach(b=>{const k=b.dataset.key;b.setAttribute('aria-checked',online&&V[k]>0);b.disabled=lock&&!(k==='ChildLock'&&online&&on)||rest||k==='Health'&&mode===9});
   all('[data-sheet]').forEach(b=>b.disabled=lock||rest);if((lock||rest)&&sheet)closeSheet();
+  const kh=$('kHum'),show=aim&&!lock&&!rest&&!fixed;kh.disabled=lock||rest;kh.classList.toggle('setting',show);$('kAim').textContent=show?goal:'';$('kAim').hidden=!show;kh.querySelector('svg').style.display=show?'none':'';kh.setAttribute('aria-label',show?'Target '+goal:'Humidity');
   if(!sheet)return;
-  $('shT').textContent={hum:'Target humidity',fan:'Fan speed',mode:'Mode'}[sheet];$('shHum').hidden=sheet!=='hum';$('shList').hidden=sheet==='hum';
-  $('target').textContent=goal;$('minus').disabled=fixed||V.Dwet<=3;$('plus').disabled=fixed||V.Dwet>=13;
-  const n=sheet==='hum'&&fixed?mode===5?'Dry clothes always aims for 50%.':'Purify has no target.':sheet==='fan'&&mode===5?'Dry clothes always uses the high fan.':'';$('shN').textContent=n;$('shN').hidden=!n;
+  $('shT').textContent={fan:'Fan speed',mode:'Mode'}[sheet];
+  
+  const n=sheet==='fan'&&mode===5?'Dry clothes always uses the high fan.':'';$('shN').textContent=n;$('shN').hidden=!n;
   if(sheet==='fan')list(FANS,{},V.WdSpd,mode===5,c=>send({WdSpd:c}));
   if(sheet==='mode')list(MODES,MSUB,mode,false,c=>{dropTarget();send({Dmod:c},c===5?{Dwet:7,WdSpd:5}:c===9?{Health:1}:{WdSpd:5})});
 }
@@ -301,7 +308,7 @@ function openSheet(k){sheet=k;$('sheet').hidden=$('shade').hidden=false;draw();$
 function closeSheet(){sheet='';$('sheet').hidden=$('shade').hidden=true}
 all('[data-sheet]').forEach(b=>b.onclick=()=>openSheet(b.dataset.sheet));$('shX').onclick=$('shade').onclick=closeSheet;
 $('setup').onclick=()=>open('conn');$('pow').onclick=()=>send({Pow:V.Pow===1?0:1});
-$('minus').onclick=()=>target(-1);$('plus').onclick=()=>target(1);
+$('kHum').onclick=tapHum;
 $('fReset').onclick=()=>send({Dfltr:0});
 all('[data-key]').forEach(b=>b.onclick=()=>{const k=b.dataset.key;send({[k]:V[k]>0?0:ON[k]||1})});
 
@@ -460,7 +467,7 @@ all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-sub]'
 all('[data-theme]').forEach(b=>b.onclick=()=>{Native.setTheme(b.dataset.theme);applyTheme()});
 const up=()=>sub==='wifi'?open('conn'):sub==='edit'||sub==='server'?open('plan'):show(sub?'set':'home');$('setBack').onclick=up;$('chk').onclick=()=>Native.checkUpdate();$('upd').onclick=()=>Native.openReleases();$('auto').onclick=()=>{Native.setAutoUpdate(!Native.autoUpdate());rows()};
 window.goBack=()=>{if(sheet){closeSheet();return true}if(tab==='home')return false;up();return true};
-window.appVisible=v=>{if(!v)keepTimer();visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH();if(sub==='about')drawApps()}};
+window.appVisible=v=>{if(!v){keepTimer();sendAim()}visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH();if(sub==='about')drawApps()}};
 applyTheme();drawLog();show('home');poll();loadH();
 {const n=JSON.parse(Native.notes());if(unit().mac&&!n.allowed&&!n.asked)Native.allowNotes()}
 </script></body></html>

@@ -1,5 +1,9 @@
 # Changes
 
+## 0.15 (code 15)
+
+- The Humidity button works like the one on the panel, without a window: the first tap shows the target, each next tap adds 5%, and after 80% comes 30%
+
 ## 0.14 (code 14)
 
 - The Timer button works like the one on the panel, without a window: tap for 01, 02, up to 24, then 00 for off. The button shows the hours and counts down

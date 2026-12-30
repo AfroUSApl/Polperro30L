@@ -129,6 +129,12 @@ The mode and target buttons work while the dehumidifier is on and the tank is in
 
 </details>
 
+<details><summary>How do I set the humidity?</summary>
+
+Tap **Humidity** once to see the target, and again to add 5%. After 80% comes 30%, like on the panel. It is sent when you stop tapping.
+
+</details>
+
 <details><summary>Target and fan can't be changed</summary>
 
 **Dry clothes** always aims for 50% with the high fan. **Purify** has no target. Choose **Dehumidify** to set them yourself.
