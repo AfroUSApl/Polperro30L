@@ -139,7 +139,10 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <label style="margin-top:20px">Or type its address<input id="addr" inputmode="decimal" autocomplete="off" placeholder="For example 192.168.1.50"></label>
   <button id="addrGo" class="wide">Connect</button>
   <h2 style="margin-top:28px">New, or not on your Wi-Fi yet?</h2>
-  <button id="toWifi" class="wide">Connect it to my Wi-Fi</button></section>
+  <button id="toWifi" class="wide">Connect it to my Wi-Fi</button>
+  <div id="dtBox" hidden><h2 style="margin-top:28px">Details</h2>
+   <label>Name<input id="dtName" maxlength="30" autocomplete="off" placeholder="Polperro L30"></label>
+   <dl id="dtList" style="user-select:text"></dl></div></section>
  <section id="sub-wifi" hidden>
   <div class="card"><h2>1. Your home Wi-Fi</h2>
    <label>Wi-Fi name<input id="wName" maxlength="32" autocapitalize="off" autocomplete="off" spellcheck="false"></label>
@@ -451,9 +454,21 @@ for(const i of['addr','wName','wPass','svAddr','rpWhat']){$(i).onfocus=()=>docum
 /* ---- Pages ---- */
 const TITLE={plan:'Schedules',edit:'Schedule',server:'Schedule service',notes:'Notifications',help:'Help',log:'Log and report',conn:'Dehumidifier',wifi:'Connect to Wi-Fi',theme:'Theme',update:'App update',about:'About'};
 function show(t){closeSheet();if(t!=='set')$('wPass').value='';tab=t;sub='';for(const m of['home','set'])$(m).hidden=m!==t;all('[data-tab]').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));page();draw();scrollTo(0,0)}
-function open(s){show('set');sub=s;page();if(s==='plan')loadH();if(s==='log')openLog();if(s==='about')loadApps();if(s==='server'){$('svAddr').value=Native.helperAddress().replace('http://','').replace(/:8097$/,'');$('svMsg').hidden=true}}
+function open(s){show('set');sub=s;page();if(s==='conn')loadDetails();if(s==='plan')loadH();if(s==='log')openLog();if(s==='about')loadApps();if(s==='server'){$('svAddr').value=Native.helperAddress().replace('http://','').replace(/:8097$/,'');$('svMsg').hidden=true}}
 function page(){$('setList').hidden=!!sub;$('setBack').hidden=!sub;$('setTitle').textContent=TITLE[sub]||'Settings';for(const k in TITLE)$('sub-'+k).hidden=k!==sub;rows();scrollTo(0,0)}
-function rows(){const u=unit();$('rowIp').textContent=$('abIp').textContent=u.ip||'Not set up';$('abMid').textContent=u.mid||'–';$('abVer').textContent=u.ver||'–';$('ver').textContent=Native.version();
+/* The Dehumidifier page: its name in this app, and what it says about itself. */
+let info={};
+const unitName=()=>Native.unitName()||'Polperro L30';
+const signal=r=>r==null||r>=0?'–':(r>=-55?'Very good':r>=-67?'Good':r>=-75?'Weak':'Very weak')+' ('+r+' dBm)';
+function drawDetails(){
+  const u=unit(),mac=(u.mac||'').replace(/[^0-9a-f]/gi,'').toUpperCase().replace(/(..)(?=.)/g,'$1:');$('dtBox').hidden=!u.mac;
+  if(document.activeElement!==$('dtName'))$('dtName').value=Native.unitName();
+  const l=[['Model','Polperro L30'],['Model number',u.mid],['IP address',u.ip],['MAC address',mac],['Wi-Fi signal',info.load?'Reading…':signal(info.rssi)],['Wi-Fi module',u.ver],['Firmware',info.load?'Reading…':info.hid]];
+  $('dtList').replaceChildren(...l.flatMap(([k,v])=>[el('dt',k),el('dd',String(v||'–'))]))}
+async function loadDetails(){info={load:true};drawDetails();const m=unit().mac;if(!m){info={};return}
+  const t=await ask('details');if(m!==unit().mac)return;try{info=JSON.parse(t)}catch(e){info={}}drawDetails()}
+$('dtName').onchange=()=>{Native.setUnitName($('dtName').value.trim());rows();toast('Name saved')};
+function rows(){const u=unit();$('abIp').textContent=u.ip||'Not set up';$('rowIp').textContent=u.ip?unitName()+' · '+u.ip:'Not set up';if(sub==='conn')drawDetails();$('abMid').textContent=u.mid||'–';$('abVer').textContent=u.ver||'–';$('ver').textContent=Native.version();
   $('rowUp').textContent=$('upState').textContent=Native.updateState();$('auto').setAttribute('aria-checked',Native.autoUpdate());
   $('cSw').setAttribute('aria-checked',Native.stats()==='on');
   const n=JSON.parse(Native.notes());all('[data-note]').forEach(b=>b.setAttribute('aria-checked',n[b.dataset.note]));$('ntOff').hidden=n.allowed;$('ntTest').disabled=!n.allowed;$('rowNotes').textContent=!n.allowed?'Blocked by Android':n.tank&&n.care?'Tank, filter and faults':n.tank?'Water tank':n.care?'Filter and faults':'Off';

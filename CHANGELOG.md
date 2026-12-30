@@ -1,5 +1,10 @@
 # Changes
 
+## 0.16 (code 16)
+
+- Settings shows the name of the dehumidifier next to its address
+- Settings > Dehumidifier: a new Details part at the bottom, where you can change the name and see the model, IP and MAC address, Wi-Fi signal and firmware
+
 ## 0.15 (code 15)
 
 - The Humidity button works like the one on the panel, without a window: the first tap shows the target, each next tap adds 5%, and after 80% comes 30%

@@ -231,12 +231,16 @@ public class MainActivity extends Activity {
             try { startActivity(new Intent(android.provider.Settings.ACTION_WIFI_SETTINGS)); } catch (Exception e) { App.log("! No Wi-Fi settings"); }
         }
 
+        /** Its firmware and Wi-Fi signal, for the details in Settings. */
+        @JavascriptInterface public void details(int id) { work(id, () -> gree.status("hid", "rssi").toString()); }
+        @JavascriptInterface public String unitName() { return prefs.getString("name", ""); }
+        @JavascriptInterface public void setUnitName(String s) { prefs.edit().putString("name", s).apply(); }
         @JavascriptInterface public String unit() {
             try { return new JSONObject().put("ip", prefs.getString("ip", "")).put("mac", prefs.getString("mac", "")).put("mid", prefs.getString("mid", "")).put("ver", prefs.getString("ver", "")).toString(); }
             catch (Exception e) { return "{}"; }
         }
         @JavascriptInterface public void setUnit(String ip, String mac, String mid, String ver) {
-            if (!mac.equals(prefs.getString("mac", ""))) PhoneTimer.clear(MainActivity.this, "cancelled, another dehumidifier");
+            if (!mac.equals(prefs.getString("mac", ""))) { PhoneTimer.clear(MainActivity.this, "cancelled, another dehumidifier"); prefs.edit().remove("name").apply(); }
             prefs.edit().putString("ip", ip).putString("mac", mac).putString("mid", mid).putString("ver", ver).remove("last").remove("at").apply();
             pool.execute(() -> gree.use(ip, mac));
             runOnUiThread(() -> { Watch.plan(MainActivity.this); PowerWidget.draw(MainActivity.this, false); });
