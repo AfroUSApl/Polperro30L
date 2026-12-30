@@ -1,5 +1,10 @@
 # Changes
 
+## 0.8 (code 8)
+
+- Tablets: the panel now fills the screen, with bigger numbers and buttons
+- Tablets can be turned: lying down, the buttons are in one row like on the dehumidifier's front panel
+
 ## 0.7 (code 7)
 
 - Settings > About > More apps: ChargeLog, Watch9 and S5 Vacuum, with a short description, the installed and newest version, and a button to install, update or open each one

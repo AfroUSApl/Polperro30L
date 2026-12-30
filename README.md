@@ -8,6 +8,8 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 |---|---|---|---|
 | ![Home screen, laid out like the front panel](docs/home.png) | ![Only the power button stays lit](docs/standby.png) | ![Choosing a mode](docs/mode.png) | ![Two schedules](docs/schedules.png) |
 
+![On a tablet lying down, with the buttons in one row](docs/tablet.png)
+
 *Screenshots show sample data.*
 
 ## What it does

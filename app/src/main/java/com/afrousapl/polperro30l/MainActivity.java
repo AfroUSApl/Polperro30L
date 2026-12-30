@@ -32,6 +32,7 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        if (getResources().getConfiguration().smallestScreenWidthDp >= 580) setRequestedOrientation(android.content.pm.ActivityInfo.SCREEN_ORIENTATION_FULL_USER);   // tablets may turn
         prefs = getSharedPreferences("unit", MODE_PRIVATE);
         if (prefs.contains("mac")) gree.use(prefs.getString("ip", ""), prefs.getString("mac", ""));
         web = new WebView(this);

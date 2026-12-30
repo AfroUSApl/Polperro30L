@@ -65,6 +65,24 @@ input{display:block;width:100%;margin-top:6px;font:inherit;color:var(--tx);backg
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:var(--dim)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
 #clog h3{font-size:15px;margin:14px 0 4px}#clog h3:first-child{margin-top:0}#clog ul{margin:0;padding-left:20px;color:var(--dim);font-size:15px}
 #toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:528px;margin:auto;background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:3}
+/* Tablets: the panel fills the screen. */
+@media (min-width:580px){
+ #home{max-width:none;min-height:100vh;min-height:100dvh;padding:16px 24px 92px;display:flex;flex-direction:column}#set{max-width:760px}
+ #home header{min-height:40px}h1{font-size:21px}.warn,#count,#setup,.err{width:100%;max-width:900px;align-self:center}
+ .panel{flex:1;display:flex;flex-direction:column;padding:26px 28px 24px;border-radius:34px;margin-bottom:12px}
+ .top{flex:1 1 auto;grid-template-columns:130px 1fr 130px;min-height:190px}.side{font-size:21px;gap:12px}.air i{width:34px;height:13px;border-radius:7px}#lFull{font-size:30px;top:30px}
+ #digits svg{height:min(19vh,33vw)}#aim{font-size:21px;margin-top:8px}#state{font-size:20px;margin:8px 0 18px}
+ .keys{flex:1.4 1 auto;gap:12px;grid-auto-rows:1fr}.key{font-size:19px;gap:10px;border-radius:22px;min-height:96px}.key svg{width:42px;height:42px}.key.mid2{align-self:stretch}
+ #pow{width:128px;height:128px;align-self:center;margin:0;border-width:4px}#pow svg{width:58px;height:58px}
+ #apps{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
+ nav button{font-size:15px}#sheet{border-bottom:1px solid var(--line);border-radius:22px;bottom:24px;padding:24px}
+}
+/* Lying down: one row of buttons, in the order of the real front panel. */
+@media (min-width:860px) and (orientation:landscape){
+ #home{padding-top:4px;padding-bottom:80px}#home header{min-height:34px}#tank{display:none}.panel{padding:16px 24px 16px;margin-bottom:8px}.top{min-height:150px;grid-template-columns:190px 1fr 190px}#digits svg{height:min(33vh,26vw)}.side{gap:9px}#aim{font-size:19px;margin-top:4px;min-height:26px}#state{font-size:18px;margin:4px 0 12px}
+ .keys{flex:0 0 auto;grid-template-columns:repeat(5,1fr) 116px repeat(5,1fr);gap:9px;align-items:center}.key,.key.mid2{min-height:max(88px,13vh);padding:4px 0;font-size:clamp(13.5px,1.45vw,18px);gap:8px;white-space:nowrap;align-self:center}.key svg{width:34px;height:34px}
+ #pow{grid-column:auto;width:104px;height:104px;justify-self:center}#pow svg{width:48px;height:48px}
+}
 </style></head><body>
 <main id="home">
  <header><h1>Polperro 30L</h1></header>
