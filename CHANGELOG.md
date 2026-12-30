@@ -1,5 +1,10 @@
 # Changes
 
+## 0.11 (code 11)
+
+- Six more Home screen widgets: Power and Humidity (1x1), a small Humidity and power, Target humidity (2x1), Modes and power (4x1), and a Control panel (4x2)
+- Help explains how to add a widget
+
 ## 0.10 (code 10)
 
 - Settings > Help: answers about updates and Play Protect, the connection, notifications and the buttons

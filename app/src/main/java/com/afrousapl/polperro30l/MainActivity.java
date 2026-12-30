@@ -101,7 +101,7 @@ public class MainActivity extends Activity {
         return "Polperro 30L v" + Updater.versionName(this) + "\n" + android.os.Build.MANUFACTURER + " " + android.os.Build.MODEL + ", Android " + android.os.Build.VERSION.RELEASE
                 + "\nDehumidifier: " + (Unit.known(this) ? "model " + prefs.getString("mid", "?") + ", Wi-Fi module " + prefs.getString("ver", "?") : "not set up")
                 + "\nLast values: " + (v == null ? "none" : v) + "\nSchedule service: " + (prefs.getString("helper", "").isEmpty() ? "not set up" : "set up")
-                + "\nNotifications: " + (Unit.allowed(this) ? "allowed" : "blocked") + ", tank " + Unit.wants(this, "tank") + ", filter and faults " + Unit.wants(this, "care") + "\nWidget: " + (PowerWidget.used(this) ? "yes" : "no");
+                + "\nNotifications: " + (Unit.allowed(this) ? "allowed" : "blocked") + ", tank " + Unit.wants(this, "tank") + ", filter and faults " + Unit.wants(this, "care") + "\nWidgets: " + PowerWidget.list(this);
     }
     private String head(String number, String message) { String w = message.trim(); return "Report " + number + (w.isEmpty() ? "" : "\nMessage: " + w) + "\n\n" + about(); }
     private String cleanLog() {

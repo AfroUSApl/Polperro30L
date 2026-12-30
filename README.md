@@ -19,7 +19,15 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 - Power, target humidity (30 to 80%), modes (Dehumidify, Dry clothes, Purify) and fan speed
 - Display light, swing, UV and ion, mute and child lock
 - Warns about a full or missing water tank, a filter that needs cleaning, and faults, with notifications
-- Home screen widget with the humidity and a power button
+- Seven Home screen widgets:
+  - **1x1:** Power, or Humidity
+  - **2x1:** Humidity and power, or Target humidity with − and +
+  - **3x1:** Humidity and power
+  - **4x1:** Humidity, the three modes and power
+  - **4x2:** Control panel with humidity, power, modes and target
+
+  <img src="docs/widgets.png" width="380" alt="The seven widgets">
+
 - Timer and schedules, run by a [small service](server/README.md) on a home server such as TrueNAS
 - **More apps** on the About page: install or update my other apps, ChargeLog, Watch9 and S5 Vacuum
 - Light and dark theme, and updates from here on GitHub
@@ -107,6 +115,16 @@ The dehumidifier is in standby. Turn it on with the power button. With a full ta
 - The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.
 - Set the app's battery use to **Unrestricted** in Android's settings.
 - **Mute** also silences the dehumidifier's own alarm.
+
+</details>
+
+<details><summary>How do I add a widget?</summary>
+
+Hold a finger on an empty place on your Home screen, tap **Widgets** and find **Polperro 30L**. There are seven, from 1x1 to 4x2, and you can resize them.
+
+The values are refreshed about every 15 minutes. They turn grey when they are older than 45 minutes. Tap the power button then to get a new reading.
+
+The mode and target buttons work while the dehumidifier is on and the tank is in place.
 
 </details>
 

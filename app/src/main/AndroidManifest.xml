@@ -37,6 +37,30 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
         </receiver>
+        <receiver android:name=".PowerWidget$Button" android:exported="false" android:label="Power">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_button" />
+        </receiver>
+        <receiver android:name=".PowerWidget$Humidity" android:exported="false" android:label="Humidity">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_humidity" />
+        </receiver>
+        <receiver android:name=".PowerWidget$Small" android:exported="false" android:label="Humidity and power, small">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_small" />
+        </receiver>
+        <receiver android:name=".PowerWidget$Target" android:exported="false" android:label="Target humidity">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_target" />
+        </receiver>
+        <receiver android:name=".PowerWidget$Modes" android:exported="false" android:label="Modes and power">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_modes" />
+        </receiver>
+        <receiver android:name=".PowerWidget$Panel" android:exported="false" android:label="Control panel">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_panel" />
+        </receiver>
         <receiver android:name=".OtherApps$Result" android:exported="false" />
         <receiver android:name=".Updater$Result" android:exported="false" />
     </application>
