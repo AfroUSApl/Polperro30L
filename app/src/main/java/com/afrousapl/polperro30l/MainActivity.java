@@ -261,6 +261,10 @@ public class MainActivity extends Activity {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AfroUSApl/Polperro30L/releases"))); }
             catch (Exception e) { App.log("! No browser"); }
         }
+        @JavascriptInterface public void openIssues() {
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AfroUSApl/Polperro30L/issues"))); }
+            catch (Exception e) { App.log("! No browser"); }
+        }
         @JavascriptInterface public void openGuide() {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AfroUSApl/Polperro30L/tree/main/server#readme"))); }
             catch (Exception e) { App.log("! No browser"); }

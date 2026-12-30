@@ -65,6 +65,7 @@ input{display:block;width:100%;margin-top:6px;font:inherit;color:var(--tx);backg
 dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:var(--dim)}dd{margin:0;text-align:right;overflow-wrap:anywhere}
 #clog h3{font-size:15px;margin:14px 0 4px}#clog h3:first-child{margin-top:0}#clog ul{margin:0;padding-left:20px;color:var(--dim);font-size:15px}
 #toast{position:fixed;left:16px;right:16px;bottom:84px;max-width:528px;margin:auto;background:var(--tx);color:var(--bg);padding:12px 16px;border-radius:12px;z-index:3}
+.faq details+details{border-top:1px solid var(--line)}.faq summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;list-style:none;font-weight:600}.faq summary::-webkit-details-marker{display:none}.faq summary span{flex:1}.faq details[open] summary svg{transform:rotate(90deg)}.faq p,.faq ul{margin:0 16px 14px;color:var(--dim)}.faq ul{padding-left:20px}.faq li{margin:0 0 8px}.faq details b{display:inline;font-size:inherit;color:var(--tx)}
 /* Tablets: the panel fills the screen. */
 @media (min-width:580px){
  #home{max-width:none;min-height:100vh;min-height:100dvh;padding:16px 24px 92px;display:flex;flex-direction:column}#set{max-width:760px}
@@ -128,6 +129,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <button data-sub="notes"><span><b>Notifications</b><small id="rowNotes"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="theme"><span><b>Theme</b><small id="rowTheme"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="update"><span><b>App update</b><small id="rowUp"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-sub="help"><span><b>Help</b><small>Updates, connection and common questions</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="log"><span><b>Log and report</b><small>See the log, or tell the developer about a problem</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="about"><span><b>About</b><small id="rowAb">App details and my other apps</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
  </div>
@@ -186,6 +188,22 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <button id="auto" class="wide tog" role="switch"><span>Check automatically<small>When you open the app, at most every 6 hours</small></span><i></i></button>
   <button id="upd" class="wide" style="border:0;background:none;color:var(--ac)">All versions on GitHub</button></div>
  <div class="card" id="logBox"><h2>What changed</h2><div id="clog"></div></div></section>
+ <section id="sub-help" hidden>
+  <h2 style="margin:20px 0 8px">Updates</h2><div class="list faq">
+   <details><summary><span>Play Protect says "App scan recommended"</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>This is normal. This app comes from GitHub, not the Play Store, so each new version is a file Google hasn't seen before.</p><p>Tap <b>Scan app</b> and wait for the result. You can also open <b>More details</b> and choose <b>Install without scanning</b>.</p></details>
+   <details><summary><span>An update takes long or gets stuck</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>The app downloads and checks the file, then Android installs it. That can take half a minute.</p><ul><li>Look for a question from Android or Play Protect and answer it.</li><li>If Android does nothing for 25 seconds, the app tries once more by itself.</li><li>If that doesn't help, <b>Try again</b> appears. If you have just answered a question, wait a minute first.</li></ul></details>
+   <details><summary><span>It gets stuck every time, on a rooted phone</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Play Protect may be trying to ask you something, but its window closes before you see it. This happened on a phone with Magisk and the <b>zygisk-detach</b> module.</p><p>What helped there: in Magisk's DenyList, untick everything under <b>Google Play Store</b>, update the Play Store and your Zygisk module, then restart. Leave Play Protect on.</p></details>
+   <details><summary><span>Android won't let the app install updates</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Open Android's settings for this app and turn on <b>Install unknown apps</b> or <b>Allow from this source</b>. Then check for updates again.</p></details></div>
+  <h2 style="margin:20px 0 8px">Connection</h2><div class="list faq">
+   <details><summary><span>The app can't reach the dehumidifier</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><ul><li>The phone must be on your home Wi-Fi, not mobile data or a guest network.</li><li>Check that the dehumidifier is plugged in.</li><li>Its address may have changed: <b>Settings &gt; Dehumidifier &gt; Find my dehumidifier</b>. A fixed address in your router prevents this.</li><li>Don't block its internet access. Its Wi-Fi module may stop answering at home when it can't reach its maker's cloud.</li></ul></details>
+   <details><summary><span>I have a new router or Wi-Fi password</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Go to <b>Settings &gt; Dehumidifier &gt; Connect it to my Wi-Fi</b> and follow the steps. Only 2.4 GHz networks work. If it doesn't work, the EWPE Smart app can do this step too.</p></details>
+   <details><summary><span>It says my model isn't supported</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>The app controls only the Gree model number <b>13805</b>. Other dehumidifiers have different modes, and a wrong command could set something you didn't choose.</p></details></div>
+  <h2 style="margin:20px 0 8px">Using it</h2><div class="list faq">
+   <details><summary><span>The buttons are faded and don't work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>The dehumidifier is in standby. Turn it on with the power button. With a full tank, only the power button, child lock, WiFi and Timer work.</p></details>
+   <details><summary><span>I don't get a notification when the tank is full</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><ul><li>Check <b>Settings &gt; Notifications</b> and send a test.</li><li>The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.</li><li>Set the app's battery use to <b>Unrestricted</b> in Android's settings.</li><li><b>Mute</b> also silences the dehumidifier's own alarm.</li></ul></details>
+   <details><summary><span>Target and fan can't be changed</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p><b>Dry clothes</b> always aims for 50% with the high fan. <b>Purify</b> has no target. Choose <b>Dehumidify</b> to set them yourself.</p></details>
+   <details><summary><span>Why does the timer need a home server?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>The app has no way to store a schedule in the dehumidifier, so something has to be awake to send the command. A phone may be asleep or away. You don't need this for normal use: set a target humidity and leave it on. The Timer button on the dehumidifier itself also works.</p></details></div>
+  <div class="card" style="margin-top:20px"><h2>Still not working?</h2><p>Send a report from the app, or write on GitHub.</p><button id="hpLog" class="main" style="margin-bottom:10px">Log and report</button><button id="hpGit" class="wide">Open GitHub</button></div></section>
  <section id="sub-log" hidden>
   <div class="card" id="rpBox"><h2>Send a report</h2>
    <label>What went wrong? (optional)<textarea id="rpWhat" rows="3" maxlength="2000"></textarea></label>
@@ -368,6 +386,7 @@ async function getApp(k){const a=A[k];a.busy=true;a.say='Downloading…';drawApp
   else{a.busy=false;a.say=r==='allow'?'Turn on "Allow from this source", come back and tap again.':r.slice(1)||'Could not download it.'}
   drawApps()}
 window.appDone=(k,ok,t)=>{const a=A[k]=A[k]||{};a.busy=false;a.say=t;if(sub==='about')drawApps()};
+$('hpLog').onclick=()=>open('log');$('hpGit').onclick=()=>Native.openIssues();
 /* ---- Notifications ---- */
 all('[data-note]').forEach(b=>b.onclick=()=>{const k=b.dataset.note;Native.setNote(k,!JSON.parse(Native.notes())[k]);rows()});$('ntAllow').onclick=()=>Native.allowNotes();$('ntTest').onclick=()=>Native.testNote();
 
@@ -402,7 +421,7 @@ $('addrGo').onclick=()=>{const a=$('addr').value.trim();$('addr').blur();
 for(const i of['addr','wName','wPass','svAddr','rpWhat']){$(i).onfocus=()=>document.body.classList.add('typing');$(i).onblur=()=>document.body.classList.remove('typing')}
 
 /* ---- Pages ---- */
-const TITLE={plan:'Schedules',edit:'Schedule',server:'Schedule service',notes:'Notifications',log:'Log and report',conn:'Dehumidifier',wifi:'Connect to Wi-Fi',theme:'Theme',update:'App update',about:'About'};
+const TITLE={plan:'Schedules',edit:'Schedule',server:'Schedule service',notes:'Notifications',help:'Help',log:'Log and report',conn:'Dehumidifier',wifi:'Connect to Wi-Fi',theme:'Theme',update:'App update',about:'About'};
 function show(t){closeSheet();if(t!=='set')$('wPass').value='';tab=t;sub='';for(const m of['home','set'])$(m).hidden=m!==t;all('[data-tab]').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));page();draw();scrollTo(0,0)}
 function open(s){show('set');sub=s;page();if(s==='plan')loadH();if(s==='log')openLog();if(s==='about')loadApps();if(s==='server'){$('svAddr').value=Native.helperAddress().replace('http://','').replace(/:8097$/,'');$('svMsg').hidden=true}}
 function page(){$('setList').hidden=!!sub;$('setBack').hidden=!sub;$('setTitle').textContent=TITLE[sub]||'Settings';for(const k in TITLE)$('sub-'+k).hidden=k!==sub;rows();scrollTo(0,0)}

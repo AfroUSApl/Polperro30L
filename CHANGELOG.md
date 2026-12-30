@@ -1,5 +1,9 @@
 # Changes
 
+## 0.10 (code 10)
+
+- Settings > Help: answers about updates and Play Protect, the connection, notifications and the buttons
+
 ## 0.9 (code 9)
 
 - More apps: Polperro 30L is in the list too. Its button opens App update

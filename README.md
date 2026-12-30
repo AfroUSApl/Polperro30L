@@ -38,6 +38,90 @@ It supports the Gree module that reports model **13805**. Other dehumidifiers th
 - Away from home, use a VPN into your home network.
 - Mute also silences the dehumidifier's own full tank alarm.
 
+## If something goes wrong
+
+The same answers are in the app, in **Settings → Help**.
+
+<details><summary>Play Protect says "App scan recommended"</summary>
+
+This is normal. This app comes from GitHub, not the Play Store, so each new version is a file Google hasn't seen before.
+
+Tap **Scan app** and wait for the result. You can also open **More details** and choose **Install without scanning**.
+
+</details>
+
+<details><summary>An update takes long or gets stuck</summary>
+
+The app downloads and checks the file, then Android installs it. That can take half a minute.
+
+- Look for a question from Android or Play Protect and answer it.
+- If Android does nothing for 25 seconds, the app tries once more by itself.
+- If that doesn't help, **Try again** appears. If you have just answered a question, wait a minute first.
+
+</details>
+
+<details><summary>It gets stuck every time, on a rooted phone</summary>
+
+Play Protect may be trying to ask you something, but its window closes before you see it. This happened on a phone with Magisk and the **zygisk-detach** module.
+
+What helped there: in Magisk's DenyList, untick everything under **Google Play Store**, update the Play Store and your Zygisk module, then restart. Leave Play Protect on.
+
+</details>
+
+<details><summary>Android won't let the app install updates</summary>
+
+Open Android's settings for this app and turn on **Install unknown apps** or **Allow from this source**. Then check for updates again.
+
+</details>
+
+<details><summary>The app can't reach the dehumidifier</summary>
+
+- The phone must be on your home Wi-Fi, not mobile data or a guest network.
+- Check that the dehumidifier is plugged in.
+- Its address may have changed: **Settings → Dehumidifier → Find my dehumidifier**. A fixed address in your router prevents this.
+- Don't block its internet access. Its Wi-Fi module may stop answering at home when it can't reach its maker's cloud.
+
+</details>
+
+<details><summary>I have a new router or Wi-Fi password</summary>
+
+Go to **Settings → Dehumidifier → Connect it to my Wi-Fi** and follow the steps. Only 2.4 GHz networks work. If it doesn't work, the EWPE Smart app can do this step too.
+
+</details>
+
+<details><summary>It says my model isn't supported</summary>
+
+The app controls only the Gree model number **13805**. Other dehumidifiers have different modes, and a wrong command could set something you didn't choose.
+
+</details>
+
+<details><summary>The buttons are faded and don't work</summary>
+
+The dehumidifier is in standby. Turn it on with the power button. With a full tank, only the power button, child lock, WiFi and Timer work.
+
+</details>
+
+<details><summary>I don't get a notification when the tank is full</summary>
+
+- Check **Settings → Notifications** and send a test.
+- The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.
+- Set the app's battery use to **Unrestricted** in Android's settings.
+- **Mute** also silences the dehumidifier's own alarm.
+
+</details>
+
+<details><summary>Target and fan can't be changed</summary>
+
+**Dry clothes** always aims for 50% with the high fan. **Purify** has no target. Choose **Dehumidify** to set them yourself.
+
+</details>
+
+<details><summary>Why does the timer need a home server?</summary>
+
+The app has no way to store a schedule in the dehumidifier, so something has to be awake to send the command. A phone may be asleep or away. You don't need this for normal use: set a target humidity and leave it on. The Timer button on the dehumidifier itself also works.
+
+</details>
+
 ## Privacy
 
 The app talks to your dehumidifier, to GitHub to look for new versions, and to your own schedule service if you set one up. It has no ads, accounts or tracking. Your Wi-Fi password goes only to the dehumidifier during setup, and is not saved.
