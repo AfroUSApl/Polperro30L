@@ -47,7 +47,7 @@ public class MainActivity extends Activity {
     }
     @Override protected void onResume() { super.onResume(); web.onResume(); js("window.appVisible&&appVisible(true)"); Watch.plan(this); PowerWidget.draw(this, false); Updater.check(this, true); Stats.send(this); }
     @Override protected void onPause() { js("window.appVisible&&appVisible(false)"); web.onPause(); super.onPause(); }
-    @Override protected void onDestroy() { pool.shutdownNow(); web.destroy(); web = null; super.onDestroy(); }
+    @Override protected void onDestroy() { pool.shutdownNow(); web.destroy(); web = null; OtherApps.told = null; super.onDestroy(); }
     @Override public void onBackPressed() {
         web.evaluateJavascript("window.goBack?goBack():false", r -> { if (!"true".equals(r)) finish(); });
     }
@@ -110,6 +110,32 @@ public class MainActivity extends Activity {
     private static long reported;
 
     private final class Bridge {
+        /* ---- The developer's other apps ---- */
+        @JavascriptInterface public String apps() { return OtherApps.list(MainActivity.this); }
+        @JavascriptInterface public void appLatest(int id, String pkg) { away(id, () -> OtherApps.latest(pkg)); }
+        @JavascriptInterface public void appOpen(String pkg) { runOnUiThread(() -> OtherApps.open(MainActivity.this, pkg)); }
+        @JavascriptInterface public void appPage(String pkg) {
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(OtherApps.page(pkg)))); } catch (Exception e) { App.log("! No browser"); }
+        }
+        /** Answers "ok" when Android has the file, "allow" when the user must first permit installs, or "!" and the reason. */
+        @JavascriptInterface public void appInstall(int id, String pkg) {
+            if (!getPackageManager().canRequestPackageInstalls()) {
+                runOnUiThread(() -> { js("onReply(" + id + ",'allow')"); startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); });
+                return;
+            }
+            OtherApps.told = (p, ok, text) -> runOnUiThread(() -> js("window.appDone&&appDone(" + JSONObject.quote(p) + "," + ok + "," + JSONObject.quote(text) + ")"));
+            away(id, () -> { try { return OtherApps.install(getApplicationContext(), pkg); } catch (Exception e) { App.log("! Other app: " + e); return "!" + (e instanceof java.net.UnknownHostException || e instanceof java.net.SocketTimeoutException || e instanceof java.net.ConnectException ? "No answer from GitHub. Check the internet connection." : e.getMessage()); } });
+        }
+        /** Like work, but on its own thread, so the dehumidifier's buttons do not wait for the internet. */
+        private void away(int id, Job job) {
+            new Thread(() -> {
+                String r;
+                try { r = job.run(); } catch (Exception e) { App.log("! " + e); r = ""; }
+                String out = r;
+                runOnUiThread(() -> js("onReply(" + id + "," + JSONObject.quote(out) + ")"));
+            }).start();
+        }
+
         @JavascriptInterface public String log(boolean problems) {
             StringBuilder s = new StringBuilder();
             java.util.List<String> all = AppLog.all();

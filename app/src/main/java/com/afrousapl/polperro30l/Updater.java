@@ -149,8 +149,9 @@ final class Updater {
         }
         int now = sec >= 120 ? 4 : sec >= 60 ? 3 : sec >= PATIENCE ? 2 : sec >= 10 ? 1 : 0;
         if (now > said) App.log("Install " + id + " still open after " + sec + " s, progress " + Math.round(i.getProgress() * 100) + "%, active " + i.isActive() + (asked ? ", Android asked" : ""));
-        if (!w.inFront()) w.covered++;       // Android or Play Protect is asking something, so it is not stuck
-        if (now >= 2 && said < 2 && !asked && w.again != null && w.covered < 2 && w.inFront()) {
+        if (!w.inFront()) { w.covered++; w.lastCovered = android.os.SystemClock.elapsedRealtime(); }       // Android or Play Protect is asking something, so it is not stuck
+        boolean late = w.covered < 2 ? now >= 2 : android.os.SystemClock.elapsedRealtime() - w.lastCovered >= 60_000;      // after an answer the install still needs time
+        if (late && !w.offered && !asked && w.again != null && w.covered < 2 && w.inFront()) {
             // Play Protect can wait for an answer to a question it failed to show. A new install gets past it. Only once, and never when a question was on screen: after the answer the install is still working.
             Runnable again = w.again; w.again = null; session = -1;
             App.log("Install " + id + " stuck after " + sec + " s, trying once more");
@@ -159,10 +160,10 @@ final class Updater {
             again.run();
             return;
         }
-        if (now >= 2 && said < 2) w.stuck(() -> {
+        if (late && !w.offered) { w.offered = true; w.stuck(() -> {
             session = -1;
             try { c.getPackageManager().getPackageInstaller().abandonSession(id); App.log("Install " + id + " stopped by you after " + sec + " s"); } catch (RuntimeException e) { App.log("! Could not stop install " + id + ": " + e.getMessage()); }
-        });
+        }); }
         App.ui.postDelayed(() -> watch(c, w, id, since, Math.max(now, said)), 1000);
     }
     /** Shown once, the first time the new version is opened. */
@@ -183,6 +184,8 @@ final class Updater {
         private final android.widget.TextView label, detail;
         private final android.widget.ProgressBar bar;
         int covered;                 // seconds that something else was on top
+        long lastCovered;
+        boolean offered;             // Try again is on screen
         Runnable retry, again;       // again: the automatic second try, used once
         /** Nothing from Android or Play Protect is on top of this window. */
         boolean inFront() { return !gone(a) && d.isShowing() && d.getWindow() != null && d.getWindow().getDecorView().hasWindowFocus(); }
@@ -223,7 +226,7 @@ final class Updater {
     }
 
     static byte[] get(String url, int max) throws IOException { try { return get(url, max, null); } catch (Stopped e) { throw new IOException(e); } }
-    private static byte[] get(String url, int max, Progress report) throws IOException, Stopped {
+    static byte[] get(String url, int max, Progress report) throws IOException, Stopped {
         HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();   // follows GitHub's https redirects
         h.setConnectTimeout(15_000); h.setReadTimeout(30_000); h.setUseCaches(false);
         try {

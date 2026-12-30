@@ -7,6 +7,12 @@
     <!-- Checking the tank and the widget while the app is closed. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- To see which of the developer's other apps are on the phone. -->
+    <queries>
+        <package android:name="com.afrousapl.chargelab" />
+        <package android:name="com.afrousapl.watch9" />
+        <package android:name="com.afrousapl.s5vacuum" />
+    </queries>
     <!-- Cleartext is needed: the schedule service on the home network is plain HTTP. -->
     <application
         android:name=".Main"
@@ -31,6 +37,7 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget" />
         </receiver>
+        <receiver android:name=".OtherApps$Result" android:exported="false" />
         <receiver android:name=".Updater$Result" android:exported="false" />
     </application>
 </manifest>

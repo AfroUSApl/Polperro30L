@@ -19,6 +19,7 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 - Warns about a full or missing water tank, a filter that needs cleaning, and faults, with notifications
 - Home screen widget with the humidity and a power button
 - Timer and schedules, run by a [small service](server/README.md) on a home server such as TrueNAS
+- **More apps** on the About page: install or update my other apps, ChargeLog, Watch9 and S5 Vacuum
 - Light and dark theme, and updates from here on GitHub
 
 ## What you need
@@ -43,6 +44,7 @@ The app talks to your dehumidifier, to GitHub to look for new versions, and to y
 |---|---|---|
 | Update check | Automatically, to GitHub. You can turn it off | Nothing about you |
 | Usage stats | Only if you tap **Yes, count me**, asked once | App version, Android version and phone model, once after installing and once after each update, through Google Forms. For example `update, 0.4, Android 13, samsung SM-N9860` |
+| More apps | Only when you open **Settings → About** | Nothing about you. It downloads the version number of my other apps from GitHub, and an app if you tap Install |
 | Report | Only when you press **Send** in **Settings → Log and report** | The app's log, phone model, Android version, the dehumidifier's model and values, and what you write, through Google Forms. Network addresses and device numbers are taken out. You can read it first |
 
 Change your answer about usage stats any time in **Settings → About**.

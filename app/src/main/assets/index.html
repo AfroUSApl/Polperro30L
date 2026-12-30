@@ -38,6 +38,9 @@ button:active{filter:brightness(var(--press))}button:disabled{opacity:.4}
 .card h3{font-size:15px;font-weight:600;color:var(--dim);margin:18px 0 8px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.logs{margin:0;padding:0;list-style:none;font-size:14px;color:var(--dim)}.logs li{margin:0 0 8px}.logs .bad{color:var(--bad)}input[type=time]{color-scheme:inherit}
 textarea{display:block;width:100%;margin-top:6px;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;resize:none;user-select:text}
 .logText{white-space:pre-wrap;overflow-wrap:anywhere;max-height:46vh;overflow:auto;background:var(--card);border-radius:12px;padding:12px;margin:0 0 12px;font:12px/1.5 monospace;user-select:text}.logText .bad{color:var(--bad)}
+.full .lit,.full .air{visibility:hidden}.full .side.r{position:relative}#lFull{position:absolute;right:6px;top:22px;color:#ff3b30;font-size:20px;font-weight:700;text-shadow:0 0 10px rgba(255,59,48,.8);animation:fl 1.2s steps(1) infinite}@keyframes fl{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){#lFull{animation:none}}.full .key:disabled{opacity:.75}
+.app{display:grid;grid-template-columns:40px 1fr;gap:2px 10px}.app i{font-style:normal;font-size:28px;line-height:1.2}.app b{font-size:17px}.app small{display:block;color:var(--dim);font-size:14px}.app p{grid-column:1/3;margin:8px 0 12px;font-size:15px}.app .two{grid-column:1/3;display:grid;grid-template-columns:2fr 1fr;gap:10px}.app .say{grid-column:1/3;margin:10px 0 0;color:var(--tx);font-size:14px}
 #shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:4}#sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 16px 16px;z-index:5}
 #shList{display:grid;gap:8px}#shList button{min-height:56px;text-align:left;padding:10px 16px}#shList small{display:block;color:var(--dim);font-size:14px}#shList button[aria-pressed=true]{background:var(--sel);border-color:var(--ac);font-weight:650}#shX{margin-top:14px}#sheet .note{margin:12px 0 0}
 ol{margin:0 0 14px;padding-left:22px}ol li{margin:0 0 8px}
@@ -73,7 +76,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <div class="top">
    <div class="side"><span id="air" class="air"><i></i><span id="airT">Air</span></span><span class="lit" id="lUV">UV</span><span class="lit" id="lIon">Ion</span><span class="lit" id="lFan"></span></div>
    <div class="mid"><div id="digits" role="img" aria-label="Humidity"></div><small id="aim"></small></div>
-   <div class="side r"><span class="lit" id="lTemp"></span><span class="lit" id="lMode"></span><span class="lit" id="lMute">Mute</span><span class="lit" id="lSwing">Swing</span></div>
+   <div class="side r"><span class="lit" id="lTemp"></span><span class="lit" id="lMode"></span><span class="lit" id="lMute">Mute</span><span class="lit" id="lSwing">Swing</span><span id="lFull" hidden>Full</span></div>
   </div>
   <p id="state" role="status">Connecting…</p>
   <div class="keys">
@@ -108,7 +111,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <button data-sub="theme"><span><b>Theme</b><small id="rowTheme"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="update"><span><b>App update</b><small id="rowUp"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="log"><span><b>Log and report</b><small>See the log, or tell the developer about a problem</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  <button data-sub="about"><span><b>About</b><small id="rowAb">App and dehumidifier details</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-sub="about"><span><b>About</b><small id="rowAb">App details and my other apps</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
  </div>
  <section class="card" id="sub-conn" hidden>
   <p>Your phone must be on your home Wi-Fi, and the dehumidifier must already be on it.</p>
@@ -174,10 +177,11 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <div class="card"><h2>Log</h2><div class="seg" role="group" aria-label="Show"><button data-log="">Everything</button><button data-log="1">Problems</button></div>
    <pre id="lgText" class="logText" tabindex="0" style="margin-top:12px"></pre>
    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button id="lgShare">Share</button><button id="lgClear">Clear</button></div></div></section>
- <section class="card" id="sub-about" hidden>
+ <section id="sub-about" hidden><div class="card">
   <dl><dt>App</dt><dd>Polperro 30L <span id="ver"></span></dd><dt>Address</dt><dd id="abIp"></dd><dt>Model number</dt><dd id="abMid"></dd><dt>Wi-Fi module</dt><dd id="abVer"></dd></dl>
   <button id="cSw" class="wide tog" role="switch" style="margin-top:10px"><span>Count me in usage stats<small>App version, Android version and phone model, once per version</small></span><i></i></button>
-  <p style="margin:14px 0 0">Talks to the dehumidifier directly on your home network. No cloud and no account. Not affiliated with Polperro, Gree or EWPE.</p></section>
+  <p style="margin:14px 0 0">Talks to the dehumidifier directly on your home network. No cloud and no account. Not affiliated with Polperro, Gree or EWPE.</p></div>
+  <h2 style="margin:24px 0 4px">More apps</h2><p style="margin:0 0 12px;color:var(--dim)">My other free apps. No ads and no account.</p><div id="apps"></div></section>
 </main>
 <nav aria-label="Main">
  <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
@@ -221,9 +225,9 @@ function dropTarget(){clearTimeout(tt);delete held.Dwet}
 /* The number, drawn like the one on the panel. */
 const SEG=['1110111','0010010','1011101','1011011','0111010','1101011','1101111','1010010','1111111','1111011'];
 const BAR=[[9,4,1],[5,8,0],[37,8,0],[9,36,1],[5,40,0],[37,40,0],[9,68,1]];     // x, y, lying down
-function digits(v){const t=v==null?'  ':String(v).padStart(2,' ').slice(-2);
+function digits(v,dark){const t=v==null?'  ':String(v).padStart(2,' ').slice(-2);
   const bar=([x,y,h],on,dx)=>`<path class="${on?'on':''}" d="M${x+dx} ${y}`+(h?'l4-4h20l4 4-4 4h-20z':'l4 4v20l-4 4-4-4v-20z')+'"/>';
-  $('digits').innerHTML='<svg viewBox="0 -2 122 78" aria-hidden="true">'+[...t].map((c,i)=>BAR.map((b,j)=>bar(b,v==null?j===3:c!==' '&&SEG[c][j]==='1',i*50)).join('')).join('')+(v==null?'':'<text x="99" y="72">%</text>')+'</svg>';
+  $('digits').innerHTML='<svg viewBox="0 -2 122 78" aria-hidden="true">'+[...t].map((c,i)=>BAR.map((b,j)=>bar(b,v==null?!dark&&j===3:c!==' '&&SEG[c][j]==='1',i*50)).join('')).join('')+(v==null?'':'<text x="99" y="72">%</text>')+'</svg>';
   $('digits').setAttribute('aria-label',v==null?'Humidity unknown':'Humidity '+v+'%')}
 const AIR={1:['Good','#22c55e'],2:['Fair','#ffb020'],3:['Poor','#ff5a4d']};
 const MSUB={2:'Down to the humidity you set',5:'For laundry. Always 50% and high fan',9:'Cleans the air, without a target'};
@@ -231,15 +235,16 @@ let sheet='';
 function draw(){
   const has=!!unit().mac,on=V.Pow===1,full=V.DwatFul>0,mode=V.Dmod,off=!online,lock=off||full,fixed=mode===5||mode===9;
   const lit=(i,x,t)=>{$(i).classList.toggle('on',online&&!!x);if(t!=null)$(i).textContent=online?t:''};
-  digits(online&&V.DwatSen>0?V.DwatSen:null);
-  const air=online&&AIR[V.PM2P5];$('panel').style.setProperty('--glow',air&&on&&V.Lig>0?air[1]:'transparent');$('air').style.setProperty('--glow',air?air[1]:'#465159');$('airT').textContent=air?air[0]:'Air';$('air').setAttribute('aria-label','Air quality '+(air?air[0]:'unknown'));
+  const showFull=online&&full;$('panel').classList.toggle('full',showFull);$('lFull').hidden=!showFull;
+  digits(online&&!full&&V.DwatSen>0?V.DwatSen:null,showFull);
+  const air=online&&AIR[V.PM2P5];$('panel').style.setProperty('--glow',air&&on&&!full&&V.Lig>0?air[1]:'transparent');$('air').style.setProperty('--glow',air?air[1]:'#465159');$('airT').textContent=air?air[0]:'Air';$('air').setAttribute('aria-label','Air quality '+(air?air[0]:'unknown'));
   lit('lUV',V.Health>0);lit('lIon',V.Health>0);lit('lFan',on,FANS[V.WdSpd]||'');lit('lMode',on,{2:'Dehu',5:'Dry',9:'Purify'}[mode]||'');lit('lMute',V.Quiet>0);lit('lSwing',V.SwUpDn>0);lit('lTemp',1,V.TemSen>0?V.TemSen-40+'°C':'');
   const goal=fixed?mode===5?'50%':'Off':15+5*V.Dwet+'%';
-  $('aim').textContent=!online?'':mode===9?'No target':'Target '+goal;
-  $('state').textContent=!has?'Not set up yet':!online?misses>1?'Not connected':'Connecting…':on?full?'Stopped, the tank is full':MODES[mode]||'On':'Standby';if(H&&H.timer&&online)$('state').textContent+=' · turns '+(H.timer.on?'on':'off')+' at '+clock(H.timer.at);
+  $('aim').textContent=!online||full?'':mode===9?'No target':'Target '+goal;
+  $('state').textContent=!has?'Not set up yet':!online?misses>1?'Not connected':'Connecting…':full?'Stopped, the water tank is full':on?MODES[mode]||'On':'Standby';if(H&&H.timer&&online)$('state').textContent+=' · turns '+(H.timer.on?'on':'off')+' at '+clock(H.timer.at);
   $('err').hidden=!has||online||misses<2;$('err').textContent="Can't reach the dehumidifier. Check that you're on home Wi-Fi and that it is plugged in. If its address changed, find it again in Settings.";
   $('tank').hidden=!online||!full;$('fault').hidden=!online||full||!(V.AllErr>0);$('filter').hidden=!online||!(V.Dfltr>0);
-  const rest=online&&!on;$('panel').classList.toggle('standby',rest);$('kWifi').classList.toggle('set',online);$('kWifi').disabled=rest;$('kTimer').classList.toggle('set',!!(H&&H.timer));$('kTimer').disabled=!has;
+  const rest=online&&!on&&!full;$('panel').classList.toggle('standby',rest);$('kWifi').classList.toggle('set',online);$('kWifi').disabled=rest;$('kTimer').classList.toggle('set',!!(H&&H.timer));$('kTimer').disabled=!has;
   const p=$('pow');p.disabled=off;p.setAttribute('aria-label',on?'Turn off':'Turn on');p.classList.toggle('on',online&&on);$('setup').hidden=has;$('count').hidden=!online||Native.stats()!=='ask';
   all('[data-key]').forEach(b=>{const k=b.dataset.key;b.setAttribute('aria-checked',online&&V[k]>0);b.disabled=lock&&!(k==='ChildLock'&&online&&on)||rest||k==='Health'&&mode===9});
   all('[data-sheet]').forEach(b=>b.disabled=lock||rest);if((lock||rest)&&sheet&&sheet!=='timer')closeSheet();
@@ -330,6 +335,21 @@ $('rpSend').onclick=async()=>{const say=t=>{$('rpMsg').textContent=t;$('rpMsg').
   else say(c===-1?'A report was just sent. Please wait half a minute.':c===0?'Could not send. Check the internet connection and try again.':'The form did not accept it (code '+c+'). Please write on GitHub instead.');
   $('rpSend').disabled=false;drawLines()};
 const count=v=>{Native.setStats(v);draw();rows()};$('cYes').onclick=()=>count(true);$('cNo').onclick=()=>count(false);$('cSw').onclick=()=>count(Native.stats()!=='on');
+/* ---- More apps: GitHub is asked only when this page is opened ---- */
+const A={};      // newest version and message of each app
+function drawApps(){
+  $('apps').replaceChildren(...JSON.parse(Native.apps()).map(p=>{const a=A[p.pkg]=A[p.pkg]||{},c=el('div','','card app'),t=el('div'),two=el('div','','two'),go=el('button','',''),gh=el('button','GitHub');
+    const n=a.latest,have=p.code>0,newer=n&&n.code>p.code;
+    t.append(el('b',p.name),el('small',[have?'Installed: '+p.version:'Not installed',n?have&&!newer?'up to date':'newest: '+n.version+(n.size?' ('+(n.size<1e6?Math.round(n.size/1e3)+' KB':(n.size/1e6).toFixed(1)+' MB')+')':''):a.failed?'newest version unknown':'checking…'].join('  ·  ')));
+    go.textContent=a.busy?'Please wait…':!p.fits?'Needs Android 10':have&&!newer?'Open':(have?'Update':'Install')+(n?' '+n.version:'');go.disabled=!!a.busy||!p.fits||!n&&!have;if(!have||newer)go.className='main';
+    go.onclick=()=>have&&!newer?Native.appOpen(p.pkg):getApp(p.pkg);gh.onclick=()=>Native.appPage(p.pkg);two.append(go,gh);
+    c.append(el('i',p.icon),t,el('p',p.about),two);if(a.say){const s=el('p',a.say,'say');s.setAttribute('role','status');c.append(s)}return c}))}
+async function loadApps(){drawApps();await Promise.all(Object.keys(A).map(async k=>{const r=await ask('appLatest',k);A[k].failed=!r;if(r)A[k].latest=JSON.parse(r);if(sub==='about')drawApps()}))}
+async function getApp(k){const a=A[k];a.busy=true;a.say='Downloading…';drawApps();const r=await ask('appInstall',k);
+  if(r==='ok'){if(a.busy)a.say='Installing. Android and Play Protect may ask you first.'}
+  else{a.busy=false;a.say=r==='allow'?'Turn on "Allow from this source", come back and tap again.':r.slice(1)||'Could not download it.'}
+  drawApps()}
+window.appDone=(k,ok,t)=>{const a=A[k]=A[k]||{};a.busy=false;a.say=t;if(sub==='about')drawApps()};
 /* ---- Notifications ---- */
 all('[data-note]').forEach(b=>b.onclick=()=>{const k=b.dataset.note;Native.setNote(k,!JSON.parse(Native.notes())[k]);rows()});$('ntAllow').onclick=()=>Native.allowNotes();$('ntTest').onclick=()=>Native.testNote();
 
@@ -366,7 +386,7 @@ for(const i of['addr','wName','wPass','svAddr','rpWhat']){$(i).onfocus=()=>docum
 /* ---- Pages ---- */
 const TITLE={plan:'Schedules',edit:'Schedule',server:'Schedule service',notes:'Notifications',log:'Log and report',conn:'Dehumidifier',wifi:'Connect to Wi-Fi',theme:'Theme',update:'App update',about:'About'};
 function show(t){closeSheet();if(t!=='set')$('wPass').value='';tab=t;sub='';for(const m of['home','set'])$(m).hidden=m!==t;all('[data-tab]').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));page();draw();scrollTo(0,0)}
-function open(s){show('set');sub=s;page();if(s==='plan')loadH();if(s==='log')openLog();if(s==='server'){$('svAddr').value=Native.helperAddress().replace('http://','').replace(/:8097$/,'');$('svMsg').hidden=true}}
+function open(s){show('set');sub=s;page();if(s==='plan')loadH();if(s==='log')openLog();if(s==='about')loadApps();if(s==='server'){$('svAddr').value=Native.helperAddress().replace('http://','').replace(/:8097$/,'');$('svMsg').hidden=true}}
 function page(){$('setList').hidden=!!sub;$('setBack').hidden=!sub;$('setTitle').textContent=TITLE[sub]||'Settings';for(const k in TITLE)$('sub-'+k).hidden=k!==sub;rows();scrollTo(0,0)}
 function rows(){const u=unit();$('rowIp').textContent=$('abIp').textContent=u.ip||'Not set up';$('abMid').textContent=u.mid||'–';$('abVer').textContent=u.ver||'–';$('ver').textContent=Native.version();
   $('rowUp').textContent=$('upState').textContent=Native.updateState();$('auto').setAttribute('aria-checked',Native.autoUpdate());
@@ -382,7 +402,7 @@ all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-sub]'
 all('[data-theme]').forEach(b=>b.onclick=()=>{Native.setTheme(b.dataset.theme);applyTheme()});
 const up=()=>sub==='wifi'?open('conn'):sub==='edit'||sub==='server'?open('plan'):show(sub?'set':'home');$('setBack').onclick=up;$('chk').onclick=()=>Native.checkUpdate();$('upd').onclick=()=>Native.openReleases();$('auto').onclick=()=>{Native.setAutoUpdate(!Native.autoUpdate());rows()};
 window.goBack=()=>{if(sheet){closeSheet();return true}if(tab==='home')return false;up();return true};
-window.appVisible=v=>{visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH()}};
+window.appVisible=v=>{visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH();if(sub==='about')drawApps()}};
 applyTheme();drawLog();show('home');poll();loadH();
 {const n=JSON.parse(Native.notes());if(unit().mac&&!n.allowed&&!n.asked)Native.allowNotes()}
 </script></body></html>

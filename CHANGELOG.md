@@ -1,5 +1,11 @@
 # Changes
 
+## 0.7 (code 7)
+
+- Settings > About > More apps: ChargeLog, Watch9 and S5 Vacuum, with a short description, the installed and newest version, and a button to install, update or open each one
+- When the water tank is full, the panel shows a flashing red Full and no number, like the dehumidifier itself
+- Updates: after a question from Play Protect the app waits a minute before it offers Try again
+
 ## 0.6 (code 6)
 
 - Updates: no automatic second try when Play Protect or Android has asked you something, because the install is then still working
