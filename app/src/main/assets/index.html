@@ -41,8 +41,9 @@ textarea{display:block;width:100%;margin-top:6px;font:inherit;color:var(--tx);ba
 .full .lit,.full .air{visibility:hidden}.full .side.r{position:relative}#lFull{position:absolute;right:6px;top:22px;color:#ff3b30;font-size:20px;font-weight:700;text-shadow:0 0 10px rgba(255,59,48,.8);animation:fl 1.2s steps(1) infinite}@keyframes fl{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){#lFull{animation:none}}.full .key:disabled{opacity:.75}
 .app{display:grid;grid-template-columns:40px 1fr;gap:2px 10px}.app i{font-style:normal;font-size:28px;line-height:1.2}.app b{font-size:17px}.app small{display:block;color:var(--dim);font-size:14px}.app p{grid-column:1/3;margin:8px 0 12px;font-size:15px}.app .two{grid-column:1/3;display:grid;grid-template-columns:2fr 1fr;gap:10px}.app .say{grid-column:1/3;margin:10px 0 0;color:var(--tx);font-size:14px}
-#shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:4}#sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 16px 16px;z-index:5}
-#shList{display:grid;gap:8px}#shList button{min-height:56px;text-align:left;padding:10px 16px}#shList small{display:block;color:var(--dim);font-size:14px}#shList button[aria-pressed=true]{background:var(--sel);border-color:var(--ac);font-weight:650}#shX{margin-top:14px}#sheet .note{margin:12px 0 0}
+#shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:4}#sheet{position:fixed;inset:0;margin:auto;width:min(344px,calc(100% - 32px));height:fit-content;max-height:calc(100% - 32px);overflow:auto;background:#0a0e11;border:1px solid #2a3338;border-radius:28px;padding:14px;z-index:5;color:#fff}#shH{display:flex;align-items:center;justify-content:space-between;padding:0 0 10px 8px}#shH h2{margin:0;color:#fff}#shX{width:48px;height:48px;min-height:0;padding:0;border:0;background:none;color:#dbe4ea;display:flex;align-items:center;justify-content:center}#shX svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#shList{display:grid;grid-template-columns:1fr 1fr;gap:10px}#shList .key{min-height:140px;padding:12px 8px;font-size:17px;font-weight:600;border-radius:20px;gap:8px}#shList .key svg{width:38px;height:38px}#shList .key:nth-child(3):last-child{grid-column:1/3}#shList .key:not(:nth-child(3):last-child) small{min-height:2.6em}#shList small{display:block;color:#aebac1;font-size:13px;font-weight:400;line-height:1.3;white-space:normal}#shList .key[aria-pressed=true]{background:#17433f;border-color:#2bb3a3;color:#fff}#shList .key[aria-pressed=true] small{color:#dbe4ea}#shList .dim{opacity:.25}#sheet .note{margin:12px 8px 4px!important;color:#aebac1}
+#kLock{touch-action:none;position:relative;overflow:hidden}#kLock.holding::after{content:"";position:absolute;left:0;bottom:0;height:5px;width:100%;background:#2bb3a3;transform-origin:left;animation:hold 5s linear}@keyframes hold{from{transform:scaleX(0)}}
 ol{margin:0 0 14px;padding-left:22px}ol li{margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
 .card p{margin:0 0 14px;color:var(--dim)}.card p.err{color:var(--bad)}
@@ -76,7 +77,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
  .keys{flex:1.4 1 auto;gap:12px;grid-auto-rows:1fr}.key{font-size:19px;gap:10px;border-radius:22px;min-height:96px}.key svg{width:42px;height:42px}.face{font-size:30px;line-height:42px}.key.mid2{align-self:stretch}
  #pow{width:128px;height:128px;align-self:center;margin:0;border-width:4px}#pow svg{width:58px;height:58px}
  #apps{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
- nav button{font-size:15px}#sheet{border-bottom:1px solid var(--line);border-radius:22px;bottom:24px;padding:24px}
+ nav button{font-size:15px}#sheet{width:460px;padding:20px}#shList .key{min-height:170px;font-size:20px}#shList .key svg{width:46px;height:46px}#shList small{font-size:15px}
 }
 /* Lying down: one row of buttons, in the order of the real front panel. */
 @media (min-width:860px) and (orientation:landscape){
@@ -99,13 +100,13 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   </div>
   <p id="state" role="status">Connecting…</p>
   <div class="keys">
-   <button class="key" role="switch" data-key="Health" id="kHealth"><b class="face" id="hlFace" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-3l4 5h-3l3 4H6l3-4H6l4-5H7zM12 18v3"/></svg>Health</button>
+   <button class="key" role="switch" data-key="Health" id="kHealth"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-3l4 5h-3l3 4H6l3-4H6l4-5H7zM12 18v3"/></svg>Health</button>
    <button class="key" id="kWifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a12 12 0 0 1 16 0M7 13.500a7.500 7.500 0 0 1 10 0M10 17a3.200 3.200 0 0 1 4 0"/></svg>WiFi</button>
    <button class="key" data-sheet="fan" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.800"/><path d="M12 10c-3-2-3-6 0-7 3 1 2 5 0 7zM13.700 13c3.300-1.600 6.600.600 6 3.700-2.500 1.900-5-1-6-3.700zM10.300 13c-.300 3.700-3.900 5.300-6.200 3.200.300-3.100 4-3.900 6.200-3.200z"/></svg>Fan</button>
    <button class="key" id="kTimer"><b class="face" id="kTime" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Timer</button>
    <button class="key mid2" role="switch" data-key="Quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4zM17 9.500l5 5M22 9.500l-5 5"/></svg>Mute</button>
    <button id="pow" aria-label="Turn on" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7.500 7a7 7 0 1 0 9 0"/></svg></button>
-   <button class="key mid2" role="switch" data-key="ChildLock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Child lock</button>
+   <button class="key mid2" role="switch" data-key="ChildLock" id="kLock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Child lock</button>
    <button class="key" id="kHum"><b class="face" id="kAim" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c0 0-6 6.500-6 11a6 6 0 0 0 12 0c0-4.500-6-11-6-11z"/></svg>Humidity</button>
    <button class="key" data-sheet="mode" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>Mode</button>
    <button class="key" role="switch" data-key="Lig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.500.500-.500 1-.500 1.500H9c0-.500 0-1-.500-1.500z"/></svg>Light</button>
@@ -117,8 +118,8 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
  <button id="setup" class="main wide" hidden>Set up my dehumidifier</button>
 </main>
 <div id="shade" hidden></div>
-<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><h2 id="shT"></h2>
- <div id="shList"></div><p class="note" id="shN" hidden></p><button id="shX" class="wide">Close</button></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><div id="shH"><h2 id="shT"></h2><button id="shX" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+ <div id="shList"></div><p class="note" id="shN" hidden></p></div>
 <main id="set" hidden>
  <header><button id="setBack" class="back" aria-label="Back to Settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="setTitle">Settings</h1></header>
  <div class="list" id="setList">
@@ -203,6 +204,8 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
    <details><summary><span>The buttons are faded and don't work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>The dehumidifier is in standby. Turn it on with the power button. With a full tank, only the power button, child lock, WiFi and Timer work.</p></details>
    <details><summary><span>I don't get a notification when the tank is full</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><ul><li>Check <b>Settings &gt; Notifications</b> and send a test.</li><li>The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.</li><li>Set the app's battery use to <b>Unrestricted</b> in Android's settings.</li><li><b>Mute</b> also silences the dehumidifier's own alarm.</li></ul></details>
    <details><summary><span>How do I add a widget?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Hold a finger on an empty place on your Home screen, tap <b>Widgets</b> and find <b>Polperro 30L</b>. There are seven, from 1x1 to 4x2, and you can resize them.</p><p>The values are refreshed about every 15 minutes. They turn grey when they are older than 45 minutes. Tap the power button then to get a new reading.</p><p>The mode and target buttons work while the dehumidifier is on and the tank is in place.</p></details>
+   <details><summary><span>Child lock doesn't react</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Hold it for 5 seconds, until it shows ON or OFF. A short tap does nothing, so it can't happen by accident.</p></details>
+   <details><summary><span>Can I turn WiFi off?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Not from the app: it needs Wi-Fi to reach the dehumidifier. The WiFi button shows ON while it is connected. Tap it again to open the connection page.</p></details>
    <details><summary><span>How do I set the humidity?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Tap <b>Humidity</b> once to see the target, and again to add 5%. After 80% comes 30%, like on the panel. It is sent when you stop tapping.</p></details>
    <details><summary><span>Can I choose only UV or only Ion?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Only on the dehumidifier's own panel. Over Wi-Fi it accepts both on or both off. When you choose one on the panel, it reports just "on", so the app then lights both.</p></details>
    <details><summary><span>Target and fan can't be changed</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p><b>Dry clothes</b> always aims for 50% with the high fan. <b>Purify</b> has no target. Choose <b>Dehumidify</b> to set them yourself.</p></details>
@@ -267,13 +270,22 @@ function tapHum(){
   if(!aim){aim=true;from=V.Dwet}else{V.Dwet=held.Dwet=V.Dwet>=3&&V.Dwet<13?V.Dwet+1:3;clearTimeout(tt);tt=setTimeout(sendAim,1500)}
   clearTimeout(ta);ta=setTimeout(()=>{aim=false;draw()},5000);draw()}
 function sendAim(){clearTimeout(tt);const c=held.Dwet;if(c==null)return;delete held.Dwet;if(c!==from){from=c;send({Dwet:c})}}
-/* Health: the button says ON or OFF while tapping, and sends the last choice once. Over Wi-Fi it is UV and Ion together: the unit has no value for one of them. */
-let hl=false,hlFrom,hs,ht;
-function tapHealth(){
-  if(held.Health==null)hlFrom=V.Health;
-  V.Health=held.Health=V.Health>0?0:1;hl=true;clearTimeout(hs);clearTimeout(ht);hs=setTimeout(sendHealth,1500);ht=setTimeout(()=>{hl=false;draw()},3000);draw()}
-function sendHealth(){clearTimeout(hs);const c=held.Health;if(c==null)return;delete held.Health;if(c!==(hlFrom>0?1:0))send({Health:c})}
-function dropTarget(){clearTimeout(hs);clearTimeout(ht);hl=false;if(held.Health!=null){V.Health=hlFrom;delete held.Health}clearTimeout(tt);clearTimeout(ta);aim=false;delete held.Dwet}
+/* On/off buttons: say ON or OFF while tapping, and send the last choice once, 1.5 seconds later.
+   Health is UV and Ion together: over Wi-Fi the unit has no value for one of them. */
+const face={},ft={},was={},st={};
+function setFace(b,t){let f=b.querySelector('.face');if(!f){f=document.createElement('b');f.className='face';b.prepend(f)}f.textContent=t;f.hidden=!t;b.querySelector('svg').style.display=t?'none':'';b.classList.toggle('setting',!!t)}
+function flash(k){face[k]=true;clearTimeout(ft[k]);ft[k]=setTimeout(()=>{face[k]=false;draw()},3000);draw()}
+function tapKey(k){
+  if(held[k]==null)was[k]=V[k];
+  V[k]=held[k]=V[k]>0?0:ON[k]||1;clearTimeout(st[k]);st[k]=setTimeout(()=>sendKey(k),1500);flash(k)}
+function sendKey(k){clearTimeout(st[k]);const c=held[k];if(c==null)return;delete held[k];if((c>0)!==(was[k]>0))send({[k]:c});else V[k]=was[k]}
+function sendKeys(){for(const k of['Health','Quiet','Lig','SwUpDn'])sendKey(k)}
+function dropTarget(){clearTimeout(st.Health);face.Health=false;if(held.Health!=null){V.Health=was.Health;delete held.Health}clearTimeout(tt);clearTimeout(ta);aim=false;delete held.Dwet}
+/* Child lock must be held for 5 seconds, so it is never pressed by accident. */
+let hold=0;
+function holdLock(){if($('kLock').disabled)return;clearTimeout(hold);$('kLock').classList.add('holding');hold=setTimeout(()=>{hold=0;endHold();turnLock()},5000)}
+function endHold(tell){$('kLock').classList.remove('holding');if(hold){clearTimeout(hold);hold=0;if(tell)toast('Hold for 5 seconds to '+(V.ChildLock>0?'unlock':'lock')+'.')}}
+function turnLock(){const c=V.ChildLock>0?0:1;send({ChildLock:c});flash('ChildLock')}
 
 /* The number, drawn like the one on the panel. */
 const SEG=['1110111','0010010','1011101','1011011','0111010','1101011','1101111','1010010','1111111','1111011'];
@@ -283,7 +295,10 @@ function digits(v,dark){const t=v==null?'  ':String(v).padStart(2,' ').slice(-2)
   $('digits').innerHTML='<svg viewBox="0 -2 122 78" aria-hidden="true">'+[...t].map((c,i)=>BAR.map((b,j)=>bar(b,v==null?!dark&&j===3:c!==' '&&SEG[c][j]==='1',i*50)).join('')).join('')+(v==null?'':'<text x="99" y="72">%</text>')+'</svg>';
   $('digits').setAttribute('aria-label',v==null?'Humidity unknown':'Humidity '+v+'%')}
 const AIR={1:['Good','#22c55e'],2:['Fair','#ffb020'],3:['Poor','#ff5a4d']};
-const MSUB={2:'Down to the humidity you set',5:'For laundry. Always 50% and high fan',9:'Cleans the air, without a target'};
+const MSUB={2:'Down to the humidity you set',5:'For laundry. 50% and high fan',9:'Cleans the air, without a target'},FSUB={0:'Chooses the speed itself',1:'Slow and quiet',3:'In between',5:'Fast, dries quickest'};
+const bars=n=>[[5,17,20],[12,11,20],[19,5,20]].map(([x,a,b],i)=>`<path stroke-width="3.500" class="${i<n?'':'dim'}" d="M${x} ${a}V${b}"/>`).join('');
+const FICO={0:'<path d="M19.500 12a7.500 7.500 0 1 1-2.200-5.300M19.500 3.500v4h-4"/><path d="M9.500 15l2.500-6 2.500 6M10.300 13.200h3.400"/>',1:bars(1),3:bars(2),5:bars(3)};
+const MICO={2:'<path d="M12 3.500c0 0-6 6.500-6 11a6 6 0 0 0 12 0c0-4.500-6-11-6-11z"/>',5:'<path d="M8.500 4L3 7l2 4 2-1v10h10V10l2 1 2-4-5.500-3c-.500 1.500-1.800 2.500-3.500 2.500S9 5.500 8.500 4z"/>',9:'<path d="M7 18c8 2 13-3 13-13C10 5 5 10 7 18zM4 21c2-5 5-8.500 9.500-10.500"/>'};
 let sheet='';
 function draw(){
   const has=!!unit().mac,on=V.Pow===1,full=V.DwatFul>0,mode=V.Dmod,off=!online,lock=off||full,fixed=mode===5||mode===9;
@@ -301,17 +316,17 @@ function draw(){
   const p=$('pow');p.disabled=off;p.setAttribute('aria-label',on?'Turn off':'Turn on');p.classList.toggle('on',online&&on);$('setup').hidden=has;$('count').hidden=!online||Native.stats()!=='ask';
   all('[data-key]').forEach(b=>{const k=b.dataset.key;b.setAttribute('aria-checked',online&&V[k]>0);b.disabled=lock&&!(k==='ChildLock'&&online&&on)||rest||k==='Health'&&mode===9});
   all('[data-sheet]').forEach(b=>b.disabled=lock||rest);if((lock||rest)&&sheet)closeSheet();
-  const hf=hl&&!lock&&!rest&&mode!==9;$('hlFace').textContent=hf?V.Health>0?'ON':'OFF':'';$('hlFace').hidden=!hf;$('kHealth').querySelector('svg').style.display=hf?'none':'';$('kHealth').classList.toggle('setting',hf);$('kHealth').setAttribute('aria-label','Health, UV and Ion');
+  all('[data-key]').forEach(b=>{const k=b.dataset.key;setFace(b,face[k]&&!b.disabled?V[k]>0?'ON':'OFF':'')});setFace($('kWifi'),face.WiFi&&online&&!rest?'ON':'');
   const kh=$('kHum'),show=aim&&!lock&&!rest&&!fixed;kh.disabled=lock||rest;kh.classList.toggle('setting',show);$('kAim').textContent=show?goal:'';$('kAim').hidden=!show;kh.querySelector('svg').style.display=show?'none':'';kh.setAttribute('aria-label',show?'Target '+goal:'Humidity');
   if(!sheet)return;
   $('shT').textContent={fan:'Fan speed',mode:'Mode'}[sheet];
   
   const n=sheet==='fan'&&mode===5?'Dry clothes always uses the high fan.':'';$('shN').textContent=n;$('shN').hidden=!n;
-  if(sheet==='fan')list(FANS,{},V.WdSpd,mode===5,c=>send({WdSpd:c}));
-  if(sheet==='mode')list(MODES,MSUB,mode,false,c=>{dropTarget();send({Dmod:c},c===5?{Dwet:7,WdSpd:5}:c===9?{Health:1}:{WdSpd:5})});
+  if(sheet==='fan')list(FANS,FSUB,FICO,V.WdSpd,mode===5,c=>send({WdSpd:c}));
+  if(sheet==='mode')list(MODES,MSUB,MICO,mode,false,c=>{dropTarget();send({Dmod:c},c===5?{Dwet:7,WdSpd:5}:c===9?{Health:1}:{WdSpd:5})});
 }
-function list(l,sub,now,off,pick){
-  $('shList').replaceChildren(...Object.keys(l).map(Number).sort((a,b)=>a-b).map(c=>{const b=document.createElement('button');b.textContent=l[c];b.disabled=off;
+function list(l,sub,ico,now,off,pick){
+  $('shList').replaceChildren(...Object.keys(l).map(Number).sort((a,b)=>a-b).map(c=>{const b=document.createElement('button');b.className='key';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+ico[c]+'</svg>';b.append(l[c]);b.disabled=off;
     if(sub[c]){const m=document.createElement('small');m.textContent=sub[c];b.append(m)}
     b.setAttribute('aria-pressed',c===now);b.onclick=()=>{closeSheet();if(c!==now)pick(c)};return b}));
 }
@@ -319,9 +334,11 @@ function openSheet(k){sheet=k;$('sheet').hidden=$('shade').hidden=false;draw();$
 function closeSheet(){sheet='';$('sheet').hidden=$('shade').hidden=true}
 all('[data-sheet]').forEach(b=>b.onclick=()=>openSheet(b.dataset.sheet));$('shX').onclick=$('shade').onclick=closeSheet;
 $('setup').onclick=()=>open('conn');$('pow').onclick=()=>send({Pow:V.Pow===1?0:1});
-$('kHum').onclick=tapHum;$('kHealth').onclick=tapHealth;
+$('kHum').onclick=tapHum;
 $('fReset').onclick=()=>send({Dfltr:0});
-all('[data-key]:not(#kHealth)').forEach(b=>b.onclick=()=>{const k=b.dataset.key;send({[k]:V[k]>0?0:ON[k]||1})});
+all('[data-key]:not(#kLock)').forEach(b=>b.onclick=()=>tapKey(b.dataset.key));
+{const b=$('kLock');b.onpointerdown=e=>{if(e.button===0)holdLock()};b.onpointerup=()=>endHold(true);b.onpointercancel=b.onpointerleave=()=>endHold();b.oncontextmenu=e=>e.preventDefault();
+b.onclick=e=>{if(e.detail===0)turnLock()}}      // a screen reader or keyboard can't hold
 
 /* ---- Timer and schedules: kept and run by the service on the home server. H is its last answer. ---- */
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WEEK=[1,2,3,4,5,6,0];
@@ -393,7 +410,7 @@ $('plAdd').onclick=()=>edit(null);$('plServer').onclick=()=>open('server');$('sv
 $('svSave').onclick=async()=>{const say=t=>{$('svMsg').textContent=t;$('svMsg').hidden=false};$('svAddr').blur();
   if(!Native.setHelper($('svAddr').value))return say('Type an address such as 192.168.1.10.');if(!Native.helperAddress()){H=null;drawPlans();rows();return say('Removed.')}
   say('Testing…');await loadH();say(H?'Connected. Its clock says '+H.now+' '+H.zone+'.':$('plMsg').textContent)};
-$('kTimer').onclick=tapTimer;$('kWifi').onclick=()=>open('conn');
+$('kTimer').onclick=tapTimer;$('kWifi').onclick=()=>{if(online&&!face.WiFi)flash('WiFi');else{face.WiFi=false;open('conn')}};
 
 /* ---- Log, report and usage stats ---- */
 let lgBad=false,rpNo='';
@@ -490,7 +507,7 @@ all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-sub]'
 all('[data-theme]').forEach(b=>b.onclick=()=>{Native.setTheme(b.dataset.theme);applyTheme()});
 const up=()=>sub==='wifi'?open('conn'):sub==='edit'||sub==='server'?open('plan'):show(sub?'set':'home');$('setBack').onclick=up;$('chk').onclick=()=>Native.checkUpdate();$('upd').onclick=()=>Native.openReleases();$('auto').onclick=()=>{Native.setAutoUpdate(!Native.autoUpdate());rows()};
 window.goBack=()=>{if(sheet){closeSheet();return true}if(tab==='home')return false;up();return true};
-window.appVisible=v=>{if(!v){keepTimer();sendAim();sendHealth()}visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH();if(sub==='about')drawApps()}};
+window.appVisible=v=>{if(!v){keepTimer();sendAim();sendKeys();endHold()}visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH();if(sub==='about')drawApps()}};
 applyTheme();drawLog();show('home');poll();loadH();
 {const n=JSON.parse(Native.notes());if(unit().mac&&!n.allowed&&!n.asked)Native.allowNotes()}
 </script></body></html>

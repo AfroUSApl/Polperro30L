@@ -129,6 +129,18 @@ The mode and target buttons work while the dehumidifier is on and the tank is in
 
 </details>
 
+<details><summary>Child lock doesn't react</summary>
+
+Hold it for 5 seconds, until it shows ON or OFF. A short tap does nothing, so it can't happen by accident.
+
+</details>
+
+<details><summary>Can I turn WiFi off?</summary>
+
+Not from the app: it needs Wi-Fi to reach the dehumidifier. The WiFi button shows ON while it is connected. Tap it again to open the connection page.
+
+</details>
+
 <details><summary>How do I set the humidity?</summary>
 
 Tap **Humidity** once to see the target, and again to add 5%. After 80% comes 30%, like on the panel. It is sent when you stop tapping.

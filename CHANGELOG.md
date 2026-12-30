@@ -1,5 +1,12 @@
 # Changes
 
+## 0.18 (code 18)
+
+- Light, Swing and Mute show ON or OFF while you tap, and send your last choice 1.5 seconds later, like Health
+- Child lock must be held for 5 seconds
+- WiFi shows ON while connected. Tap it again for the connection page
+- Fan and Mode open in the middle of the screen, with large buttons and a short description
+
 ## 0.17 (code 17)
 
 - The Health button shows ON or OFF while you tap, and sends your last choice 1.5 seconds later
