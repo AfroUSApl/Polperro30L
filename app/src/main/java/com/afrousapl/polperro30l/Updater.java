@@ -149,8 +149,9 @@ final class Updater {
         }
         int now = sec >= 120 ? 4 : sec >= 60 ? 3 : sec >= PATIENCE ? 2 : sec >= 10 ? 1 : 0;
         if (now > said) App.log("Install " + id + " still open after " + sec + " s, progress " + Math.round(i.getProgress() * 100) + "%, active " + i.isActive() + (asked ? ", Android asked" : ""));
-        if (now >= 2 && said < 2 && !asked && w.again != null && w.inFront()) {
-            // Play Protect can wait for an answer to a question it failed to show. A new install gets past it. Only once, and never while a question is on screen.
+        if (!w.inFront()) w.covered++;       // Android or Play Protect is asking something, so it is not stuck
+        if (now >= 2 && said < 2 && !asked && w.again != null && w.covered < 2 && w.inFront()) {
+            // Play Protect can wait for an answer to a question it failed to show. A new install gets past it. Only once, and never when a question was on screen: after the answer the install is still working.
             Runnable again = w.again; w.again = null; session = -1;
             App.log("Install " + id + " stuck after " + sec + " s, trying once more");
             try { c.getPackageManager().getPackageInstaller().abandonSession(id); } catch (RuntimeException e) { App.log("! Could not stop install " + id + ": " + e.getMessage()); }
@@ -181,6 +182,7 @@ final class Updater {
         private final AlertDialog d;
         private final android.widget.TextView label, detail;
         private final android.widget.ProgressBar bar;
+        int covered;                 // seconds that something else was on top
         Runnable retry, again;       // again: the automatic second try, used once
         /** Nothing from Android or Play Protect is on top of this window. */
         boolean inFront() { return !gone(a) && d.isShowing() && d.getWindow() != null && d.getWindow().getDecorView().hasWindowFocus(); }

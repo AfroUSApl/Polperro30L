@@ -1,5 +1,9 @@
 # Changes
 
+## 0.6 (code 6)
+
+- Updates: no automatic second try when Play Protect or Android has asked you something, because the install is then still working
+
 ## 0.5 (code 5)
 
 - Updates: if Android gets stuck for 25 seconds, the app tries once more by itself
