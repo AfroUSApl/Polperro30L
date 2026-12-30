@@ -1,0 +1,8 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/w_bg"
+    android:orientation="horizontal" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="10dp">
+    <LinearLayout android:id="@+id/w_left" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical">
+        <TextView android:id="@+id/w_hum" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="62%" android:textColor="#FFFFFF" android:textSize="28sp" android:fontFamily="sans-serif-medium" android:includeFontPadding="false" android:maxLines="1" />
+        <TextView android:id="@+id/w_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Dehumidifier" android:textColor="#AEBAC1" android:textSize="13sp" android:maxLines="1" android:ellipsize="end" />
+    </LinearLayout>
+    <ImageView android:id="@+id/w_pow" android:layout_width="48dp" android:layout_height="48dp" android:padding="11dp" android:background="@drawable/w_off" android:src="@drawable/w_power" android:contentDescription="Power" />
+</LinearLayout>

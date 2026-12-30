@@ -28,7 +28,14 @@ button:active{filter:brightness(var(--press))}button:disabled{opacity:.4}
 .keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.key{background:#151b1f;border-color:#2a3338;color:#dbe4ea;min-height:76px;padding:6px 2px;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:16px}
 .key svg,#pow svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}.key[aria-checked=true]{background:#17433f;border-color:#2bb3a3;color:#fff}
 .keys button:active{filter:brightness(1.4)}
-#pow{grid-column:1/5;justify-self:center;width:92px;height:92px;border-radius:50%;margin:8px 0;padding:0;background:#151b1f;border:3px solid #7d8a92;color:#c9d3d9;display:flex;align-items:center;justify-content:center}#pow svg{width:42px;height:42px;stroke-width:2.200}#pow.on{border-color:#fff;color:#fff;box-shadow:0 0 16px -2px rgba(255,255,255,.55)}
+#pow{grid-column:2/4;justify-self:center;width:92px;height:92px;border-radius:50%;margin:8px 0;padding:0;background:#151b1f;border:3px solid #7d8a92;color:#c9d3d9;display:flex;align-items:center;justify-content:center}#pow svg{width:42px;height:42px;stroke-width:2.200}#pow.on{border-color:#fff;color:#fff;box-shadow:0 0 16px -2px rgba(255,255,255,.55)}
+ .keys>.key{transition:opacity .35s}.top,#aim,#state{transition:opacity .35s}
+.key.mid2{align-self:center}.standby .top{opacity:.13}.standby .keys>.key{opacity:.13;background:none;border-color:transparent}.standby #kTimer{opacity:.3}.standby #state{opacity:.55}
+.standby #pow{border-color:#fff;color:#fff;box-shadow:0 0 20px -1px rgba(190,195,255,.7)}
+.key.set{background:#17433f;border-color:#2bb3a3;color:#fff}
+.plan{display:flex;align-items:center;gap:8px;padding:0 16px 0 0}.plan .open{flex:1;min-width:0;text-align:left;border:0;background:none;padding:14px 0 14px 16px;border-radius:18px}.plan b{font-size:28px;font-weight:650;line-height:1.2;display:block}.plan small{display:block;color:var(--dim);font-size:14px}.plan.off b{color:var(--dim)}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.days button{padding:0;border-radius:12px;font-size:14px}.days button[aria-pressed=true]{background:var(--sel);border-color:var(--ac);font-weight:650}
+.card h3{font-size:15px;font-weight:600;color:var(--dim);margin:18px 0 8px}.four{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.logs{margin:0;padding:0;list-style:none;font-size:14px;color:var(--dim)}.logs li{margin:0 0 8px}.logs .bad{color:var(--bad)}input[type=time]{color-scheme:inherit}
 #shade{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:4}#sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;background:var(--panel);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 16px 16px;z-index:5}
 #shList{display:grid;gap:8px}#shList button{min-height:56px;text-align:left;padding:10px 16px}#shList small{display:block;color:var(--dim);font-size:14px}#shList button[aria-pressed=true]{background:var(--sel);border-color:var(--ac);font-weight:650}#shX{margin-top:14px}#sheet .note{margin:12px 0 0}
 ol{margin:0 0 14px;padding-left:22px}ol li{margin:0 0 8px}
@@ -69,10 +76,12 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <p id="state" role="status">Connecting…</p>
   <div class="keys">
    <button class="key" role="switch" data-key="Health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-3l4 5h-3l3 4H6l3-4H6l4-5H7zM12 18v3"/></svg>Health</button>
+   <button class="key" id="kWifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a12 12 0 0 1 16 0M7 13.500a7.500 7.500 0 0 1 10 0M10 17a3.200 3.200 0 0 1 4 0"/></svg>WiFi</button>
    <button class="key" data-sheet="fan" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.800"/><path d="M12 10c-3-2-3-6 0-7 3 1 2 5 0 7zM13.700 13c3.300-1.600 6.600.600 6 3.700-2.500 1.900-5-1-6-3.700zM10.300 13c-.300 3.700-3.900 5.300-6.200 3.200.300-3.100 4-3.900 6.200-3.200z"/></svg>Fan</button>
-   <button class="key" role="switch" data-key="Quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4zM17 9.500l5 5M22 9.500l-5 5"/></svg>Mute</button>
-   <button class="key" role="switch" data-key="ChildLock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Child lock</button>
+   <button class="key" id="kTimer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Timer</button>
+   <button class="key mid2" role="switch" data-key="Quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4zM17 9.500l5 5M22 9.500l-5 5"/></svg>Mute</button>
    <button id="pow" aria-label="Turn on" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7.500 7a7 7 0 1 0 9 0"/></svg></button>
+   <button class="key mid2" role="switch" data-key="ChildLock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Child lock</button>
    <button class="key" data-sheet="hum" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500c0 0-6 6.500-6 11a6 6 0 0 0 12 0c0-4.500-6-11-6-11z"/></svg>Humidity</button>
    <button class="key" data-sheet="mode" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg>Mode</button>
    <button class="key" role="switch" data-key="Lig"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.500 15a6 6 0 1 1 7 0c-.500.500-.500 1-.500 1.500H9c0-.500 0-1-.500-1.500z"/></svg>Light</button>
@@ -84,11 +93,14 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
 <div id="shade" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><h2 id="shT"></h2>
  <div id="shHum" class="step"><button id="minus" aria-label="Lower target">−</button><b id="target" aria-live="polite">–</b><button id="plus" aria-label="Higher target">+</button></div>
+ <div id="shTimer" hidden><p id="tmMsg" style="margin:0 0 14px"></p><div class="four" id="tmGo"></div><button id="tmStop" class="wide" style="margin-top:8px" hidden>Cancel the timer</button><button id="tmPlans" class="wide" style="margin-top:8px"></button></div>
  <div id="shList"></div><p class="note" id="shN" hidden></p><button id="shX" class="wide">Close</button></div>
 <main id="set" hidden>
  <header><button id="setBack" class="back" aria-label="Back to Settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="setTitle">Settings</h1></header>
  <div class="list" id="setList">
   <button data-sub="conn"><span><b>Dehumidifier</b><small id="rowIp"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-sub="plan"><span><b>Schedules</b><small id="rowPlan"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-sub="notes"><span><b>Notifications</b><small id="rowNotes"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="theme"><span><b>Theme</b><small id="rowTheme"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="update"><span><b>App update</b><small id="rowUp"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="about"><span><b>About</b><small id="rowAb">App and dehumidifier details</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -118,6 +130,27 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
    <p id="wMsg" role="status" style="margin:14px 0 0;color:var(--tx)" hidden></p>
    <button id="wForce" class="wide" style="margin-top:12px" hidden>Send anyway</button>
    <button id="wFind" class="wide" style="margin-top:12px" hidden>Find my dehumidifier</button></div></section>
+ <section id="sub-plan" hidden><p id="plMsg" role="status" style="color:var(--dim)"></p><div id="plList"></div><button id="plAdd" class="main wide" style="margin-bottom:16px">+ Add schedule</button>
+  <div class="card" id="plLogBox"><h2>What happened</h2><ul class="logs" id="plLog"></ul></div><button id="plServer" class="wide">Schedule service</button></section>
+ <section id="sub-edit" hidden>
+  <div class="card"><label style="margin:0">Time<input id="edTime" type="time"></label><h3>Days</h3><div class="days" id="edDays" role="group" aria-label="Days"></div></div>
+  <div class="card"><div class="seg" id="edOn" role="group" aria-label="Action"></div>
+   <div id="edMore"><h3>Mode</h3><div class="seg" id="edMode" role="group" aria-label="Mode"></div>
+    <div id="edAimBox"><h3>Target humidity</h3><div class="step"><button id="edMinus" aria-label="Lower target">−</button><b id="edAim"></b><button id="edPlus" aria-label="Higher target">+</button></div></div>
+    <div id="edFanBox"><h3>Fan</h3><div class="seg" id="edFan" role="group" aria-label="Fan"></div></div></div></div>
+  <p class="err" id="edErr" role="alert" hidden></p>
+  <button id="edSave" class="main wide">Save schedule</button><button id="edDel" class="wide" style="margin-top:12px;color:var(--bad)">Delete schedule</button></section>
+ <section class="card" id="sub-server" hidden>
+  <p>Timers and schedules run on a small service on a computer that is always on, such as TrueNAS. They work when your phone is away or off.</p>
+  <button id="svGuide" class="wide" style="margin-bottom:20px">How to install it</button>
+  <label>Its address<input id="svAddr" autocapitalize="off" autocomplete="off" spellcheck="false" inputmode="url" placeholder="For example 192.168.1.10"></label>
+  <button id="svSave" class="main">Save and test</button><p id="svMsg" role="status" style="margin:14px 0 0;color:var(--tx)" hidden></p></section>
+ <section class="card" id="sub-notes" hidden>
+  <div id="ntOff" hidden><p class="err">Android is not allowing notifications from this app yet.</p><button id="ntAllow" class="main" style="margin-bottom:12px">Allow notifications</button></div>
+  <button class="wide tog" role="switch" data-note="tank"><span>Water tank<small>It is full or not in place</small></span><i></i></button>
+  <button class="wide tog" role="switch" data-note="care"><span>Filter and faults<small>Time to clean the filter, or a problem</small></span><i></i></button>
+  <button id="ntTest" class="wide" style="margin:8px 0 14px">Send a test notification</button>
+  <p style="margin:0">The app checks about every 15 minutes while the phone is on home Wi-Fi. Android can delay a check when the phone sleeps. If they stop coming, set the app's battery use to <b>Unrestricted</b> in Android's settings.</p></section>
  <section class="card" id="sub-theme" hidden>
   <div class="seg" role="group" aria-label="Theme"><button data-theme="auto">Phone</button><button data-theme="light">Light</button><button data-theme="dark">Dark</button></div>
   <p class="note">Phone follows your phone's own light or dark setting.</p></section>
@@ -140,7 +173,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
 const $=i=>document.getElementById(i),all=s=>document.querySelectorAll(s);
 /* Values of the Gree model 13805: target % = 15 + 5 x code, temperature = value - 40, mute on = 2. */
 const MODEL='13805',MODES={2:'Dehumidify',5:'Dry clothes',9:'Purify'},FANS={0:'Auto',1:'Low',3:'Medium',5:'High'},ON={Quiet:2};
-let seq=0,wait={},V={},online=false,misses=0,timer,visible=true,sending=0,held={},tab='home',sub='';
+let seq=0,wait={},V={},online=false,misses=0,timer,visible=true,sending=0,held={},tab='home',sub='',H=null,ed=null;
 window.onReply=(id,t)=>{const w=wait[id];delete wait[id];if(w)w(t)};
 const ask=(f,...a)=>new Promise(r=>{const id=++seq;wait[id]=r;Native[f](id,...a)});
 const unit=()=>JSON.parse(Native.unit());
@@ -188,14 +221,15 @@ function draw(){
   lit('lUV',V.Health>0);lit('lIon',V.Health>0);lit('lFan',on,FANS[V.WdSpd]||'');lit('lMode',on,{2:'Dehu',5:'Dry',9:'Purify'}[mode]||'');lit('lMute',V.Quiet>0);lit('lSwing',V.SwUpDn>0);lit('lTemp',1,V.TemSen>0?V.TemSen-40+'°C':'');
   const goal=fixed?mode===5?'50%':'Off':15+5*V.Dwet+'%';
   $('aim').textContent=!online?'':mode===9?'No target':'Target '+goal;
-  $('state').textContent=!has?'Not set up yet':!online?misses>1?'Not connected':'Connecting…':on?full?'Stopped, the tank is full':MODES[mode]||'On':'Off';
+  $('state').textContent=!has?'Not set up yet':!online?misses>1?'Not connected':'Connecting…':on?full?'Stopped, the tank is full':MODES[mode]||'On':'Standby';if(H&&H.timer&&online)$('state').textContent+=' · turns '+(H.timer.on?'on':'off')+' at '+clock(H.timer.at);
   $('err').hidden=!has||online||misses<2;$('err').textContent="Can't reach the dehumidifier. Check that you're on home Wi-Fi and that it is plugged in. If its address changed, find it again in Settings.";
   $('tank').hidden=!online||!full;$('fault').hidden=!online||full||!(V.AllErr>0);$('filter').hidden=!online||!(V.Dfltr>0);
+  const rest=online&&!on;$('panel').classList.toggle('standby',rest);$('kWifi').classList.toggle('set',online);$('kWifi').disabled=rest;$('kTimer').classList.toggle('set',!!(H&&H.timer));$('kTimer').disabled=!has;
   const p=$('pow');p.disabled=off;p.setAttribute('aria-label',on?'Turn off':'Turn on');p.classList.toggle('on',online&&on);$('setup').hidden=has;
-  all('[data-key]').forEach(b=>{const k=b.dataset.key;b.setAttribute('aria-checked',online&&V[k]>0);b.disabled=off||full&&k!=='ChildLock'||k==='Health'&&mode===9});
-  all('[data-sheet]').forEach(b=>b.disabled=lock);if(lock&&sheet)closeSheet();
+  all('[data-key]').forEach(b=>{const k=b.dataset.key;b.setAttribute('aria-checked',online&&V[k]>0);b.disabled=lock&&!(k==='ChildLock'&&online&&on)||rest||k==='Health'&&mode===9});
+  all('[data-sheet]').forEach(b=>b.disabled=lock||rest);if((lock||rest)&&sheet&&sheet!=='timer')closeSheet();
   if(!sheet)return;
-  $('shT').textContent={hum:'Target humidity',fan:'Fan speed',mode:'Mode'}[sheet];$('shHum').hidden=sheet!=='hum';$('shList').hidden=sheet==='hum';
+  $('shT').textContent={hum:'Target humidity',fan:'Fan speed',mode:'Mode',timer:'Timer'}[sheet];$('shTimer').hidden=sheet!=='timer';$('shHum').hidden=sheet!=='hum';$('shList').hidden=sheet==='hum'||sheet==='timer';if(sheet==='timer')drawTimer(on);
   $('target').textContent=goal;$('minus').disabled=fixed||V.Dwet<=3;$('plus').disabled=fixed||V.Dwet>=13;
   const n=sheet==='hum'&&fixed?mode===5?'Dry clothes always aims for 50%.':'Purify has no target.':sheet==='fan'&&mode===5?'Dry clothes always uses the high fan.':'';$('shN').textContent=n;$('shN').hidden=!n;
   if(sheet==='fan')list(FANS,{},V.WdSpd,mode===5,c=>send({WdSpd:c}));
@@ -213,6 +247,61 @@ $('setup').onclick=()=>open('conn');$('pow').onclick=()=>send({Pow:V.Pow===1?0:1
 $('minus').onclick=()=>target(-1);$('plus').onclick=()=>target(1);
 $('fReset').onclick=()=>send({Dfltr:0});
 all('[data-key]').forEach(b=>b.onclick=()=>{const k=b.dataset.key;send({[k]:V[k]>0?0:ON[k]||1})});
+
+/* ---- Timer and schedules: kept and run by the service on the home server. H is its last answer. ---- */
+const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WEEK=[1,2,3,4,5,6,0];
+const clock=t=>new Date(t*1000).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+async function api(m,path,o){
+  if(!Native.helperAddress())throw Error('Not set up');
+  const r=await ask('helper',m,path,o?JSON.stringify(o):''),i=r.indexOf('\n');let j=null;try{j=JSON.parse(r.slice(i+1))}catch(e){}
+  if(!r)throw Error("Can't reach the schedule service. Check that you're on home Wi-Fi and that it is running.");
+  if(+r.slice(0,i)!==200||!j||j.app!=='polperro30l')throw Error(j&&j.error?'The schedule service said: '+j.error+'.':'Something else answered at that address.');
+  H=j;return j}
+async function loadH(){
+  if(!Native.helperAddress()){H=null;return drawPlans()}
+  try{await api('GET','/api/state');const u=unit();if(u.mac&&(!H.unit||H.unit.ip!==u.ip||H.unit.mac!==u.mac))await api('PUT','/api/unit',{ip:u.ip,mac:u.mac});drawPlans()}catch(e){H=null;drawPlans(e.message)}
+  draw();rows()}
+async function change(m,path,o,done){try{await api(m,path,o);if(done)toast(done);return true}catch(e){toast(e.message);return false}finally{drawPlans();draw();rows()}}
+const actText=a=>!a.on?'Turn off':['Turn on',a.mode?MODES[a.mode]:'',a.target?a.target+'%':'',a.fan!=null?FANS[a.fan]+' fan':''].filter(Boolean).join(' · ');
+const dayText=d=>d.length===7?'Every day':d.length===5&&!d.includes(0)&&!d.includes(6)?'Monday to Friday':d.length===2&&d.includes(0)&&d.includes(6)?'Weekend':WEEK.filter(x=>d.includes(x)).map(x=>DAYS[x]).join(', ');
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function drawTimer(on){
+  const set=Native.helperAddress(),t=H&&H.timer;
+  $('tmMsg').textContent=!set?'The timer needs the schedule service on your home server.':!H?"Can't reach the schedule service right now.":t?'It turns '+(t.on?'on':'off')+' at '+clock(t.at)+'.':'Turn '+(on?'off':'on')+' after:';
+  $('tmGo').hidden=!H||!!t;$('tmGo').replaceChildren(...[1,2,4,8].map(h=>{const b=el('button',h+' h');b.onclick=()=>{closeSheet();change('PUT','/api/timer',{minutes:h*60,on:!on},'It turns '+(on?'off':'on')+' in '+h+(h>1?' hours':' hour'))};return b}));
+  $('tmStop').hidden=!t;$('tmPlans').textContent=set?'Schedules':'Set it up'}
+function drawPlans(err){
+  const set=!!Native.helperAddress();
+  $('plMsg').textContent=err||(!set?'Turn the dehumidifier on and off on days and times you choose. This needs a small service on your home server.':!H?'Loading…':!H.plans.length?'No schedules yet.':'The times are on the clock of the service: it is '+H.now+' there.');
+  $('plAdd').hidden=!H;$('plServer').className=set?'wide':'main wide';$('plServer').textContent=set?'Schedule service':'Set up the schedule service';
+  $('plList').replaceChildren(...(H?[...H.plans].sort((a,b)=>a.time<b.time?-1:1):[]).map(p=>{
+    const c=el('div','','card plan'+(p.enabled?'':' off')),o=el('button','','open'),t=el('button','','tog');o.append(el('b',p.time),el('small',dayText(p.days)),el('small',actText(p)));o.onclick=()=>edit(p);
+    t.setAttribute('role','switch');t.setAttribute('aria-label','Schedule '+p.time);t.setAttribute('aria-checked',p.enabled);t.append(el('i'));t.onclick=()=>change('PUT','/api/plan',{...p,enabled:!p.enabled});c.append(o,t);return c}));
+  $('plLogBox').hidden=!H||!H.log.length;$('plLog').replaceChildren(...(H?H.log.slice(0,8):[]).map(l=>el('li',new Date(l.at*1000).toLocaleDateString([],{weekday:'short'})+' '+clock(l.at)+'  '+l.text,l.ok?'':'bad')))}
+function edit(p){ed=p?{...p,days:[...p.days]}:{time:'22:00',days:[0,1,2,3,4,5,6],on:true,enabled:true,mode:2,target:50,fan:1};$('edTime').value=ed.time;$('edDel').hidden=!p;$('edErr').hidden=true;open('edit');drawEdit()}
+function drawEdit(){
+  $('edDays').replaceChildren(...WEEK.map(d=>{const b=el('button',DAYS[d]);b.setAttribute('aria-pressed',ed.days.includes(d));b.onclick=()=>{ed.days=ed.days.includes(d)?ed.days.filter(x=>x!==d):[...ed.days,d];drawEdit()};return b}));
+  const seg=(i,l,now,pick)=>$(i).replaceChildren(...l.map(([v,t])=>{const b=el('button',t);b.setAttribute('aria-pressed',v===now);b.onclick=()=>{pick(v);drawEdit()};return b}));
+  seg('edOn',[[true,'Turn on'],[false,'Turn off']],ed.on,v=>ed.on=v);$('edMore').hidden=!ed.on;
+  seg('edMode',[[2,'Dehumidify'],[5,'Dry clothes'],[9,'Purify']],ed.mode,v=>ed.mode=v);
+  seg('edFan',[[0,'Auto'],[1,'Low'],[3,'Medium'],[5,'High']],ed.fan,v=>ed.fan=v);
+  if(ed.on){ed.mode=ed.mode||2;ed.target=ed.target||50;if(ed.fan==null)ed.fan=1}
+  $('edAimBox').hidden=ed.mode!==2;$('edFanBox').hidden=ed.mode===5;$('edAim').textContent=ed.target+'%';$('edMinus').disabled=ed.target<=30;$('edPlus').disabled=ed.target>=80}
+$('edMinus').onclick=()=>{ed.target-=5;drawEdit()};$('edPlus').onclick=()=>{ed.target+=5;drawEdit()};
+$('edSave').onclick=async()=>{const bad=t=>{$('edErr').textContent=t;$('edErr').hidden=false},t=$('edTime').value;
+  if(!t)return bad('Choose a time.');if(!ed.days.length)return bad('Choose at least one day.');
+  const o={time:t.slice(0,5),days:ed.days,on:ed.on,enabled:ed.enabled};if(ed.id!=null)o.id=ed.id;
+  if(ed.on){o.mode=ed.mode;if(ed.mode===2)o.target=ed.target;if(ed.mode!==5)o.fan=ed.fan}
+  $('edSave').disabled=true;const ok=await change('PUT','/api/plan',o,'Schedule saved');$('edSave').disabled=false;if(ok)open('plan')};
+$('edDel').onclick=async()=>{if(await change('DELETE','/api/plan/'+ed.id,null,'Schedule deleted'))open('plan')};
+$('plAdd').onclick=()=>edit(null);$('plServer').onclick=()=>open('server');$('svGuide').onclick=()=>Native.openGuide();
+$('svSave').onclick=async()=>{const say=t=>{$('svMsg').textContent=t;$('svMsg').hidden=false};$('svAddr').blur();
+  if(!Native.setHelper($('svAddr').value))return say('Type an address such as 192.168.1.10.');if(!Native.helperAddress()){H=null;drawPlans();rows();return say('Removed.')}
+  say('Testing…');await loadH();say(H?'Connected. Its clock says '+H.now+' '+H.zone+'.':$('plMsg').textContent)};
+$('kTimer').onclick=()=>{openSheet('timer');loadH()};$('kWifi').onclick=()=>open('conn');
+$('tmStop').onclick=()=>{closeSheet();change('DELETE','/api/timer',null,'Timer cancelled')};$('tmPlans').onclick=()=>open(Native.helperAddress()?'plan':'server');
+/* ---- Notifications ---- */
+all('[data-note]').forEach(b=>b.onclick=()=>{const k=b.dataset.note;Native.setNote(k,!JSON.parse(Native.notes())[k]);rows()});$('ntAllow').onclick=()=>Native.allowNotes();$('ntTest').onclick=()=>Native.testNote();
 
 /* ---- Putting it on the home Wi-Fi, through its own hotspot ---- */
 async function join(force){
@@ -238,19 +327,21 @@ async function find(a){
   fail(l.length?`Found another Gree device (model number ${l.map(u=>u.mid||'unknown').join(', ')}). This app only controls model ${MODEL}.`:
     a?'Nothing answered at that address.':'Nothing found. Check that your phone is on home Wi-Fi, or type the address below.');
 }
-function use(u){dropTarget();Native.setUnit(u.ip,u.mac,u.mid,u.ver);V={};online=false;misses=0;sending++;toast('Connected to '+u.ip);show('home');poll()}
+function use(u){dropTarget();Native.setUnit(u.ip,u.mac,u.mid,u.ver);V={};online=false;misses=0;sending++;toast('Connected to '+u.ip);show('home');poll();loadH();const n=JSON.parse(Native.notes());if(!n.allowed&&!n.asked&&(n.tank||n.care))Native.allowNotes()}
 $('find').onclick=()=>find('');
 $('addrGo').onclick=()=>{const a=$('addr').value.trim();$('addr').blur();
   if(!/^(\d{1,3}\.){3}\d{1,3}$/.test(a)||a.split('.').some(n=>n>255)){$('fErr').textContent='Type an address such as 192.168.1.50.';$('fErr').hidden=false;return}find(a)};
-for(const i of['addr','wName','wPass']){$(i).onfocus=()=>document.body.classList.add('typing');$(i).onblur=()=>document.body.classList.remove('typing')}
+for(const i of['addr','wName','wPass','svAddr']){$(i).onfocus=()=>document.body.classList.add('typing');$(i).onblur=()=>document.body.classList.remove('typing')}
 
 /* ---- Pages ---- */
-const TITLE={conn:'Dehumidifier',wifi:'Connect to Wi-Fi',theme:'Theme',update:'App update',about:'About'};
+const TITLE={plan:'Schedules',edit:'Schedule',server:'Schedule service',notes:'Notifications',conn:'Dehumidifier',wifi:'Connect to Wi-Fi',theme:'Theme',update:'App update',about:'About'};
 function show(t){closeSheet();if(t!=='set')$('wPass').value='';tab=t;sub='';for(const m of['home','set'])$(m).hidden=m!==t;all('[data-tab]').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));page();draw();scrollTo(0,0)}
-function open(s){show('set');sub=s;page()}
+function open(s){show('set');sub=s;page();if(s==='plan')loadH();if(s==='server'){$('svAddr').value=Native.helperAddress().replace('http://','').replace(/:8097$/,'');$('svMsg').hidden=true}}
 function page(){$('setList').hidden=!!sub;$('setBack').hidden=!sub;$('setTitle').textContent=TITLE[sub]||'Settings';for(const k in TITLE)$('sub-'+k).hidden=k!==sub;rows();scrollTo(0,0)}
 function rows(){const u=unit();$('rowIp').textContent=$('abIp').textContent=u.ip||'Not set up';$('abMid').textContent=u.mid||'–';$('abVer').textContent=u.ver||'–';$('ver').textContent=Native.version();
   $('rowUp').textContent=$('upState').textContent=Native.updateState();$('auto').setAttribute('aria-checked',Native.autoUpdate());
+  const n=JSON.parse(Native.notes());all('[data-note]').forEach(b=>b.setAttribute('aria-checked',n[b.dataset.note]));$('ntOff').hidden=n.allowed;$('ntTest').disabled=!n.allowed;$('rowNotes').textContent=!n.allowed?'Blocked by Android':n.tank&&n.care?'Tank, filter and faults':n.tank?'Water tank':n.care?'Filter and faults':'Off';
+  const c=H?H.plans.filter(p=>p.enabled).length:0;$('rowPlan').textContent=!Native.helperAddress()?'Not set up':H?c?c+(c>1?' schedules on':' schedule on'):'None on':'Turn on and off at set times';
   $('rowTheme').textContent={auto:'Same as phone',light:'Light',dark:'Dark'}[Native.theme()];if(sub==='conn'&&!$('addr').value)$('addr').value=u.ip||''}
 function applyTheme(){const t=Native.theme();document.documentElement.classList.toggle('light',t==='light'||t!=='dark'&&!Native.night());all('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===t));rows()}
 function drawLog(){const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
@@ -258,8 +349,9 @@ function drawLog(){const el=(t,x)=>{const e=document.createElement(t);if(x)e.tex
   $('logBox').hidden=!v.length;$('clog').replaceChildren(...v.flatMap(x=>{const u=el('ul');u.append(...x.l.map(i=>el('li',i)));return[el('h3','Version '+x.h),u]}))}
 all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-sub]').forEach(b=>b.onclick=()=>open(b.dataset.sub));
 all('[data-theme]').forEach(b=>b.onclick=()=>{Native.setTheme(b.dataset.theme);applyTheme()});
-const up=()=>sub==='wifi'?open('conn'):show(sub?'set':'home');$('setBack').onclick=up;$('chk').onclick=()=>Native.checkUpdate();$('upd').onclick=()=>Native.openReleases();$('auto').onclick=()=>{Native.setAutoUpdate(!Native.autoUpdate());rows()};
+const up=()=>sub==='wifi'?open('conn'):sub==='edit'||sub==='server'?open('plan'):show(sub?'set':'home');$('setBack').onclick=up;$('chk').onclick=()=>Native.checkUpdate();$('upd').onclick=()=>Native.openReleases();$('auto').onclick=()=>{Native.setAutoUpdate(!Native.autoUpdate());rows()};
 window.goBack=()=>{if(sheet){closeSheet();return true}if(tab==='home')return false;up();return true};
-window.appVisible=v=>{visible=v;clearTimeout(timer);rows();if(v){misses=0;poll()}};
-applyTheme();drawLog();show('home');poll();
+window.appVisible=v=>{visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH()}};
+applyTheme();drawLog();show('home');poll();loadH();
+{const n=JSON.parse(Native.notes());if(unit().mac&&!n.allowed&&!n.asked)Native.allowNotes()}
 </script></body></html>

@@ -22,7 +22,6 @@ import java.util.concurrent.Executors;
 
 /** Shows the bundled screen (assets/index.html) and talks to the dehumidifier for it. */
 public class MainActivity extends Activity {
-    private static final String[] READ = {"Pow", "Dmod", "Dwet", "DwatSen", "WdSpd", "DwatFul", "Dfltr", "AllErr", "TemSen", "Lig", "SwUpDn", "Health", "Quiet", "ChildLock", "PM2P5"};
     /** The only settings this app may change. */
     private static final Set<String> WRITE = new HashSet<>(Arrays.asList("Pow", "Dmod", "Dwet", "WdSpd", "Dfltr", "Lig", "SwUpDn", "Health", "Quiet", "ChildLock"));
 
@@ -46,7 +45,7 @@ public class MainActivity extends Activity {
         web.loadUrl("file:///android_asset/index.html");
         Updater.whatsNew(this);
     }
-    @Override protected void onResume() { super.onResume(); web.onResume(); js("window.appVisible&&appVisible(true)"); Updater.check(this, true); }
+    @Override protected void onResume() { super.onResume(); web.onResume(); js("window.appVisible&&appVisible(true)"); Watch.plan(this); PowerWidget.draw(this, false); Updater.check(this, true); }
     @Override protected void onPause() { js("window.appVisible&&appVisible(false)"); web.onPause(); super.onPause(); }
     @Override protected void onDestroy() { pool.shutdownNow(); web.destroy(); web = null; super.onDestroy(); }
     @Override public void onBackPressed() {
@@ -83,8 +82,49 @@ public class MainActivity extends Activity {
         } catch (java.util.concurrent.RejectedExecutionException e) { App.log("closing"); }
     }
 
+    private void askNotifications() {
+        SharedPreferences p = App.prefs(this);
+        if (android.os.Build.VERSION.SDK_INT >= 33 && (!p.getBoolean("note_asked", false) || shouldShowRequestPermissionRationale("android.permission.POST_NOTIFICATIONS"))) {
+            p.edit().putBoolean("note_asked", true).apply();
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7);
+            return;
+        }
+        try { startActivity(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName())); }
+        catch (Exception e) { App.log("! No notification settings: " + e); }
+    }
+    @Override public void onRequestPermissionsResult(int code, String[] p, int[] r) { super.onRequestPermissionsResult(code, p, r); js("window.rows&&rows()"); }
+
     private final class Bridge {
-        @JavascriptInterface public void status(int id) { work(id, () -> gree.status(READ).toString()); }
+        @JavascriptInterface public String notes() {
+            Activity a = MainActivity.this;
+            return "{\"tank\":" + Unit.wants(a, "tank") + ",\"care\":" + Unit.wants(a, "care") + ",\"allowed\":" + Unit.allowed(a) + ",\"asked\":" + (android.os.Build.VERSION.SDK_INT < 33 || App.prefs(a).getBoolean("note_asked", false)) + "}";
+        }
+        @JavascriptInterface public void setNote(String k, boolean on) {
+            if (!k.equals("tank") && !k.equals("care")) return;
+            App.prefs(MainActivity.this).edit().putBoolean("note_" + k, on).apply();
+            Watch.plan(MainActivity.this);
+        }
+        @JavascriptInterface public void allowNotes() { runOnUiThread(() -> askNotifications()); }
+        @JavascriptInterface public void testNote() { Unit.show(MainActivity.this, Unit.TEST, "Test from Polperro 30L", "Notifications are working."); }
+
+        /** The schedule service has its own thread, so a slow answer does not hold up the buttons. */
+        @JavascriptInterface public void helper(int id, String method, String path, String body) {
+            String base = prefs.getString("helper", "");
+            new Thread(() -> {
+                String r = "";
+                try { if (!base.isEmpty()) r = Helper.call(base, method, path, body); } catch (Exception e) { App.log("! Helper: " + e); }
+                String out = r;
+                runOnUiThread(() -> js("onReply(" + id + "," + JSONObject.quote(out) + ")"));
+            }).start();
+        }
+        @JavascriptInterface public String helperAddress() { return prefs.getString("helper", ""); }
+        @JavascriptInterface public boolean setHelper(String s) {
+            String a = s.trim().isEmpty() ? "" : Helper.address(s);
+            if (a == null) return false;
+            prefs.edit().putString("helper", a).apply();
+            return true;
+        }
+        @JavascriptInterface public void status(int id) { work(id, () -> Unit.read(MainActivity.this, gree, true).toString()); }
         @JavascriptInterface public void command(int id, String json) {
             work(id, () -> {
                 JSONObject o = new JSONObject(json);
@@ -119,8 +159,9 @@ public class MainActivity extends Activity {
             catch (Exception e) { return "{}"; }
         }
         @JavascriptInterface public void setUnit(String ip, String mac, String mid, String ver) {
-            prefs.edit().putString("ip", ip).putString("mac", mac).putString("mid", mid).putString("ver", ver).apply();
+            prefs.edit().putString("ip", ip).putString("mac", mac).putString("mid", mid).putString("ver", ver).remove("last").remove("at").apply();
             pool.execute(() -> gree.use(ip, mac));
+            runOnUiThread(() -> { Watch.plan(MainActivity.this); PowerWidget.draw(MainActivity.this, false); });
         }
 
         /** The same text as CHANGELOG.md on GitHub. */
@@ -146,6 +187,10 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void setAutoUpdate(boolean on) { App.prefs(MainActivity.this).edit().putBoolean("autoupdate", on).apply(); }
         @JavascriptInterface public void openReleases() {
             try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AfroUSApl/Polperro30L/releases"))); }
+            catch (Exception e) { App.log("! No browser"); }
+        }
+        @JavascriptInterface public void openGuide() {
+            try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/AfroUSApl/Polperro30L/tree/main/server#readme"))); }
             catch (Exception e) { App.log("! No browser"); }
         }
     }

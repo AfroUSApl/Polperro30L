@@ -1,0 +1,23 @@
+# TrueNAS: Apps > Discover Apps > (three dots) > Install via YAML. Name it polperro30l
+services:
+  polperro30l:
+    image: python:3.13-slim
+    container_name: polperro30l
+    command: python3 -u /app/server.py
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      TZ: Europe/London
+      PYTHONDONTWRITEBYTECODE: "1"
+    ports:
+      - "8097:8097"
+    volumes:
+      - /mnt/apps_pool/polperro30l/server.py:/app/server.py:ro
+      - /mnt/apps_pool/polperro30l/data:/data
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8097/health', timeout=4)"]
+      interval: 60s
+      timeout: 5s
+      retries: 3

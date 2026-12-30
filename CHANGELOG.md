@@ -1,5 +1,14 @@
 # Changes
 
+## 0.3 (code 3)
+
+- Notifications when the water tank is full, the filter needs cleaning or there is a fault
+- Home screen widget with the humidity and a power button
+- Timer button: turn off or on after 1, 2, 4 or 8 hours
+- Schedules by day and time, run by a small service on your home server, so they work when the phone is away
+- Standby: when the dehumidifier is off, only the power button stays lit, like on its front panel
+- The WiFi and Timer buttons are where they are on the front panel
+
 ## 0.2 (code 2)
 
 - New Home screen, laid out like the dehumidifier's own front panel
