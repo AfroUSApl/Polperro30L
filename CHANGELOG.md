@@ -1,5 +1,10 @@
 # Changes
 
+## 0.5 (code 5)
+
+- Updates: if Android gets stuck for 25 seconds, the app tries once more by itself
+- No more false "Not updated" message about an earlier try, after the update has worked
+
 ## 0.4 (code 4)
 
 - Settings > Log and report: see the app's log, share it, or send a report to the developer. Nothing is sent until you press Send, and you can read it first
