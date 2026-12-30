@@ -129,6 +129,39 @@ final class Gree {
         }
     }
 
+    /* ---- First setup: the module's own hotspot ---- */
+    interface Prepare { void on(DatagramSocket s) throws IOException; }
+    private static String quote(String s) { return "\"" + s.replace("\\", "\\\\").replace("\"", "\\\"") + "\""; }    // some modules do not understand "\\/", so no JSONObject here
+    /**
+     * Gives the module the home Wi-Fi name and password. Unless force is set, only after a Gree module has answered at that address,
+     * so the password does not go to anything else. Returns "sent" when the module confirmed, "maybe" when it was silent, "none" when no module answered.
+     */
+    static String join(String host, String ssid, String password, boolean force, Prepare prepare) throws IOException {
+        InetAddress to = InetAddress.getByName(host);
+        try (DatagramSocket s = new DatagramSocket()) {
+            prepare.on(s);
+            if (!force) {
+                byte[] ask = bytes("{\"t\":\"scan\"}");
+                boolean gree = false;
+                for (int i = 0; i < 3 && !gree; i++) {
+                    s.send(new DatagramPacket(ask, ask.length, to, PORT));
+                    long end = System.nanoTime() + 1_500_000_000L;
+                    for (Datagram d; !gree && (d = receive(s, end)) != null; ) gree = d.from.equals(to.getHostAddress()) && (open(d.json, 1, START[1]) != null || open(d.json, 2, START[2]) != null);
+                }
+                if (!gree) return "none";
+            }
+            byte[] b = bytes("{\"psw\":" + quote(password) + ",\"ssid\":" + quote(ssid) + ",\"t\":\"wlan\"}");
+            for (int i = 0; i < 3; i++) {
+                try {
+                    s.send(new DatagramPacket(b, b.length, to, PORT));
+                    long end = System.nanoTime() + 1_500_000_000L;
+                    for (Datagram d; (d = receive(s, end)) != null; ) if (d.json.optString("t").equals("ret") && d.json.optInt("r") == 200) return "sent";
+                } catch (IOException e) { if (i == 0) throw e; break; }      // the hotspot can vanish as soon as the module has the details
+            }
+            return "maybe";
+        }
+    }
+
     /* ---- Talking to one unit ---- */
     synchronized void use(String host, String mac) {
         if (host.equals(this.host) && plain(mac).equals(this.mac)) return;

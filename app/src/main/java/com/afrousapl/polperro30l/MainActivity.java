@@ -22,7 +22,7 @@ import java.util.concurrent.Executors;
 
 /** Shows the bundled screen (assets/index.html) and talks to the dehumidifier for it. */
 public class MainActivity extends Activity {
-    private static final String[] READ = {"Pow", "Dmod", "Dwet", "DwatSen", "WdSpd", "DwatFul", "Dfltr", "AllErr", "TemSen", "Lig", "SwUpDn", "Health", "Quiet", "ChildLock"};
+    private static final String[] READ = {"Pow", "Dmod", "Dwet", "DwatSen", "WdSpd", "DwatFul", "Dfltr", "AllErr", "TemSen", "Lig", "SwUpDn", "Health", "Quiet", "ChildLock", "PM2P5"};
     /** The only settings this app may change. */
     private static final Set<String> WRITE = new HashSet<>(Arrays.asList("Pow", "Dmod", "Dwet", "WdSpd", "Dfltr", "Lig", "SwUpDn", "Health", "Quiet", "ChildLock"));
 
@@ -94,6 +94,25 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public void find(int id, String address) { work(id, () -> Gree.find(address.trim(), 2500).toString()); }
+
+        /** Sends the home Wi-Fi details to the dehumidifier's own hotspot. They are not saved or logged. */
+        @JavascriptInterface public void join(int id, String ssid, String password, boolean force) {
+            work(id, () -> {
+                android.net.ConnectivityManager cm = getSystemService(android.net.ConnectivityManager.class);
+                for (android.net.Network n : cm.getAllNetworks()) {          // the hotspot has no internet, so Android may prefer mobile data
+                    android.net.NetworkCapabilities c = cm.getNetworkCapabilities(n);
+                    if (c == null || !c.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI) || c.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN)) continue;
+                    String host = "192.168.1.1";
+                    android.net.LinkProperties l = cm.getLinkProperties(n);
+                    if (l != null) for (android.net.RouteInfo r : l.getRoutes()) if (r.isDefaultRoute() && r.getGateway() instanceof java.net.Inet4Address && !r.getGateway().isAnyLocalAddress()) host = r.getGateway().getHostAddress();
+                    return Gree.join(host, ssid, password, force, n::bindSocket);
+                }
+                return "nowifi";
+            });
+        }
+        @JavascriptInterface public void wifiSettings() {
+            try { startActivity(new Intent(android.provider.Settings.ACTION_WIFI_SETTINGS)); } catch (Exception e) { App.log("! No Wi-Fi settings"); }
+        }
 
         @JavascriptInterface public String unit() {
             try { return new JSONObject().put("ip", prefs.getString("ip", "")).put("mac", prefs.getString("mac", "")).put("mid", prefs.getString("mid", "")).put("ver", prefs.getString("ver", "")).toString(); }

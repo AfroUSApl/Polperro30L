@@ -4,9 +4,16 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 
 **[Download the newest version](../../releases/latest)** · [What's new](CHANGELOG.md)
 
+| Home | Mode |
+|---|---|
+| ![Home screen, laid out like the front panel](docs/home.png) | ![Choosing a mode](docs/mode.png) |
+
+*Screenshots show sample data.*
+
 ## What it does
 
-- Shows the humidity and temperature in the room
+- A Home screen laid out like the dehumidifier's own front panel
+- Shows the humidity, temperature and air quality in the room
 - Power, target humidity (30 to 80%), modes (Dehumidify, Dry clothes, Purify) and fan speed
 - Display light, swing, UV and ion, mute and child lock
 - Warns about a full or missing water tank, a filter that needs cleaning, and faults
@@ -14,7 +21,7 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 
 ## What you need
 
-- A Polperro L30 already connected to your Wi-Fi with the EWPE Smart app. This app does not do the Wi-Fi setup
+- A Polperro L30. If it is not on your Wi-Fi yet, **Settings → Dehumidifier → Connect it to my Wi-Fi** does that through the dehumidifier's own hotspot. This part is new and not yet tested on a real unit
 - A phone with Android 8 or newer on the same home network
 
 It supports the Gree module that reports model **13805**. Other dehumidifiers that use EWPE Smart may have other modes, so the app does not control them.
@@ -28,10 +35,10 @@ It supports the Gree module that reports model **13805**. Other dehumidifiers th
 
 ## Privacy
 
-The app talks to two places only: your dehumidifier, and GitHub to look for new versions. It sends no usage data.
+The app talks to two places only: your dehumidifier, and GitHub to look for new versions. It sends no usage data. Your Wi-Fi password goes only to the dehumidifier during setup, and is not saved.
 
 ## Credits
 
-The protocol was worked out by [gree-remote](https://github.com/tomikaa87/gree-remote). The dehumidifier's codes come from [ha-ewpe-local](https://github.com/mysteriousdev777/ha-ewpe-local) (MIT licence).
+The protocol was worked out by [gree-remote](https://github.com/tomikaa87/gree-remote). The dehumidifier's codes come from [ha-ewpe-local](https://github.com/mysteriousdev777/ha-ewpe-local) (MIT licence). The hotspot setup follows [gree-ac-local-control](https://github.com/LowCaffeine/gree-ac-local-control) (MIT licence).
 
 Not affiliated with Polperro, Gree or EWPE.
