@@ -99,7 +99,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   </div>
   <p id="state" role="status">Connecting…</p>
   <div class="keys">
-   <button class="key" role="switch" data-key="Health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-3l4 5h-3l3 4H6l3-4H6l4-5H7zM12 18v3"/></svg>Health</button>
+   <button class="key" role="switch" data-key="Health" id="kHealth"><b class="face" id="hlFace" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-3l4 5h-3l3 4H6l3-4H6l4-5H7zM12 18v3"/></svg>Health</button>
    <button class="key" id="kWifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a12 12 0 0 1 16 0M7 13.500a7.500 7.500 0 0 1 10 0M10 17a3.200 3.200 0 0 1 4 0"/></svg>WiFi</button>
    <button class="key" data-sheet="fan" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.800"/><path d="M12 10c-3-2-3-6 0-7 3 1 2 5 0 7zM13.700 13c3.300-1.600 6.600.600 6 3.700-2.500 1.900-5-1-6-3.700zM10.300 13c-.300 3.700-3.900 5.300-6.200 3.200.300-3.100 4-3.900 6.200-3.200z"/></svg>Fan</button>
    <button class="key" id="kTimer"><b class="face" id="kTime" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Timer</button>
@@ -204,6 +204,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
    <details><summary><span>I don't get a notification when the tank is full</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><ul><li>Check <b>Settings &gt; Notifications</b> and send a test.</li><li>The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.</li><li>Set the app's battery use to <b>Unrestricted</b> in Android's settings.</li><li><b>Mute</b> also silences the dehumidifier's own alarm.</li></ul></details>
    <details><summary><span>How do I add a widget?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Hold a finger on an empty place on your Home screen, tap <b>Widgets</b> and find <b>Polperro 30L</b>. There are seven, from 1x1 to 4x2, and you can resize them.</p><p>The values are refreshed about every 15 minutes. They turn grey when they are older than 45 minutes. Tap the power button then to get a new reading.</p><p>The mode and target buttons work while the dehumidifier is on and the tank is in place.</p></details>
    <details><summary><span>How do I set the humidity?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Tap <b>Humidity</b> once to see the target, and again to add 5%. After 80% comes 30%, like on the panel. It is sent when you stop tapping.</p></details>
+   <details><summary><span>Can I choose only UV or only Ion?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Only on the dehumidifier's own panel. Over Wi-Fi it accepts both on or both off. When you choose one on the panel, it reports just "on", so the app then lights both.</p></details>
    <details><summary><span>Target and fan can't be changed</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p><b>Dry clothes</b> always aims for 50% with the high fan. <b>Purify</b> has no target. Choose <b>Dehumidify</b> to set them yourself.</p></details>
    <details><summary><span>How does the timer work?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Tap <b>Timer</b> once to see the hours, and again to add one: 01 to 24, and then 00, which means off. It is set 3 seconds after your last tap. Then the button counts down.</p><p>It turns the dehumidifier off when it is on, and on when it is off.</p><p>Your <b>phone</b> sends the command, because the dehumidifier doesn't run timers sent over Wi-Fi. The phone must be on and on your home Wi-Fi at that time. If it isn't, the app keeps trying for an hour and tells you. The app can be closed, but not with <b>Force stop</b>.</p><p>Android may show an alarm clock icon while a timer is set. The dehumidifier's own panel <b>keeps showing 00</b>. Its timer is a separate one, and the app can't see it.</p></details>
    <details><summary><span>Do I need a home server?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>No. It is only for <b>schedules</b> on set days and times, so they work when your phone is away.</p></details></div>
@@ -266,7 +267,13 @@ function tapHum(){
   if(!aim){aim=true;from=V.Dwet}else{V.Dwet=held.Dwet=V.Dwet>=3&&V.Dwet<13?V.Dwet+1:3;clearTimeout(tt);tt=setTimeout(sendAim,1500)}
   clearTimeout(ta);ta=setTimeout(()=>{aim=false;draw()},5000);draw()}
 function sendAim(){clearTimeout(tt);const c=held.Dwet;if(c==null)return;delete held.Dwet;if(c!==from){from=c;send({Dwet:c})}}
-function dropTarget(){clearTimeout(tt);clearTimeout(ta);aim=false;delete held.Dwet}
+/* Health: the button says ON or OFF while tapping, and sends the last choice once. Over Wi-Fi it is UV and Ion together: the unit has no value for one of them. */
+let hl=false,hlFrom,hs,ht;
+function tapHealth(){
+  if(held.Health==null)hlFrom=V.Health;
+  V.Health=held.Health=V.Health>0?0:1;hl=true;clearTimeout(hs);clearTimeout(ht);hs=setTimeout(sendHealth,1500);ht=setTimeout(()=>{hl=false;draw()},3000);draw()}
+function sendHealth(){clearTimeout(hs);const c=held.Health;if(c==null)return;delete held.Health;if(c!==(hlFrom>0?1:0))send({Health:c})}
+function dropTarget(){clearTimeout(hs);clearTimeout(ht);hl=false;if(held.Health!=null){V.Health=hlFrom;delete held.Health}clearTimeout(tt);clearTimeout(ta);aim=false;delete held.Dwet}
 
 /* The number, drawn like the one on the panel. */
 const SEG=['1110111','0010010','1011101','1011011','0111010','1101011','1101111','1010010','1111111','1111011'];
@@ -294,6 +301,7 @@ function draw(){
   const p=$('pow');p.disabled=off;p.setAttribute('aria-label',on?'Turn off':'Turn on');p.classList.toggle('on',online&&on);$('setup').hidden=has;$('count').hidden=!online||Native.stats()!=='ask';
   all('[data-key]').forEach(b=>{const k=b.dataset.key;b.setAttribute('aria-checked',online&&V[k]>0);b.disabled=lock&&!(k==='ChildLock'&&online&&on)||rest||k==='Health'&&mode===9});
   all('[data-sheet]').forEach(b=>b.disabled=lock||rest);if((lock||rest)&&sheet)closeSheet();
+  const hf=hl&&!lock&&!rest&&mode!==9;$('hlFace').textContent=hf?V.Health>0?'ON':'OFF':'';$('hlFace').hidden=!hf;$('kHealth').querySelector('svg').style.display=hf?'none':'';$('kHealth').classList.toggle('setting',hf);$('kHealth').setAttribute('aria-label','Health, UV and Ion');
   const kh=$('kHum'),show=aim&&!lock&&!rest&&!fixed;kh.disabled=lock||rest;kh.classList.toggle('setting',show);$('kAim').textContent=show?goal:'';$('kAim').hidden=!show;kh.querySelector('svg').style.display=show?'none':'';kh.setAttribute('aria-label',show?'Target '+goal:'Humidity');
   if(!sheet)return;
   $('shT').textContent={fan:'Fan speed',mode:'Mode'}[sheet];
@@ -311,9 +319,9 @@ function openSheet(k){sheet=k;$('sheet').hidden=$('shade').hidden=false;draw();$
 function closeSheet(){sheet='';$('sheet').hidden=$('shade').hidden=true}
 all('[data-sheet]').forEach(b=>b.onclick=()=>openSheet(b.dataset.sheet));$('shX').onclick=$('shade').onclick=closeSheet;
 $('setup').onclick=()=>open('conn');$('pow').onclick=()=>send({Pow:V.Pow===1?0:1});
-$('kHum').onclick=tapHum;
+$('kHum').onclick=tapHum;$('kHealth').onclick=tapHealth;
 $('fReset').onclick=()=>send({Dfltr:0});
-all('[data-key]').forEach(b=>b.onclick=()=>{const k=b.dataset.key;send({[k]:V[k]>0?0:ON[k]||1})});
+all('[data-key]:not(#kHealth)').forEach(b=>b.onclick=()=>{const k=b.dataset.key;send({[k]:V[k]>0?0:ON[k]||1})});
 
 /* ---- Timer and schedules: kept and run by the service on the home server. H is its last answer. ---- */
 const DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WEEK=[1,2,3,4,5,6,0];
@@ -482,7 +490,7 @@ all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-sub]'
 all('[data-theme]').forEach(b=>b.onclick=()=>{Native.setTheme(b.dataset.theme);applyTheme()});
 const up=()=>sub==='wifi'?open('conn'):sub==='edit'||sub==='server'?open('plan'):show(sub?'set':'home');$('setBack').onclick=up;$('chk').onclick=()=>Native.checkUpdate();$('upd').onclick=()=>Native.openReleases();$('auto').onclick=()=>{Native.setAutoUpdate(!Native.autoUpdate());rows()};
 window.goBack=()=>{if(sheet){closeSheet();return true}if(tab==='home')return false;up();return true};
-window.appVisible=v=>{if(!v){keepTimer();sendAim()}visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH();if(sub==='about')drawApps()}};
+window.appVisible=v=>{if(!v){keepTimer();sendAim();sendHealth()}visible=v;clearTimeout(timer);rows();if(v){misses=0;poll();loadH();if(sub==='about')drawApps()}};
 applyTheme();drawLog();show('home');poll();loadH();
 {const n=JSON.parse(Native.notes());if(unit().mac&&!n.allowed&&!n.asked)Native.allowNotes()}
 </script></body></html>

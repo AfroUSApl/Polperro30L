@@ -135,6 +135,12 @@ Tap **Humidity** once to see the target, and again to add 5%. After 80% comes 30
 
 </details>
 
+<details><summary>Can I choose only UV or only Ion?</summary>
+
+Only on the dehumidifier's own panel. Over Wi-Fi it accepts both on or both off. When you choose one on the panel, it reports just "on", so the app then lights both.
+
+</details>
+
 <details><summary>Target and fan can't be changed</summary>
 
 **Dry clothes** always aims for 50% with the high fan. **Purify** has no target. Choose **Dehumidify** to set them yourself.

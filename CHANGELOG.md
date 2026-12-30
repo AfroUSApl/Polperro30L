@@ -1,5 +1,10 @@
 # Changes
 
+## 0.17 (code 17)
+
+- The Health button shows ON or OFF while you tap, and sends your last choice 1.5 seconds later
+- Help explains why only UV or only Ion can be chosen just on the panel
+
 ## 0.16 (code 16)
 
 - Settings shows the name of the dehumidifier next to its address
