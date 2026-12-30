@@ -137,11 +137,13 @@ The mode and target buttons work while the dehumidifier is on and the tank is in
 
 <details><summary>How does the timer work?</summary>
 
-Each tap adds an hour, from 01 to 24, and then it is 00 again, like on the panel. It turns the dehumidifier off when it is on, and on when it is off.
+Tap **Timer** once to see the hours, and again to add one: 01 to 24, and then 00, which means off. It is set 3 seconds after your last tap. Then the button counts down.
+
+It turns the dehumidifier off when it is on, and on when it is off.
 
 Your **phone** sends the command, because the dehumidifier doesn't run timers sent over Wi-Fi. The phone must be on and on your home Wi-Fi at that time. If it isn't, the app keeps trying for an hour and tells you. The app can be closed, but not with **Force stop**.
 
-Android may show an alarm clock icon while a timer is set. The timer on the dehumidifier's own panel is separate, and the app can't see it.
+Android may show an alarm clock icon while a timer is set. The dehumidifier's own panel **keeps showing 00**. Its timer is a separate one, and the app can't see it.
 
 </details>
 

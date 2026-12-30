@@ -30,7 +30,7 @@ button:active{filter:brightness(var(--press))}button:disabled{opacity:.4}
 .keys button:active{filter:brightness(1.4)}
 #pow{grid-column:2/4;justify-self:center;width:92px;height:92px;border-radius:50%;margin:8px 0;padding:0;background:#151b1f;border:3px solid #7d8a92;color:#c9d3d9;display:flex;align-items:center;justify-content:center}#pow svg{width:42px;height:42px;stroke-width:2.200}#pow.on{border-color:#fff;color:#fff;box-shadow:0 0 16px -2px rgba(255,255,255,.55)}
  .keys>.key{transition:opacity .35s}.top,#aim,#state{transition:opacity .35s}
-.key.mid2{align-self:center}.standby .top{opacity:.13}.standby .keys>.key{opacity:.13;background:none;border-color:transparent}.standby #kTimer{opacity:.3}.standby #state{opacity:.55}
+.key.mid2{align-self:center}.standby .top{opacity:.13}.standby .keys>.key{opacity:.13;background:none;border-color:transparent}.standby #kTimer{opacity:.3}.standby #kTimer.set,.standby #kTimer.setting{opacity:1}#kTime{font-size:20px;font-weight:650;line-height:28px;font-variant-numeric:tabular-nums;color:#fff}.setting #kTime{animation:blink 1s steps(1) infinite}@keyframes blink{50%{opacity:.25}}.standby #state{opacity:.55}
 .standby #pow{border-color:#fff;color:#fff;box-shadow:0 0 20px -1px rgba(190,195,255,.7)}
 .key.set{background:#17433f;border-color:#2bb3a3;color:#fff}
 .card.plan{display:flex;align-items:center;gap:8px;padding:0 16px 0 0}.plan .open{flex:1;min-width:0;text-align:left;border:0;background:none;padding:14px 0 14px 16px;border-radius:18px}.plan b{font-size:28px;font-weight:650;line-height:1.2;display:block}.plan small{display:block;color:var(--dim);font-size:14px}.plan.off b{color:var(--dim)}
@@ -47,7 +47,7 @@ ol{margin:0 0 14px;padding-left:22px}ol li{margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 16px}
 .card p{margin:0 0 14px;color:var(--dim)}.card p.err{color:var(--bad)}
 .main{background:var(--ac);border-color:var(--ac);color:var(--on);font-weight:650}.wide,.card .main{width:100%}
-.step{display:flex;align-items:center;justify-content:space-between;text-align:center}.step b{font-size:40px;font-weight:650;line-height:1.2}#tmNum{width:auto;height:auto;min-width:120px;background:none;border-color:transparent;padding:4px 12px}#tmNum b{display:block;font-size:56px;font-variant-numeric:tabular-nums}#tmNum small{display:block;font-size:14px;line-height:1.3;color:var(--dim)}.step>button:not(#tmNum){width:68px;height:60px;font-size:30px;line-height:1;padding:0;border-radius:16px}
+.step{display:flex;align-items:center;justify-content:space-between;text-align:center}.step b{font-size:40px;font-weight:650;line-height:1.2}.step button{width:68px;height:60px;font-size:30px;line-height:1;padding:0;border-radius:16px}
 .note{color:var(--dim);font-size:14px;margin:10px 0 0!important}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;background:var(--card);border-radius:14px;padding:3px}
 .seg button{border:0;background:none;color:var(--dim);border-radius:11px;min-height:50px;padding:4px;line-height:1.2}
@@ -73,7 +73,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
  .panel{flex:1;display:flex;flex-direction:column;padding:26px 28px 24px;border-radius:34px;margin-bottom:12px}
  .top{flex:1 1 auto;grid-template-columns:130px 1fr 130px;min-height:190px}.side{font-size:21px;gap:12px}.air i{width:34px;height:13px;border-radius:7px}#lFull{font-size:30px;top:30px}
  #digits svg{height:min(19vh,33vw)}#aim{font-size:21px;margin-top:8px}#state{font-size:20px;margin:8px 0 18px}
- .keys{flex:1.4 1 auto;gap:12px;grid-auto-rows:1fr}.key{font-size:19px;gap:10px;border-radius:22px;min-height:96px}.key svg{width:42px;height:42px}.key.mid2{align-self:stretch}
+ .keys{flex:1.4 1 auto;gap:12px;grid-auto-rows:1fr}.key{font-size:19px;gap:10px;border-radius:22px;min-height:96px}.key svg{width:42px;height:42px}#kTime{font-size:30px;line-height:42px}.key.mid2{align-self:stretch}
  #pow{width:128px;height:128px;align-self:center;margin:0;border-width:4px}#pow svg{width:58px;height:58px}
  #apps{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}
  nav button{font-size:15px}#sheet{border-bottom:1px solid var(--line);border-radius:22px;bottom:24px;padding:24px}
@@ -81,7 +81,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
 /* Lying down: one row of buttons, in the order of the real front panel. */
 @media (min-width:860px) and (orientation:landscape){
  #home{padding-top:4px;padding-bottom:80px}#home header{min-height:34px}#tank{display:none}.panel{padding:16px 24px 16px;margin-bottom:8px}.top{min-height:150px;grid-template-columns:190px 1fr 190px}#digits svg{height:min(33vh,26vw)}.side{gap:9px}#aim{font-size:19px;margin-top:4px;min-height:26px}#state{font-size:18px;margin:4px 0 12px}
- .keys{flex:0 0 auto;grid-template-columns:repeat(5,1fr) 116px repeat(5,1fr);gap:9px;align-items:center}.key,.key.mid2{min-height:max(88px,13vh);padding:4px 0;font-size:clamp(13.5px,1.45vw,18px);gap:8px;white-space:nowrap;align-self:center}.key svg{width:34px;height:34px}
+ .keys{flex:0 0 auto;grid-template-columns:repeat(5,1fr) 116px repeat(5,1fr);gap:9px;align-items:center}.key,.key.mid2{min-height:max(88px,13vh);padding:4px 0;font-size:clamp(13.5px,1.45vw,18px);gap:8px;white-space:nowrap;align-self:center}.key svg{width:34px;height:34px}#kTime{font-size:clamp(17px,2vw,26px);line-height:34px}
  #pow{grid-column:auto;width:104px;height:104px;justify-self:center}#pow svg{width:48px;height:48px}
 }
 </style></head><body>
@@ -102,7 +102,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
    <button class="key" role="switch" data-key="Health"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l5 6h-3l4 5h-3l3 4H6l3-4H6l4-5H7zM12 18v3"/></svg>Health</button>
    <button class="key" id="kWifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a12 12 0 0 1 16 0M7 13.500a7.500 7.500 0 0 1 10 0M10 17a3.200 3.200 0 0 1 4 0"/></svg>WiFi</button>
    <button class="key" data-sheet="fan" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.800"/><path d="M12 10c-3-2-3-6 0-7 3 1 2 5 0 7zM13.700 13c3.300-1.600 6.600.600 6 3.700-2.500 1.900-5-1-6-3.700zM10.300 13c-.300 3.700-3.900 5.300-6.200 3.200.300-3.100 4-3.900 6.200-3.200z"/></svg>Fan</button>
-   <button class="key" id="kTimer" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Timer</button>
+   <button class="key" id="kTimer"><b id="kTime" hidden></b><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></svg>Timer</button>
    <button class="key mid2" role="switch" data-key="Quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h4l5 4v-13l-5 4zM17 9.500l5 5M22 9.500l-5 5"/></svg>Mute</button>
    <button id="pow" aria-label="Turn on" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v8M7.500 7a7 7 0 1 0 9 0"/></svg></button>
    <button class="key mid2" role="switch" data-key="ChildLock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Child lock</button>
@@ -119,7 +119,6 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
 <div id="shade" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT" hidden><h2 id="shT"></h2>
  <div id="shHum" class="step"><button id="minus" aria-label="Lower target">−</button><b id="target" aria-live="polite">–</b><button id="plus" aria-label="Higher target">+</button></div>
- <div id="shTimer" hidden><p id="tmMsg" style="margin:0 0 14px"></p><div class="step" id="tmGo"><button id="tmMinus" aria-label="One hour less">−</button><button id="tmNum" aria-label="One hour more"><b id="tmH" aria-live="polite">00</b><small>hours</small></button><button id="tmPlus" aria-label="One hour more">+</button></div><p id="tmNote" style="margin:14px 0 0;color:var(--dim);font-size:14px"></p><button id="tmStop" class="wide" style="margin-top:14px" disabled>Cancel the timer</button><button id="tmPlans" class="wide" style="margin-top:8px">Schedules</button></div>
  <div id="shList"></div><p class="note" id="shN" hidden></p><button id="shX" class="wide">Close</button></div>
 <main id="set" hidden>
  <header><button id="setBack" class="back" aria-label="Back to Settings" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><h1 id="setTitle">Settings</h1></header>
@@ -203,7 +202,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
    <details><summary><span>I don't get a notification when the tank is full</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><ul><li>Check <b>Settings &gt; Notifications</b> and send a test.</li><li>The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.</li><li>Set the app's battery use to <b>Unrestricted</b> in Android's settings.</li><li><b>Mute</b> also silences the dehumidifier's own alarm.</li></ul></details>
    <details><summary><span>How do I add a widget?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Hold a finger on an empty place on your Home screen, tap <b>Widgets</b> and find <b>Polperro 30L</b>. There are seven, from 1x1 to 4x2, and you can resize them.</p><p>The values are refreshed about every 15 minutes. They turn grey when they are older than 45 minutes. Tap the power button then to get a new reading.</p><p>The mode and target buttons work while the dehumidifier is on and the tank is in place.</p></details>
    <details><summary><span>Target and fan can't be changed</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p><b>Dry clothes</b> always aims for 50% with the high fan. <b>Purify</b> has no target. Choose <b>Dehumidify</b> to set them yourself.</p></details>
-   <details><summary><span>How does the timer work?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Each tap adds an hour, from 01 to 24, and then it is 00 again, like on the panel. It turns the dehumidifier off when it is on, and on when it is off.</p><p>Your <b>phone</b> sends the command, because the dehumidifier doesn't run timers sent over Wi-Fi. The phone must be on and on your home Wi-Fi at that time. If it isn't, the app keeps trying for an hour and tells you. The app can be closed, but not with <b>Force stop</b>.</p><p>Android may show an alarm clock icon while a timer is set. The timer on the dehumidifier's own panel is separate, and the app can't see it.</p></details>
+   <details><summary><span>How does the timer work?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Tap <b>Timer</b> once to see the hours, and again to add one: 01 to 24, and then 00, which means off. It is set 3 seconds after your last tap. Then the button counts down.</p><p>It turns the dehumidifier off when it is on, and on when it is off.</p><p>Your <b>phone</b> sends the command, because the dehumidifier doesn't run timers sent over Wi-Fi. The phone must be on and on your home Wi-Fi at that time. If it isn't, the app keeps trying for an hour and tells you. The app can be closed, but not with <b>Force stop</b>.</p><p>Android may show an alarm clock icon while a timer is set. The dehumidifier's own panel <b>keeps showing 00</b>. Its timer is a separate one, and the app can't see it.</p></details>
    <details><summary><span>Do I need a home server?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>No. It is only for <b>schedules</b> on set days and times, so they work when your phone is away.</p></details></div>
   <div class="card" style="margin-top:20px"><h2>Still not working?</h2><p>Send a report from the app, or write on GitHub.</p><button id="hpLog" class="main" style="margin-bottom:10px">Log and report</button><button id="hpGit" class="wide">Open GitHub</button></div></section>
  <section id="sub-log" hidden>
@@ -279,15 +278,15 @@ function draw(){
   lit('lUV',V.Health>0);lit('lIon',V.Health>0);lit('lFan',on,FANS[V.WdSpd]||'');lit('lMode',on,{2:'Dehu',5:'Dry',9:'Purify'}[mode]||'');lit('lMute',V.Quiet>0);lit('lSwing',V.SwUpDn>0);lit('lTemp',1,V.TemSen>0?V.TemSen-40+'°C':'');
   const goal=fixed?mode===5?'50%':'Off':15+5*V.Dwet+'%';
   $('aim').textContent=!online||full?'':mode===9?'No target':'Target '+goal;
-  $('state').textContent=!has?'Not set up yet':!online?misses>1?'Not connected':'Connecting…':full?'Stopped, the water tank is full':on?MODES[mode]||'On':'Standby';const tm=timerNow();if(tm&&has)$('state').textContent+=' · turns '+(tm.on?'on':'off')+' at '+clock(tm.at);
+  $('state').textContent=!has?'Not set up yet':!online?misses>1?'Not connected':'Connecting…':full?'Stopped, the water tank is full':on?MODES[mode]||'On':'Standby';const tm=timerNow();if(has)drawTimer(tm,on);
   $('err').hidden=!has||online||misses<2;$('err').textContent="Can't reach the dehumidifier. Check that you're on home Wi-Fi and that it is plugged in. If its address changed, find it again in Settings.";
   $('tank').hidden=!online||!full;$('fault').hidden=!online||full||!(V.AllErr>0);$('filter').hidden=!online||!(V.Dfltr>0);
-  const rest=online&&!on&&!full;$('panel').classList.toggle('standby',rest);$('kWifi').classList.toggle('set',online);$('kWifi').disabled=rest;$('kTimer').classList.toggle('set',!!tm);$('kTimer').disabled=!has;
+  const rest=online&&!on&&!full;$('panel').classList.toggle('standby',rest);$('kWifi').classList.toggle('set',online);$('kWifi').disabled=rest;$('kTimer').disabled=!has||!online&&!tm;
   const p=$('pow');p.disabled=off;p.setAttribute('aria-label',on?'Turn off':'Turn on');p.classList.toggle('on',online&&on);$('setup').hidden=has;$('count').hidden=!online||Native.stats()!=='ask';
   all('[data-key]').forEach(b=>{const k=b.dataset.key;b.setAttribute('aria-checked',online&&V[k]>0);b.disabled=lock&&!(k==='ChildLock'&&online&&on)||rest||k==='Health'&&mode===9});
-  all('[data-sheet]').forEach(b=>b.disabled=lock||rest);if((lock||rest)&&sheet&&sheet!=='timer')closeSheet();
+  all('[data-sheet]').forEach(b=>b.disabled=lock||rest);if((lock||rest)&&sheet)closeSheet();
   if(!sheet)return;
-  $('shT').textContent={hum:'Target humidity',fan:'Fan speed',mode:'Mode',timer:'Timer'}[sheet];$('shTimer').hidden=sheet!=='timer';$('shHum').hidden=sheet!=='hum';$('shList').hidden=sheet==='hum'||sheet==='timer';if(sheet==='timer')drawTimer(on);
+  $('shT').textContent={hum:'Target humidity',fan:'Fan speed',mode:'Mode'}[sheet];$('shHum').hidden=sheet!=='hum';$('shList').hidden=sheet==='hum';
   $('target').textContent=goal;$('minus').disabled=fixed||V.Dwet<=3;$('plus').disabled=fixed||V.Dwet>=13;
   const n=sheet==='hum'&&fixed?mode===5?'Dry clothes always aims for 50%.':'Purify has no target.':sheet==='fan'&&mode===5?'Dry clothes always uses the high fan.':'';$('shN').textContent=n;$('shN').hidden=!n;
   if(sheet==='fan')list(FANS,{},V.WdSpd,mode===5,c=>send({WdSpd:c}));
@@ -299,7 +298,7 @@ function list(l,sub,now,off,pick){
     b.setAttribute('aria-pressed',c===now);b.onclick=()=>{closeSheet();if(c!==now)pick(c)};return b}));
 }
 function openSheet(k){sheet=k;$('sheet').hidden=$('shade').hidden=false;draw();$('shX').focus()}
-function closeSheet(){if(sheet==='timer')keepTimer();sheet='';$('sheet').hidden=$('shade').hidden=true}
+function closeSheet(){sheet='';$('sheet').hidden=$('shade').hidden=true}
 all('[data-sheet]').forEach(b=>b.onclick=()=>openSheet(b.dataset.sheet));$('shX').onclick=$('shade').onclick=closeSheet;
 $('setup').onclick=()=>open('conn');$('pow').onclick=()=>send({Pow:V.Pow===1?0:1});
 $('minus').onclick=()=>target(-1);$('plus').onclick=()=>target(1);
@@ -323,24 +322,30 @@ async function change(m,path,o,done){try{await api(m,path,o);if(done)toast(done)
 const actText=a=>!a.on?'Turn off':['Turn on',a.mode?MODES[a.mode]:'',a.target?a.target+'%':'',a.fan!=null?FANS[a.fan]+' fan':''].filter(Boolean).join(' · ');
 const dayText=d=>d.length===7?'Every day':d.length===5&&!d.includes(0)&&!d.includes(6)?'Monday to Friday':d.length===2&&d.includes(0)&&d.includes(6)?'Weekend':WEEK.filter(x=>d.includes(x)).map(x=>DAYS[x]).join(', ');
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
-/* The Timer button counts hours like the panel: 00 to 24, then 00 again. This phone keeps the timer, or the service when there is one. */
-let draft=null,dt;
-const useH=()=>!!Native.helperAddress();
+/* The Timer button works like the one on the panel: the first tap shows the hours, each next tap adds one, after 24 comes 00.
+   It is set a moment after the last tap. This phone keeps the timer, or the service when there is one. */
+let hours=null,moved=false,dt;          // hours: shown while setting
+const useH=()=>!!Native.helperAddress(),two=n=>String(n).padStart(2,'0');
 function timerNow(){if(useH())return H&&H.timer;const t=Native.timer();return t?JSON.parse(t):null}
-const hoursLeft=t=>t?Math.max(1,Math.min(24,Math.ceil((t.at-Date.now()/1000)/3600-.01))):0;
-const leftText=s=>{const m=Math.max(1,Math.ceil(s/60)),h=Math.floor(m/60);return [h?h+' h':'',m%60||!h?m%60+' min':''].filter(Boolean).join(' ')};
-function drawTimer(on){
-  const wait=useH()&&!H,t=timerNow(),h=draft??hoursLeft(t),act=t&&draft==null?t.on:!on,late=t&&t.at*1000<Date.now();
-  $('tmH').textContent=String(h).padStart(2,'0');$('tmGo').hidden=wait;
-  $('tmMsg').textContent=wait?"Can't reach the schedule service right now.":!h?'Turn '+(act?'on':'off')+' after how many hours?':draft==null&&late?'Trying to turn it '+(act?'on':'off')+'…':'Turns '+(act?'on':'off')+' at '+clock(draft==null?t.at:Date.now()/1000+h*3600)+(draft==null?', in '+leftText(t.at-Date.now()/1000):'')+'.';
-  $('tmNote').textContent=useH()?'':'This phone sends the command, so it must be on and on your home Wi-Fi at that time. The app can be closed.';$('tmNote').hidden=useH();
-  $('tmStop').disabled=!t&&!draft;$('tmPlans').hidden=!useH()}
-function hour(d){const h=draft??hoursLeft(timerNow());draft=d>0?(h+1)%25:h?h-1:24;clearTimeout(dt);dt=setTimeout(keepTimer,1500);draw()}
-/* Sets what the user tapped to. Also called when the sheet or the app closes, so nothing is lost. */
+const minutesLeft=t=>Math.max(0,Math.ceil((t.at-Date.now()/1000)/60-.05));
+function drawTimer(t,on){
+  const b=$('kTimer'),setting=hours!=null,m=t?minutesLeft(t):0,act=setting&&moved||!t?!on:t.on,w=act?'on':'off';
+  const face=setting?two(hours)+'h':!t?'':m<60?two(m)+'m':m%60?Math.floor(m/60)+'h'+two(m%60):two(m/60)+'h';
+  $('kTime').textContent=face;$('kTime').hidden=!face;b.querySelector('svg').style.display=face?'none':'';
+  b.classList.toggle('set',!!t||setting&&hours>0);b.classList.toggle('setting',setting);
+  const say=setting?hours?'Turns '+w+' at '+clock(moved||!t?Date.now()/1000+hours*3600:t.at):'Timer off':t?m?'turns '+w+' at '+clock(t.at):'trying to turn it '+w+'…':'';
+  if(say)$('state').textContent=setting?say:$('state').textContent+' · '+say;
+  b.setAttribute('aria-label',setting?'Timer, '+hours+' hours':t?'Timer, '+say:'Timer')}
+function tapTimer(){
+  if(useH()&&!H){loadH();return toast("Can't reach the schedule service right now.")}
+  const t=timerNow();
+  if(hours==null){hours=t?Math.max(1,Math.min(24,Math.ceil(minutesLeft(t)/60))):0;moved=false}else{hours=(hours+1)%25;moved=true}
+  clearTimeout(dt);dt=setTimeout(keepTimer,3000);draw()}
+/* Sets what the user tapped to. Also called when the app closes, so nothing is lost. */
 function keepTimer(){
-  clearTimeout(dt);if(draft==null)return;const h=draft,on=V.Pow!==1,had=timerNow();draft=null;
-  if(useH()){if(h||had)change(h?'PUT':'DELETE','/api/timer',h?{minutes:h*60,on}:null,h?'It turns '+(on?'on':'off')+' in '+h+(h>1?' hours':' hour'):'Timer cancelled')}
-  else if(h||had){Native.setTimer(h*60,on);toast(h?'It turns '+(on?'on':'off')+' at '+clock(timerNow().at):'Timer cancelled')}
+  clearTimeout(dt);if(hours==null)return;const h=hours,on=V.Pow!==1,had=timerNow(),go=moved&&(h||had);hours=null;moved=false;
+  if(go&&useH())change(h?'PUT':'DELETE','/api/timer',h?{minutes:h*60,on}:null,h?'It turns '+(on?'on':'off')+' in '+h+(h>1?' hours':' hour'):'Timer off');
+  else if(go){Native.setTimer(h*60,on);toast(h?'It turns '+(on?'on':'off')+' at '+clock(timerNow().at)+'. Keep this phone on home Wi-Fi.':'Timer off')}
   draw()}
 function drawPlans(err){
   const set=!!Native.helperAddress();
@@ -370,8 +375,8 @@ $('plAdd').onclick=()=>edit(null);$('plServer').onclick=()=>open('server');$('sv
 $('svSave').onclick=async()=>{const say=t=>{$('svMsg').textContent=t;$('svMsg').hidden=false};$('svAddr').blur();
   if(!Native.setHelper($('svAddr').value))return say('Type an address such as 192.168.1.10.');if(!Native.helperAddress()){H=null;drawPlans();rows();return say('Removed.')}
   say('Testing…');await loadH();say(H?'Connected. Its clock says '+H.now+' '+H.zone+'.':$('plMsg').textContent)};
-$('kTimer').onclick=()=>{openSheet('timer');loadH()};$('tmPlus').onclick=$('tmNum').onclick=()=>hour(1);$('tmMinus').onclick=()=>hour(-1);$('kWifi').onclick=()=>open('conn');
-$('tmStop').onclick=()=>{draft=0;closeSheet()};$('tmPlans').onclick=()=>open('plan');
+$('kTimer').onclick=tapTimer;$('kWifi').onclick=()=>open('conn');
+
 /* ---- Log, report and usage stats ---- */
 let lgBad=false,rpNo='';
 function drawLines(){const l=Native.log(lgBad).split('\n').filter(Boolean),box=$('lgText');all('[data-log]').forEach(b=>b.setAttribute('aria-pressed',!!b.dataset.log===lgBad));
