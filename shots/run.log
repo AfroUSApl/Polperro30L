@@ -1,0 +1,102 @@
++ K=com.afrousapl.polperro30l
++ mkdir -p shots
++ adb root
++ python3 -u t/fake.py
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb root
+adbd is already running as root
++ sleep 3
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb wait-for-device
++ adb install -r -g app/build/outputs/apk/debug/app-debug.apk
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb install -r -g app/build/outputs/apk/debug/app-debug.apk
+app/build/outputs/apk/debug/app-debug.apk: 1 file pushed, 0 skipped. 813.2 MB/s (145525 bytes in 0.000s)
+Performing Push Install
+	pkg: /data/local/tmp/app-debug.apk
+Success
++ adb shell appwidget grantbind --package com.afrousapl.polperro30l --user 0
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell appwidget grantbind --package com.afrousapl.polperro30l --user 0
++ adb shell 'run-as com.afrousapl.polperro30l mkdir -p shared_prefs'
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell 'run-as com.afrousapl.polperro30l mkdir -p shared_prefs'
++ echo '<map><string name="ip">10.0.2.2</string><string name="mac">aabbcc112233</string><string name="mid">13805</string><string name="ver">V1.2.1</string></map>'
++ adb push u.xml /data/local/tmp/u.xml
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb push u.xml /data/local/tmp/u.xml
+u.xml: 1 file pushed, 0 skipped. 2.4 MB/s (154 bytes in 0.000s)
++ adb shell chmod 644 /data/local/tmp/u.xml
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell chmod 644 /data/local/tmp/u.xml
++ adb shell 'run-as com.afrousapl.polperro30l sh -c '\''cat /data/local/tmp/u.xml > shared_prefs/unit.xml'\'''
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell 'run-as com.afrousapl.polperro30l sh -c '\''cat /data/local/tmp/u.xml > shared_prefs/unit.xml'\'''
++ adb shell settings put secure install_non_market_apps 1
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell settings put secure install_non_market_apps 1
++ adb shell am start -n com.afrousapl.polperro30l/.MainActivity
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -n com.afrousapl.polperro30l/.MainActivity
+Starting: Intent { cmp=com.afrousapl.polperro30l/.MainActivity }
++ sleep 15
++ T
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell 'uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'
++ grep -oE 'text="[^"]+"'
++ tr '\n' ' '
+text="Polperro 30L v0.19 is available" text="Installed: v0.3  ·  Download: 128 KB&#10;&#10;What's new&#10;•  Works on Android 6 and 7 too, for old tablets. Needs Android System WebView 88 or newer&#10;•  Settings &gt; Screen: Keep screen on, for a tablet used as a control panel&#10;•  Fixed: the app could crash on Android 8.0 and 8.1" text="Later" text="Download and install" + echo
+
++ adb exec-out screencap -p
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ P 'Download and install'
++ timeout 90 python3 - 'Download and install'
+press Download and install True
++ sleep 14
++ T
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell 'uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'
++ grep -oE 'text="[^"]+"'
++ tr '\n' ' '
+text="Polperro 30L" text="Do you want to install an update to this existing application? Your existing data will not be lost. It does not require any special access." text="Cancel" text="Install" + echo
+
++ adb exec-out screencap -p
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ P Next
++ timeout 90 python3 - Next
+press Next False
++ sleep 1
++ P Install
++ timeout 90 python3 - Install
+press Install True
++ sleep 12
++ T
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell 'uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'
++ grep -oE 'text="[^"]+"'
++ tr '\n' ' '
+text="Not updated" text="Android could not install the update: INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.afrousapl.polperro30l signatures do not match the previously installed version; ignoring!" text="Close" text="Try again" + echo
+
++ adb exec-out screencap -p
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ adb shell settings put secure install_non_market_apps 0
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell settings put secure install_non_market_apps 0
++ adb shell am force-stop com.afrousapl.polperro30l
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am force-stop com.afrousapl.polperro30l
++ adb shell am start -n com.afrousapl.polperro30l/.MainActivity
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell am start -n com.afrousapl.polperro30l/.MainActivity
+Starting: Intent { cmp=com.afrousapl.polperro30l/.MainActivity }
++ sleep 14
++ T
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell 'uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'
++ grep -oE 'text="[^"]+"'
++ tr '\n' ' '
++ echo
+
++ P 'Download and install'
++ timeout 90 python3 - 'Download and install'
+press Download and install False
++ sleep 14
++ T
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell 'uiautomator dump /sdcard/u.xml >/dev/null; cat /sdcard/u.xml'
++ grep -oE 'text="[^"]+"'
++ tr '\n' ' '
++ echo
+
++ adb exec-out screencap -p
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb exec-out screencap -p
++ adb shell run-as com.afrousapl.polperro30l cat files/log.txt
++ timeout 60 /usr/local/lib/android/sdk/platform-tools/adb shell run-as com.afrousapl.polperro30l cat files/log.txt
+31/12 01:13:02  Update check: newest is 0.19 (new)
+31/12 01:13:21  Update downloaded, handing it to Android (install 815465081)
+31/12 01:13:21  Android's answer for install 815465081: -1 null
+31/12 01:13:31  Install 815465081 still open after 10 s, progress 80%, active false, Android asked
+31/12 01:13:40  Android's answer for install 815465081: 5 INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.afrousapl.polperro30l signatures do not match the previously installed version; ignoring!
+31/12 01:13:40  ! Install did not finish: INSTALL_FAILED_UPDATE_INCOMPATIBLE: Package com.afrousapl.polperro30l signatures do not match the previously installed version; ignoring!
