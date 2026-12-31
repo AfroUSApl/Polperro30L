@@ -38,6 +38,14 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 - A Polperro L30. If it is not on your Wi-Fi yet, **Settings → Dehumidifier → Connect it to my Wi-Fi** does that through the dehumidifier's own hotspot. This part is new and not yet tested on a real unit
 - A phone or tablet with Android 6 or newer on the same home network. On old Androids, Android System WebView must be version 88 or newer
 
+Tested on:
+
+| Device | Android |
+|---|---|
+| Samsung Galaxy Note 20 Ultra | 13 |
+| Samsung Galaxy Tab A9 | 16 |
+| Lenovo Yoga Tab 3 (YT3-X50F) | 6.0.1, with WebView 95 |
+
 It supports the Gree module that reports model **13805**. Other dehumidifiers that use EWPE Smart may have other modes, so the app does not control them.
 
 ## Good to know
@@ -122,6 +130,12 @@ The dehumidifier is in standby. Turn it on with the power button. With a full ta
 <details><summary>Can I use it on an old tablet?</summary>
 
 Yes, from Android 6. **Android System WebView** must be version 88 or newer; you can update it in the Play Store.
+
+If the tablet's browser can't open GitHub, its certificates are too old. Download the APK on a computer and install it with ADB. The app brings its own certificates, so it can update itself afterwards.
+
+```
+adb install -r Polperro30L.apk
+```
 
 For a control panel that is always visible, turn on **Settings → Screen → Keep screen on**.
 
