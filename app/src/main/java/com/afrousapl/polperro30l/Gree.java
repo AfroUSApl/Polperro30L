@@ -1,5 +1,7 @@
 package com.afrousapl.polperro30l;
 
+import android.util.Base64;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -13,7 +15,6 @@ import java.net.NetworkInterface;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
-import java.util.Base64;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
@@ -54,20 +55,20 @@ final class Gree {
             int pad = 16 - d.length % 16, n = d.length;
             d = java.util.Arrays.copyOf(d, n + pad);
             java.util.Arrays.fill(d, n, n + pad, (byte) pad);
-            envelope.put("pack", Base64.getEncoder().encodeToString(aes(Cipher.ENCRYPT_MODE, 1, key, d)));
+            envelope.put("pack", Base64.encodeToString(aes(Cipher.ENCRYPT_MODE, 1, key, d), Base64.NO_WRAP));
         } else {
             byte[] s = aes(Cipher.ENCRYPT_MODE, 2, key, d);
             int n = s.length - 16;
-            envelope.put("pack", Base64.getEncoder().encodeToString(java.util.Arrays.copyOf(s, n)));
-            envelope.put("tag", Base64.getEncoder().encodeToString(java.util.Arrays.copyOfRange(s, n, s.length)));
+            envelope.put("pack", Base64.encodeToString(java.util.Arrays.copyOf(s, n), Base64.NO_WRAP));
+            envelope.put("tag", Base64.encodeToString(java.util.Arrays.copyOfRange(s, n, s.length), Base64.NO_WRAP));
         }
     }
     /** Null for anything that is not a message for this key. */
     private static JSONObject open(JSONObject envelope, int version, byte[] key) {
         try {
-            byte[] d = Base64.getDecoder().decode(envelope.getString("pack"));
+            byte[] d = Base64.decode(envelope.getString("pack"), Base64.DEFAULT);
             if (version == 2) {
-                byte[] t = Base64.getDecoder().decode(envelope.getString("tag"));
+                byte[] t = Base64.decode(envelope.getString("tag"), Base64.DEFAULT);
                 int n = d.length;
                 d = java.util.Arrays.copyOf(d, n + t.length);
                 System.arraycopy(t, 0, d, n, t.length);

@@ -36,7 +36,7 @@ A simple Android remote for the Polperro L30 dehumidifier. It talks to the dehum
 ## What you need
 
 - A Polperro L30. If it is not on your Wi-Fi yet, **Settings → Dehumidifier → Connect it to my Wi-Fi** does that through the dehumidifier's own hotspot. This part is new and not yet tested on a real unit
-- A phone with Android 8 or newer on the same home network
+- A phone or tablet with Android 6 or newer on the same home network. On old Androids, Android System WebView must be version 88 or newer
 
 It supports the Gree module that reports model **13805**. Other dehumidifiers that use EWPE Smart may have other modes, so the app does not control them.
 
@@ -116,6 +116,14 @@ The dehumidifier is in standby. Turn it on with the power button. With a full ta
 - The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.
 - Set the app's battery use to **Unrestricted** in Android's settings.
 - **Mute** also silences the dehumidifier's own alarm.
+
+</details>
+
+<details><summary>Can I use it on an old tablet?</summary>
+
+Yes, from Android 6. **Android System WebView** must be version 88 or newer; you can update it in the Play Store.
+
+For a control panel that is always visible, turn on **Settings → Screen → Keep screen on**.
 
 </details>
 

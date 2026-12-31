@@ -48,7 +48,7 @@ final class Unit {
     }
 
     static boolean wants(Context c, String what) { return App.prefs(c).getBoolean("note_" + what, true); }
-    static boolean allowed(Context c) { return c.getSystemService(NotificationManager.class).areNotificationsEnabled(); }
+    static boolean allowed(Context c) { return android.os.Build.VERSION.SDK_INT < 24 || c.getSystemService(NotificationManager.class).areNotificationsEnabled(); }
 
     private static void look(Context c, JSONObject v, boolean quiet) {
         boolean tank = v.optInt("DwatFul") > 0, filter = v.optInt("Dfltr") > 0, fault = !tank && v.optInt("AllErr") > 0;
@@ -66,9 +66,10 @@ final class Unit {
     }
     static void show(Context c, int id, String title, String text) {
         NotificationManager m = c.getSystemService(NotificationManager.class);
-        m.createNotificationChannel(new NotificationChannel("needs", "Dehumidifier needs something", NotificationManager.IMPORTANCE_HIGH));
+        if (!Old.ANDROID) m.createNotificationChannel(new NotificationChannel("needs", "Dehumidifier needs something", NotificationManager.IMPORTANCE_HIGH));
         PendingIntent open = PendingIntent.getActivity(c, 0, new Intent(c, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
-        m.notify(id, new Notification.Builder(c, "needs").setSmallIcon(R.drawable.ic_stat).setColor(0xFF0B7A6E).setContentTitle(title).setContentText(text)
+        Notification.Builder b = Old.ANDROID ? new Notification.Builder(c).setPriority(Notification.PRIORITY_HIGH).setDefaults(Notification.DEFAULT_ALL) : new Notification.Builder(c, "needs");
+        m.notify(id, b.setSmallIcon(R.drawable.ic_stat).setColor(0xFF0B7A6E).setContentTitle(title).setContentText(text)
                 .setStyle(new Notification.BigTextStyle().bigText(text)).setContentIntent(open).setAutoCancel(true).build());
     }
     private Unit() {}

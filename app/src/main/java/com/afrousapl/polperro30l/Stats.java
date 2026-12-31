@@ -22,7 +22,7 @@ final class Stats {
         if (!on(c) || busy) return;
         PackageInfo i;
         try { i = c.getPackageManager().getPackageInfo(c.getPackageName(), 0); } catch (Exception e) { return; }
-        int version = (int) i.getLongVersionCode(), before = p.getInt("statsVersion", 0);
+        int version = Old.code(i), before = p.getInt("statsVersion", 0);
         if (version == before) return;
         String text = line(before == 0 && i.firstInstallTime == i.lastUpdateTime, i.versionName, Build.VERSION.RELEASE, Build.MANUFACTURER, Build.MODEL);
         if ((c.getApplicationInfo().flags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) { p.edit().putInt("statsVersion", version).apply(); App.log("Test, not sent: " + text); return; }   // test builds are not users

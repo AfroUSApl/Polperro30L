@@ -7,6 +7,7 @@ public class Main extends Application {
     @Override public void onCreate() {
         super.onCreate();
         AppLog.init(this);
+        Old.certificates(this);
         Thread.UncaughtExceptionHandler before = Thread.getDefaultUncaughtExceptionHandler();
         Thread.setDefaultUncaughtExceptionHandler((t, e) -> {
             try { AppLog.crash(android.util.Log.getStackTraceString(e)); } catch (Throwable ignored) {}

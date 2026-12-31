@@ -1,5 +1,11 @@
 # Changes
 
+## 0.19 (code 19)
+
+- Works on Android 6 and 7 too, for old tablets. Needs Android System WebView 88 or newer
+- Settings > Screen: Keep screen on, for a tablet used as a control panel
+- Fixed: the app could crash on Android 8.0 and 8.1
+
 ## 0.18 (code 18)
 
 - Light, Swing and Mute show ON or OFF while you tap, and send your last choice 1.5 seconds later, like Health

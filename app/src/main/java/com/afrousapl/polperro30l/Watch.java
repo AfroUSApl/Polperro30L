@@ -16,7 +16,7 @@ public class Watch extends JobService {
         JobScheduler s = c.getSystemService(JobScheduler.class);
         boolean need = Unit.known(c) && (Unit.wants(c, "tank") || Unit.wants(c, "care") || PowerWidget.used(c));
         if (!need) { s.cancel(ID); return; }
-        if (s.getPendingJob(ID) != null) return;
+        for (JobInfo i : s.getAllPendingJobs()) if (i.getId() == ID) return;
         s.schedule(new JobInfo.Builder(ID, new ComponentName(c, Watch.class)).setPeriodic(15 * 60_000L).setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY).setPersisted(true).build());
     }
     @Override public boolean onStartJob(JobParameters p) {

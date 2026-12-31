@@ -9,10 +9,10 @@ android {
     compileSdk 35
     defaultConfig {
         applicationId 'com.afrousapl.polperro30l'
-        minSdk 26
+        minSdk 23
         targetSdk 34
-        versionCode 18
-        versionName "0.18"
+        versionCode 19
+        versionName "0.19"
     }
     signingConfigs {
         shared {

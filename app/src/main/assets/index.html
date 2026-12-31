@@ -2,6 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Polperro 30L</title>
+<script>/* An old System WebView can't draw this page. Plain old JavaScript, so that it can at least say so. */
+if(!Element.prototype.replaceChildren||!CSS.supports('inset','0'))document.addEventListener('DOMContentLoaded',function(){var v=(/Chrome\/(\d+)/.exec(navigator.userAgent)||[])[1]||'?';document.body.innerHTML='<div style="padding:32px 24px;font:18px/1.5 sans-serif"><h1 style="font-size:24px">Update Android System WebView</h1><p>Polperro 30L needs version 88 or newer to show its screens. This device has version '+v+'.</p><p>Update <b>Android System WebView</b>, or <b>Chrome</b>, in the Play Store and open the app again.</p></div>'});</script>
 <style>
 :root{--bg:#10181c;--panel:#151f24;--card:#1a262b;--line:#314047;--track:#314047;--tx:#e8f1f2;--dim:#9fb2b8;--ac:#2bb3a3;--on:#06201d;--sel:#17433f;--bad:#ff9a8b;--warn:#ffd166;--mapbg:#0b1114;--press:1.3;color-scheme:dark}
 :root.light{--bg:#f2f5f6;--panel:#ffffff;--card:#eaf0f1;--line:#d3dcdf;--track:#94a5ab;--tx:#14232a;--dim:#53666e;--ac:#0b7a6e;--on:#ffffff;--sel:#cdebe7;--bad:#b3261e;--warn:#8a5a00;--mapbg:#ffffff;--press:.94;color-scheme:light}
@@ -126,7 +128,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <button data-sub="conn"><span><b>Dehumidifier</b><small id="rowIp"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="plan"><span><b>Schedules</b><small id="rowPlan"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="notes"><span><b>Notifications</b><small id="rowNotes"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  <button data-sub="theme"><span><b>Theme</b><small id="rowTheme"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button data-sub="theme"><span><b>Screen</b><small id="rowTheme"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="update"><span><b>App update</b><small id="rowUp"></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="help"><span><b>Help</b><small>Updates, connection and common questions</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <button data-sub="log"><span><b>Log and report</b><small>See the log, or tell the developer about a problem</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -181,9 +183,10 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <button class="wide tog" role="switch" data-note="care"><span>Filter and faults<small>Time to clean the filter, or a problem</small></span><i></i></button>
   <button id="ntTest" class="wide" style="margin:8px 0 14px">Send a test notification</button>
   <p style="margin:0">The app checks about every 15 minutes while the phone is on home Wi-Fi. Android can delay a check when the phone sleeps. If they stop coming, set the app's battery use to <b>Unrestricted</b> in Android's settings.</p></section>
- <section class="card" id="sub-theme" hidden>
+ <section class="card" id="sub-theme" hidden><h2>Theme</h2>
   <div class="seg" role="group" aria-label="Theme"><button data-theme="auto">Phone</button><button data-theme="light">Light</button><button data-theme="dark">Dark</button></div>
-  <p class="note">Phone follows your phone's own light or dark setting.</p></section>
+  <p class="note">Phone follows your phone's own light or dark setting.</p>
+  <button id="awake" class="wide tog" role="switch" style="margin-top:14px"><span>Keep screen on<small>While the app is open. Handy for a tablet on the wall or on a stand, kept on its charger</small></span><i></i></button></section>
  <section id="sub-update" hidden><div class="card">
   <p>Installed: <span id="upState"></span></p>
   <button id="chk" class="main">Check for updates</button>
@@ -203,6 +206,7 @@ dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px}dt{color:va
   <h2 style="margin:20px 0 8px">Using it</h2><div class="list faq">
    <details><summary><span>The buttons are faded and don't work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>The dehumidifier is in standby. Turn it on with the power button. With a full tank, only the power button, child lock, WiFi and Timer work.</p></details>
    <details><summary><span>I don't get a notification when the tank is full</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><ul><li>Check <b>Settings &gt; Notifications</b> and send a test.</li><li>The app looks about every 15 minutes, and only at home on Wi-Fi. Android can delay it while the phone sleeps.</li><li>Set the app's battery use to <b>Unrestricted</b> in Android's settings.</li><li><b>Mute</b> also silences the dehumidifier's own alarm.</li></ul></details>
+   <details><summary><span>Can I use it on an old tablet?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Yes, from Android 6. <b>Android System WebView</b> must be version 88 or newer; you can update it in the Play Store.</p><p>For a control panel that is always visible, turn on <b>Settings &gt; Screen &gt; Keep screen on</b>.</p></details>
    <details><summary><span>How do I add a widget?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Hold a finger on an empty place on your Home screen, tap <b>Widgets</b> and find <b>Polperro 30L</b>. There are seven, from 1x1 to 4x2, and you can resize them.</p><p>The values are refreshed about every 15 minutes. They turn grey when they are older than 45 minutes. Tap the power button then to get a new reading.</p><p>The mode and target buttons work while the dehumidifier is on and the tank is in place.</p></details>
    <details><summary><span>Child lock doesn't react</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Hold it for 5 seconds, until it shows ON or OFF. A short tap does nothing, so it can't happen by accident.</p></details>
    <details><summary><span>Can I turn WiFi off?</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></summary><p>Not from the app: it needs Wi-Fi to reach the dehumidifier. The WiFi button shows ON while it is connected. Tap it again to open the connection page.</p></details>
@@ -477,7 +481,7 @@ $('addrGo').onclick=()=>{const a=$('addr').value.trim();$('addr').blur();
 for(const i of['addr','wName','wPass','svAddr','rpWhat']){$(i).onfocus=()=>document.body.classList.add('typing');$(i).onblur=()=>document.body.classList.remove('typing')}
 
 /* ---- Pages ---- */
-const TITLE={plan:'Schedules',edit:'Schedule',server:'Schedule service',notes:'Notifications',help:'Help',log:'Log and report',conn:'Dehumidifier',wifi:'Connect to Wi-Fi',theme:'Theme',update:'App update',about:'About'};
+const TITLE={plan:'Schedules',edit:'Schedule',server:'Schedule service',notes:'Notifications',help:'Help',log:'Log and report',conn:'Dehumidifier',wifi:'Connect to Wi-Fi',theme:'Screen',update:'App update',about:'About'};
 function show(t){closeSheet();if(t!=='set')$('wPass').value='';tab=t;sub='';for(const m of['home','set'])$(m).hidden=m!==t;all('[data-tab]').forEach(b=>b.dataset.tab===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));page();draw();scrollTo(0,0)}
 function open(s){show('set');sub=s;page();if(s==='conn')loadDetails();if(s==='plan')loadH();if(s==='log')openLog();if(s==='about')loadApps();if(s==='server'){$('svAddr').value=Native.helperAddress().replace('http://','').replace(/:8097$/,'');$('svMsg').hidden=true}}
 function page(){$('setList').hidden=!!sub;$('setBack').hidden=!sub;$('setTitle').textContent=TITLE[sub]||'Settings';for(const k in TITLE)$('sub-'+k).hidden=k!==sub;rows();scrollTo(0,0)}
@@ -498,12 +502,13 @@ function rows(){const u=unit();$('abIp').textContent=u.ip||'Not set up';$('rowIp
   $('cSw').setAttribute('aria-checked',Native.stats()==='on');
   const n=JSON.parse(Native.notes());all('[data-note]').forEach(b=>b.setAttribute('aria-checked',n[b.dataset.note]));$('ntOff').hidden=n.allowed;$('ntTest').disabled=!n.allowed;$('rowNotes').textContent=!n.allowed?'Blocked by Android':n.tank&&n.care?'Tank, filter and faults':n.tank?'Water tank':n.care?'Filter and faults':'Off';
   const c=H?H.plans.filter(p=>p.enabled).length:0;$('rowPlan').textContent=!Native.helperAddress()?'Not set up':H?c?c+(c>1?' schedules on':' schedule on'):'None on':'Turn on and off at set times';
-  $('rowTheme').textContent={auto:'Same as phone',light:'Light',dark:'Dark'}[Native.theme()];if(sub==='conn'&&!$('addr').value)$('addr').value=u.ip||''}
+  $('rowTheme').textContent={auto:'Same as phone',light:'Light',dark:'Dark'}[Native.theme()]+(Native.awake()?' · stays on':'');$('awake').setAttribute('aria-checked',Native.awake());if(sub==='conn'&&!$('addr').value)$('addr').value=u.ip||''}
 function applyTheme(){const t=Native.theme();document.documentElement.classList.toggle('light',t==='light'||t!=='dark'&&!Native.night());all('[data-theme]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.theme===t));rows()}
 function drawLog(){const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
   const v=Native.changes().split(/^## /m).slice(1).map(t=>{const[h,...l]=t.split('\n');return{h:h.replace(/ *\(code \d+\) */,''),l:l.filter(x=>x.startsWith('- ')).map(x=>x.slice(2))}});
   $('logBox').hidden=!v.length;$('clog').replaceChildren(...v.flatMap(x=>{const u=el('ul');u.append(...x.l.map(i=>el('li',i)));return[el('h3','Version '+x.h),u]}))}
 all('[data-tab]').forEach(b=>b.onclick=()=>show(b.dataset.tab));all('[data-sub]').forEach(b=>b.onclick=()=>open(b.dataset.sub));
+$('awake').onclick=()=>{Native.setAwake(!Native.awake());rows()};
 all('[data-theme]').forEach(b=>b.onclick=()=>{Native.setTheme(b.dataset.theme);applyTheme()});
 const up=()=>sub==='wifi'?open('conn'):sub==='edit'||sub==='server'?open('plan'):show(sub?'set':'home');$('setBack').onclick=up;$('chk').onclick=()=>Native.checkUpdate();$('upd').onclick=()=>Native.openReleases();$('auto').onclick=()=>{Native.setAutoUpdate(!Native.autoUpdate());rows()};
 window.goBack=()=>{if(sheet){closeSheet();return true}if(tab==='home')return false;up();return true};

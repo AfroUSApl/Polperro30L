@@ -32,7 +32,7 @@ final class OtherApps {
             new App1("ChargeLog", "⚡", "com.afrousapl.chargelab", "ChargeLog", 29, "Charging and battery monitor: live watts, real battery health, every charge saved, AirPods battery."),
             new App1("Watch9", "⌚", "com.afrousapl.watch9", "Watch9", 29, "Companion app for the \"Watch 9\" smartwatch: health data, reminders and watch faces. No account, no cloud."),
             new App1("Vacuum", "🧹", "com.afrousapl.s5vacuum", "Vacuum", 26, "Remote for robot vacuums running Valetudo, made for the Roborock S5 Max: clean rooms or zones, manual control, maintenance. No cloud."),
-            new App1("Polperro 30L", "💧", "com.afrousapl.polperro30l", "Polperro30L", 26, "This app. Remote for the Polperro L30 dehumidifier, laid out like its front panel: modes, humidity, schedules. No cloud."),
+            new App1("Polperro 30L", "💧", "com.afrousapl.polperro30l", "Polperro30L", 23, "This app. Remote for the Polperro L30 dehumidifier, laid out like its front panel: modes, humidity, schedules. No cloud."),
     };
     interface Told { void result(String pkg, boolean ok, String text); }
     static volatile Told told;
@@ -46,7 +46,7 @@ final class OtherApps {
         try {
             for (App1 a : ALL) {
                 JSONObject o = new JSONObject().put("name", a.name).put("icon", a.icon).put("pkg", a.pkg).put("about", a.about).put("fits", Build.VERSION.SDK_INT >= a.sdk).put("self", a.pkg.equals(c.getPackageName()));
-                try { PackageInfo i = c.getPackageManager().getPackageInfo(a.pkg, 0); o.put("code", i.getLongVersionCode()).put("version", i.versionName); } catch (Exception e) { o.put("code", 0); }
+                try { PackageInfo i = c.getPackageManager().getPackageInfo(a.pkg, 0); o.put("code", Old.code(i)).put("version", i.versionName); } catch (Exception e) { o.put("code", 0); }
                 l.put(o);
             }
         } catch (Exception e) { App.log("! Other apps: " + e); }

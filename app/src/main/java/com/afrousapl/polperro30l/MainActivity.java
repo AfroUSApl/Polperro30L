@@ -39,10 +39,12 @@ public class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);
         web.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; }
+            @Override @SuppressWarnings("deprecation") public boolean shouldOverrideUrlLoading(WebView v, String url) { return true; }     // Android 6
         });
         web.addJavascriptInterface(new Bridge(), "Native");
         setContentView(web);
         bars();
+        awake();
         web.loadUrl("file:///android_asset/index.html");
         Updater.whatsNew(this);
     }
@@ -58,15 +60,20 @@ public class MainActivity extends Activity {
         js("window.applyTheme&&applyTheme()");
     }
 
+    /** Keeps the screen on while the app is open, for a tablet used as a control panel. */
+    private void awake() {
+        int f = android.view.WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
+        if (App.prefs(this).getBoolean("awake", false)) getWindow().addFlags(f); else getWindow().clearFlags(f);
+    }
     /** Colours of the window and the system bars, matching the page. */
     private void bars() {
         String t = App.prefs(this).getString("theme", "auto");
         boolean dark = t.equals("dark") || !t.equals("light") && Ui.dark(this);
-        int bg = Color.parseColor(dark ? "#10181C" : "#F2F5F6"), nav = Color.parseColor(dark ? "#151F24" : "#FFFFFF");
+        int bg = Color.parseColor(dark ? "#10181C" : "#F2F5F6"), nav = Color.parseColor(dark ? "#151F24" : Old.ANDROID ? "#10181C" : "#FFFFFF");
         web.setBackgroundColor(bg);
         getWindow().setStatusBarColor(bg);
         getWindow().setNavigationBarColor(nav);
-        getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        getWindow().getDecorView().setSystemUiVisibility(dark ? 0 : android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | (Old.ANDROID ? 0 : android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR));
     }
     private void js(String code) { if (web != null) web.evaluateJavascript(code, null); }
 
@@ -90,7 +97,7 @@ public class MainActivity extends Activity {
             requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, 7);
             return;
         }
-        try { startActivity(new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName())); }
+        try { startActivity(Old.ANDROID ? new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())) : new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName())); }
         catch (Exception e) { App.log("! No notification settings: " + e); }
     }
     @Override public void onRequestPermissionsResult(int code, String[] p, int[] r) { super.onRequestPermissionsResult(code, p, r); js("window.rows&&rows()"); }
@@ -120,7 +127,7 @@ public class MainActivity extends Activity {
         }
         /** Answers "ok" when Android has the file, "allow" when the user must first permit installs, or "!" and the reason. */
         @JavascriptInterface public void appInstall(int id, String pkg) {
-            if (!getPackageManager().canRequestPackageInstalls()) {
+            if (!Old.mayInstall(MainActivity.this)) {
                 runOnUiThread(() -> { js("onReply(" + id + ",'allow')"); startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); });
                 return;
             }
@@ -140,7 +147,7 @@ public class MainActivity extends Activity {
         @JavascriptInterface public String log(boolean problems) {
             StringBuilder s = new StringBuilder();
             java.util.List<String> all = AppLog.all();
-            if (problems) all.removeIf(l -> l.length() < 17 || l.charAt(16) != '!');
+            if (problems) for (java.util.Iterator<String> i = all.iterator(); i.hasNext(); ) { String l = i.next(); if (l.length() < 17 || l.charAt(16) != '!') i.remove(); }
             for (String l : all.subList(Math.max(0, all.size() - 400), all.size())) s.append(l).append('\n');
             return s.toString();
         }
@@ -257,6 +264,8 @@ public class MainActivity extends Activity {
         }
         @JavascriptInterface public String theme() { return App.prefs(MainActivity.this).getString("theme", "auto"); }
         @JavascriptInterface public boolean night() { return Ui.dark(MainActivity.this); }
+        @JavascriptInterface public boolean awake() { return App.prefs(MainActivity.this).getBoolean("awake", false); }
+        @JavascriptInterface public void setAwake(boolean on) { App.prefs(MainActivity.this).edit().putBoolean("awake", on).apply(); runOnUiThread(MainActivity.this::awake); }
         @JavascriptInterface public void setTheme(String t) {
             if (!t.matches("auto|light|dark")) return;
             App.prefs(MainActivity.this).edit().putString("theme", t).apply();

@@ -3,7 +3,6 @@ package com.afrousapl.polperro30l;
 import android.content.Context;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.*;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
@@ -17,7 +16,7 @@ final class AppLog {
 
     static synchronized void init(Context c) {
         file = new File(c.getFilesDir(), "log.txt");
-        try { if (file.exists()) for (String l : Files.readAllLines(file.toPath(), StandardCharsets.UTF_8)) keep(l); } catch (Exception ignored) {}
+        if (file.exists()) try (BufferedReader r = new BufferedReader(new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) { for (String l; (l = r.readLine()) != null; ) keep(l); } catch (Exception ignored) {}
         if (file.length() > MAX_BYTES) rewrite(); else open();
     }
     static synchronized void add(String s) {
@@ -36,7 +35,8 @@ final class AppLog {
     private static void open() { try { out = new OutputStreamWriter(new FileOutputStream(file, true), StandardCharsets.UTF_8); } catch (IOException e) { out = null; } }
     private static void rewrite() {
         while (lines.size() > MAX_LINES / 2) lines.poll();
-        try { if (out != null) out.close(); Files.write(file.toPath(), lines, StandardCharsets.UTF_8); } catch (Exception ignored) {}
+        try { if (out != null) out.close(); } catch (Exception ignored) {}
+        try (Writer w = new OutputStreamWriter(new FileOutputStream(file), StandardCharsets.UTF_8)) { for (String l : lines) w.write(l + "\n"); } catch (Exception ignored) {}
         open();
     }
     private AppLog() {}

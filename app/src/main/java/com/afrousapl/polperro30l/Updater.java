@@ -37,7 +37,7 @@ final class Updater {
             try {
                 JSONObject o = new JSONObject(new String(get(BASE + "update.json", 200_000), StandardCharsets.UTF_8));
                 p.edit().putLong("checked", now).putLong("latest", o.getLong("versionCode")).apply();
-                boolean newer = o.getLong("versionCode") > info(a).getLongVersionCode();
+                boolean newer = o.getLong("versionCode") > Old.code(info(a));
                 App.log("Update check: newest is " + o.getString("versionName") + (newer ? " (new)" : ""));
                 App.ui.post(() -> {
                     if (gone(a) || quiet && (popup != null || installing)) return;
@@ -53,7 +53,7 @@ final class Updater {
     /** One line for Settings. */
     static String state(Context c) {
         long l = App.prefs(c).getLong("latest", 0); String v = "v" + versionName(c);
-        try { return l == 0 ? v : l > info(c).getLongVersionCode() ? v + ", an update is ready" : v + ", up to date"; } catch (Exception e) { return v; }
+        try { return l == 0 ? v : l > Old.code(info(c)) ? v + ", an update is ready" : v + ", up to date"; } catch (Exception e) { return v; }
     }
     private static boolean gone(Activity a) { return a.isFinishing() || a.isDestroyed(); }
     private static String reason(Exception e) {
@@ -73,7 +73,7 @@ final class Updater {
     }
     private static void install(Activity a, JSONObject o) {
         if (installing || gone(a)) return;
-        if (!a.getPackageManager().canRequestPackageInstalls()) {
+        if (!Old.mayInstall(a)) {
             new AlertDialog.Builder(a).setTitle(("One permission first")).setMessage(("Android needs your permission before Polperro 30L can install its own updates. Turn on \"Allow from this source\", come back and tap Check for updates again."))
                     .setPositiveButton(("Open settings"), (d, i) -> a.startActivity(new Intent(android.provider.Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:" + a.getPackageName()))))
                     .setNegativeButton(("Cancel"), null).show();
@@ -169,7 +169,7 @@ final class Updater {
     /** Shown once, the first time the new version is opened. */
     static void whatsNew(Activity a) {
         SharedPreferences p = App.prefs(a);
-        try { if (p.getLong("newCode", 0) != info(a).getLongVersionCode()) return; } catch (Exception e) { return; }
+        try { if (p.getLong("newCode", 0) != Old.code(info(a))) return; } catch (Exception e) { return; }
         String n = p.getString("newNotes", "");
         p.edit().remove("newCode").remove("newNotes").apply();
         new AlertDialog.Builder(a).setTitle(("Updated to v" + versionName(a))).setMessage(("What's new") + "\n" + n).setPositiveButton(("OK"), null).show();
@@ -237,7 +237,7 @@ final class Updater {
                 for (int n; (n = in.read(b)) > 0; ) {
                     o.write(b, 0, n);
                     if (o.size() > max) throw new IOException("the file is too big");
-                    if (report != null) { if (cancelled) throw new Stopped(); report.at(o.size(), h.getContentLengthLong()); }
+                    if (report != null) { if (cancelled) throw new Stopped(); report.at(o.size(), h.getContentLength()); }
                 }
             }
             return o.toByteArray();
